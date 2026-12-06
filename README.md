@@ -80,14 +80,26 @@ npm run dev
 
 ---
 
-## Composite `ScalpScore` (0–100)
+## 6-Axis Capability Hexagon (0–100 Scale)
 
-| Pillar | Weight | Metrics |
+| Trait | Weight | Empirical Basis |
 | :--- | :---: | :--- |
-| **Risk-Adjusted Net Alpha** | **45%** | Net PnL (bps after spread & slippage) + Step Sharpe Ratio |
-| **Drawdown & Profit Discipline** | **20%** | Portfolio Max Drawdown (bps) + Realized Profit Factor |
-| **Probability Calibration** | **20%** | 10-Bin Expected Calibration Error (`ECE`) + Brier Skill on `up_edge` |
-| **Symmetry & Execution Speed** | **15%** | Original-vs-Mirror Symmetry (%) + End-to-End P50 Latency (`ms`) |
+| **Judgment** | **42%** | Net directional signal capture (bps after spread & latency slippage), scaled by active recall |
+| **Restraint** | **16%** | Impulse control — abstaining from low-edge chop, bounding worst-case drawdown & turnover churn |
+| **Calibration** | **16%** | Probabilistic honesty via 10-bin Expected Calibration Error (`1 - ECE`) on `up_edge` |
+| **Reflex** | **10%** | Median single-pass inference latency (`P50 ms`) |
+| **Objectivity** | **10%** | Decision & probability symmetry across upside-down mirror episodes (`10⁶ / P`) |
+| **Efficiency** | **6%** | Outcome economy per API inference dollar (`$/1k calls`) and turnover friction |
+
+### v1.0 Highlights (720 Closed-Loop Steps / Contender)
+
+- **Highest Commercial Overall Score (`78.9`):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra) (`+443.7 bps` net)
+- **Strongest Impulse Restraint (`74.4`):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1) (`-47.4 bps` max loss, `+146.0 bps` net)
+- **Highest Raw Net Return (`68.5`):** [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef) (`+476.4 bps` net)
+- **Best Probability Calibration (`67.9`):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions) (`0.045` ECE, `91.6%` mirror symmetry)
+- **Fastest System One Reflex (`57.6`):** [TypeSafe Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14) (`577 ms` P50 latency)
+
+Machine-readable endpoints: [`llms.txt`](https://scalpbench.org/llms.txt) · [`llms-full.txt`](https://scalpbench.org/llms-full.txt) · [`leaderboard.json`](https://scalpbench.org/data/leaderboard.json)
 
 ---
 
