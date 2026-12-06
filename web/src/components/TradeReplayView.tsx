@@ -15,24 +15,34 @@ import {
 } from 'lightweight-charts';
 import { FlipVertical2, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { EpisodeReplayBundle, LeaderboardPayload, TrajectoryStep } from '../types';
+import { computeTraitProfile } from '../grades';
+import { buildLocalizedPath, LocaleCode, UI_DICTIONARY } from '../i18n';
+import { AssetIcon } from './AssetIcon';
+import { ConditionIcon } from './ConditionIcon';
+import { VendorIcon } from './VendorIcon';
 
 interface TradeReplayViewProps {
   leaderboard: LeaderboardPayload;
+  locale: LocaleCode;
   initialModelA?: string;
   initialEpisodeId?: string;
+  onOpenModelDetail: (id: string, e?: React.MouseEvent) => void;
 }
 
 const REGIME_LABELS: Record<string, string> = {
-  trend_breakout: 'Trend Breakout',
-  mean_reversion: 'Mean Reversion',
-  volatility_spike: 'Volatility Spike',
+  trend_breakout: 'Breakout',
+  mean_reversion: 'Range Chop',
+  volatility_spike: 'Sharp Reversal',
 };
 
 export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
   leaderboard,
+  locale,
   initialModelA,
   initialEpisodeId,
+  onOpenModelDetail,
 }) => {
+  const t = UI_DICTIONARY[locale];
   const firstSysOne = leaderboard.contenders.find((c) => c.family === 'decision_model')?.id;
   const defaultModelA = initialModelA || firstSysOne || leaderboard.contenders[0]?.id || '';
   const defaultModelB =
@@ -180,7 +190,7 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
     });
 
     const vwap = chart.addSeries(LineSeries, {
-      color: '#1D5BD6',
+      color: '#1B4D89',
       lineWidth: 2,
       lineStyle: LineStyle.Solid,
       priceLineVisible: false,
@@ -188,7 +198,7 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
     });
 
     const ema = chart.addSeries(LineSeries, {
-      color: '#8C5808',
+      color: '#8A8578',
       lineWidth: 1,
       lineStyle: LineStyle.Dotted,
       priceLineVisible: false,
@@ -203,14 +213,17 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
     emaSeriesRef.current = ema;
     markersPluginRef.current = markersPlugin;
 
-    const handleResize = () => {
-      if (chartContainerRef.current && chartRef.current) {
-        chartRef.current.applyOptions({ width: chartContainerRef.current.clientWidth });
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (chartRef.current && entry.contentRect.width > 0) {
+          chartRef.current.applyOptions({ width: Math.floor(entry.contentRect.width) });
+        }
       }
-    };
-    window.addEventListener('resize', handleResize);
+    });
+    ro.observe(el);
+
     return () => {
-      window.removeEventListener('resize', handleResize);
+      ro.disconnect();
       chart.remove();
       chartRef.current = null;
     };
@@ -346,90 +359,146 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
     const pathOf = (arr: number[]) =>
       arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(v).toFixed(1)}`).join(' ');
 
+    const areaA = [
+      `M ${toX(0).toFixed(1)} ${yZero.toFixed(1)}`,
+      ...ptsA.map((v, i) => `L ${toX(i).toFixed(1)} ${toY(v).toFixed(1)}`),
+      `L ${toX(ptsA.length - 1).toFixed(1)} ${yZero.toFixed(1)}`,
+      'Z',
+    ].join(' ');
+
+    const lastA = ptsA[ptsA.length - 1];
+    const lastB = ptsB[ptsB.length - 1];
+
     return (
-      <svg
-        viewBox={`0 0 ${w} ${h}`}
-        width="100%"
-        height="auto"
-        role="img"
-        aria-label="Head-to-head cumulative net PnL curve in basis points"
-        style={{ display: 'block', borderTop: '1px solid var(--rule-hairline)' }}
-      >
-        <rect x={0} y={0} width={w} height={h} fill="#F6F5F0" />
-        <line
-          x1={padL}
-          y1={yZero}
-          x2={w - padR}
-          y2={yZero}
-          stroke="#9CA6B0"
-          strokeWidth="1"
-          strokeDasharray="3 3"
-        />
-        <text
-          x={padL - 6}
-          y={yZero + 3}
-          textAnchor="end"
-          fontSize="10"
-          fill="#4F606E"
-          fontFamily="var(--font-mono)"
+      <div style={{ borderTop: '1px solid var(--rule-hairline)' }}>
+        <div className="chart-meta-bar">
+          <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
+            Cumulative Session PnL
+          </span>
+          <span className="chart-legend-group">
+            <span className="chart-legend-item">
+              <span className="chart-swatch chart-swatch-primary" />
+              <span>
+                A: {contenderMap[modelA]?.display_name || modelA} (
+                <span className="num">
+                  {lastA >= 0 ? '+' : ''}
+                  {lastA.toFixed(1)} bps
+                </span>
+                )
+              </span>
+            </span>
+            <span className="chart-legend-item">
+              <span className="chart-swatch chart-swatch-ref" />
+              <span>
+                B: {contenderMap[modelB]?.display_name || modelB} (
+                <span className="num">
+                  {lastB >= 0 ? '+' : ''}
+                  {lastB.toFixed(1)} bps
+                </span>
+                )
+              </span>
+            </span>
+          </span>
+        </div>
+
+        <svg
+          viewBox={`0 0 ${w} ${h}`}
+          width="100%"
+          height="auto"
+          role="img"
+          aria-label="Head-to-head cumulative net PnL curve in basis points"
+          style={{ display: 'block', backgroundColor: '#FFFFFF' }}
         >
-          0 bps
-        </text>
-        {Math.abs(padT + 8 - (yZero + 3)) > 14 && (
+          {[0.25, 0.75].map((fr) => (
+            <line
+              key={fr}
+              x1={padL}
+              y1={padT + fr * ph}
+              x2={w - padR}
+              y2={padT + fr * ph}
+              stroke="#ECE9E0"
+              strokeWidth="1"
+            />
+          ))}
+          <path d={areaA} fill="rgba(27, 77, 137, 0.08)" />
+          <line
+            x1={padL}
+            y1={yZero}
+            x2={w - padR}
+            y2={yZero}
+            stroke="#9CA6B0"
+            strokeWidth="1.1"
+            strokeDasharray="3.5 3"
+          />
           <text
             x={padL - 6}
-            y={padT + 8}
+            y={yZero + 3}
             textAnchor="end"
             fontSize="9.5"
-            fill="#0B6B49"
+            fill="#687785"
             fontFamily="var(--font-mono)"
           >
-            +{maxV.toFixed(0)}
+            0 bps
           </text>
-        )}
-        {Math.abs(h - padB - (yZero + 3)) > 14 && (
-          <text
-            x={padL - 6}
-            y={h - padB}
-            textAnchor="end"
-            fontSize="9.5"
-            fill="#B43220"
-            fontFamily="var(--font-mono)"
-          >
-            {minV.toFixed(0)}
-          </text>
-        )}
+          {Math.abs(padT + 8 - (yZero + 3)) > 14 && (
+            <text
+              x={padL - 6}
+              y={padT + 8}
+              textAnchor="end"
+              fontSize="9.2"
+              fill="#687785"
+              fontFamily="var(--font-mono)"
+            >
+              +{maxV.toFixed(0)}
+            </text>
+          )}
+          {Math.abs(h - padB - (yZero + 3)) > 14 && (
+            <text
+              x={padL - 6}
+              y={h - padB}
+              textAnchor="end"
+              fontSize="9.2"
+              fill="#687785"
+              fontFamily="var(--font-mono)"
+            >
+              {minV.toFixed(0)}
+            </text>
+          )}
 
-        <path d={pathOf(ptsB)} fill="none" stroke="#8C5808" strokeWidth="2" strokeDasharray="4 2" />
-        <path d={pathOf(ptsA)} fill="none" stroke="#1D5BD6" strokeWidth="2.4" />
+          <path
+            d={pathOf(ptsB)}
+            fill="none"
+            stroke="#8A8578"
+            strokeWidth="1.6"
+            strokeDasharray="3.5 2.5"
+          />
+          <path
+            d={pathOf(ptsA)}
+            fill="none"
+            stroke="#1B4D89"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
 
-        <circle
-          cx={toX(ptsB.length - 1)}
-          cy={toY(ptsB[ptsB.length - 1])}
-          r="3.5"
-          fill="#8C5808"
-        />
-        <circle
-          cx={toX(ptsA.length - 1)}
-          cy={toY(ptsA[ptsA.length - 1])}
-          r="4"
-          fill="#1D5BD6"
-        />
-
-        {/* Inline Legend */}
-        <g transform={`translate(${padL + 8}, ${padT + 4})`}>
-          <line x1="0" y1="5" x2="16" y2="5" stroke="#1D5BD6" strokeWidth="2.5" />
-          <text x="21" y="8.5" fontSize="10.5" fontWeight="600" fill="#111C24">
-            A: {contenderMap[modelA]?.display_name || modelA} ({ptsA[ptsA.length - 1] >= 0 ? '+' : ''}
-            {ptsA[ptsA.length - 1].toFixed(1)} bps)
-          </text>
-          <line x1="255" y1="5" x2="271" y2="5" stroke="#8C5808" strokeWidth="2" strokeDasharray="4 2" />
-          <text x="276" y="8.5" fontSize="10.5" fontWeight="600" fill="#374653">
-            B: {contenderMap[modelB]?.display_name || modelB} ({ptsB[ptsB.length - 1] >= 0 ? '+' : ''}
-            {ptsB[ptsB.length - 1].toFixed(1)} bps)
-          </text>
-        </g>
-      </svg>
+          <circle
+            cx={toX(ptsB.length - 1)}
+            cy={toY(ptsB[ptsB.length - 1])}
+            r="3"
+            fill="#FFFFFF"
+            stroke="#8A8578"
+            strokeWidth="1.5"
+          />
+          <circle
+            cx={toX(ptsA.length - 1)}
+            cy={toY(ptsA[ptsA.length - 1])}
+            r="3.4"
+            fill="#FFFFFF"
+            stroke="#1B4D89"
+            strokeWidth="1.75"
+          />
+        </svg>
+      </div>
     );
   };
 
@@ -465,16 +534,10 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
       <section className="plate" aria-label={`${slotLabel} step telemetry`}>
         <div className="plate-header">
           <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span
-              style={{
-                display: 'inline-block',
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                backgroundColor: accentHex,
-              }}
-            />
-            {slotLabel}: {info?.display_name || contenderId}
+            <VendorIcon vendor={info?.vendor || ''} modelId={contenderId} size="sm" />
+            <span>
+              {slotLabel}: {info?.display_name || contenderId}
+            </span>
           </h2>
           <span className="num" style={{ fontSize: '0.8rem', fontWeight: 600, color: actBadgeColor }}>
             {step.a.toUpperCase()} {step.a !== 'flat' ? `(${Math.abs(step.sz).toFixed(2)}x)` : ''}
@@ -502,58 +565,29 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
           <div>
             <div className="inspector-section-title" style={{ marginTop: 0 }}>
               <span>
-                <code className="num">choice</code> Action Probabilities
+                <code className="num">choice</code> Stance Probabilities
               </span>
               <span className="num" style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
                 Step {step.s + 1}/30
               </span>
             </div>
-            <div className="prob-bar-row">
-              <span className="num pos-val">LONG</span>
-              <div className="prob-track">
-                <div
-                  style={{
-                    width: `${Math.min(100, pLong * 100)}%`,
-                    height: '100%',
-                    backgroundColor: 'var(--alpha-pos-fill)',
-                  }}
-                />
-              </div>
-              <span className="num" style={{ textAlign: 'right' }}>
-                {(pLong * 100).toFixed(1)}%
-              </span>
-            </div>
-
-            <div className="prob-bar-row">
-              <span className="num">FLAT</span>
-              <div className="prob-track">
-                <div
-                  style={{
-                    width: `${Math.min(100, pFlat * 100)}%`,
-                    height: '100%',
-                    backgroundColor: '#7A8B99',
-                  }}
-                />
-              </div>
-              <span className="num" style={{ textAlign: 'right' }}>
-                {(pFlat * 100).toFixed(1)}%
-              </span>
-            </div>
-
-            <div className="prob-bar-row" style={{ marginBottom: 0 }}>
-              <span className="num neg-val">SHORT</span>
-              <div className="prob-track">
-                <div
-                  style={{
-                    width: `${Math.min(100, pShort * 100)}%`,
-                    height: '100%',
-                    backgroundColor: 'var(--alpha-neg-fill)',
-                  }}
-                />
-              </div>
-              <span className="num" style={{ textAlign: 'right' }}>
-                {(pShort * 100).toFixed(1)}%
-              </span>
+            <div className="prob-ticket-grid" role="group" aria-label="Action probabilities">
+              {[
+                { key: 'long', label: 'LONG', prob: pLong, tone: 'pos' },
+                { key: 'flat', label: 'FLAT', prob: pFlat, tone: 'neutral' },
+                { key: 'short', label: 'SHORT', prob: pShort, tone: 'neg' },
+              ].map((opt) => {
+                const isChosen = step.a === opt.key;
+                return (
+                  <div
+                    key={opt.key}
+                    className={`prob-ticket prob-tone-${opt.tone} ${isChosen ? 'is-chosen' : ''}`}
+                  >
+                    <span className="prob-ticket-label">{opt.label}</span>
+                    <span className="prob-ticket-val num">{(opt.prob * 100).toFixed(1)}%</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -671,13 +705,25 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
       <div className="replay-grid">
         <section className="plate" aria-label="1-minute Candlestick and Equity Replay">
           <div className="plate-header">
-            <h2>
-              {bundle
-                ? `${bundle.id} · ${bundle.asset_name} · ${
-                    REGIME_LABELS[bundle.regime] || bundle.regime
-                  } ${bundle.is_mirror ? '(Price-Inverted Mirror)' : ''}`
-                : 'Loading Episode...'}
-            </h2>
+            <h1 style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              {bundle ? (
+                <>
+                  <span>{bundle.id} ·</span>
+                  <span className="cell-with-icon">
+                    <AssetIcon asset={bundle.asset} size={16} />
+                    <span>{bundle.asset_name}</span>
+                  </span>
+                  <span>·</span>
+                  <span className="cell-with-icon">
+                    <ConditionIcon condition={bundle.regime} size={16} />
+                    <span>{REGIME_LABELS[bundle.regime] || bundle.regime}</span>
+                  </span>
+                  {bundle.is_mirror && <span>(Mirror)</span>}
+                </>
+              ) : (
+                t.replayH1
+              )}
+            </h1>
             {bundle && (
               <span className="plate-meta num">
                 Spread: {bundle.spread_bps.toFixed(2)} bps · Mean ATR:{' '}
@@ -693,19 +739,19 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
               ref={chartContainerRef}
               style={{ width: '100%', height: '330px', opacity: loading ? 0.5 : 1 }}
             />
-            <div
-              style={{
-                display: 'flex',
-                gap: '16px',
-                fontSize: '0.74rem',
-                color: 'var(--ink-muted)',
-                paddingTop: '4px',
-              }}
-            >
-              <span>Candles: Normalized 1m OHLC (P₀ = 1000.00 at active start)</span>
-              <span style={{ color: '#1D5BD6', fontWeight: 600 }}>Solid Blue: Session VWAP</span>
-              <span style={{ color: '#8C5808', fontWeight: 600 }}>Dotted Amber: EMA(9)</span>
-            </div>
+          </div>
+          <div className="chart-foot-bar">
+            <span>Normalized 1m OHLC (P₀ = 1000.00)</span>
+            <span className="chart-legend-group">
+              <span className="chart-legend-item">
+                <span className="chart-swatch chart-swatch-primary" />
+                <span>Session VWAP</span>
+              </span>
+              <span className="chart-legend-item">
+                <span className="chart-swatch chart-swatch-ref" />
+                <span>EMA(9)</span>
+              </span>
+            </span>
           </div>
 
           {renderEquityCurve()}
@@ -790,10 +836,10 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
           </div>
         </section>
 
-        <div className="telemetry-stack">
-          {renderStepCard('Model A', '#1D5BD6', modelA, stepA)}
-          {renderStepCard('Model B', '#8C5808', modelB, stepB)}
-        </div>
+          <div className="telemetry-stack">
+            {renderStepCard('Model A', '#1B4D89', modelA, stepA)}
+            {renderStepCard('Model B', '#8A8578', modelB, stepB)}
+          </div>
       </div>
     </div>
   );

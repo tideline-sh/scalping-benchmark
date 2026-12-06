@@ -1,0 +1,53 @@
+# ScalpBench (v1.0.0)
+
+> Open-source empirical benchmark profiling System One Decision Models (zero-output-token single-pass models) across 6 intrinsic capability traits—Judgment, Restraint, Calibration, Reflex, Objectivity, and Efficiency (0–100 scale)—using 720 sequential closed-loop 1-minute decisions over Gold, Silver, Bitcoin, and Nasdaq-100, paired with upside-down mirror episodes to expose directional bias.
+
+## 6-Axis Capability Rankings (0–100 Scale)
+
+| # | Model | Score | Judgment | Restraint | Calibration | Reflex | Net (bps) | MaxDD (bps) | ECE | P50 | Mirror Sym | $/1k |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | [Donchian-20 ATR Breakout](https://scalpbench.org/models/baseline-donchian-atr) (Quant Baseline) | **88.9** | 95 | 65 | 89 | 96 | +321.0 | -233.3 | 0.046 | - | 100.0% | - |
+| 2 | [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra) (Liquid AI) | **78.9** | 97 | 53 | 67 | 69 | +443.7 | -279.3 | 0.129 | 983ms | 85.0% | $0.06 |
+| 3 | [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1) (Google DeepMind) | **74.4** | 66 | 91 | 72 | 73 | +146.0 | -47.4 | 0.108 | 877ms | 90.8% | $0.19 |
+| 4 | [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef) (Cloudflare) | **68.5** | 97 | 57 | 41 | 63 | +476.4 | -217.1 | 0.222 | 1125ms | 67.2% | $0.45 |
+| 5 | [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions) (OpenAI) | **67.9** | 46 | 86 | 90 | 70 | -53.3 | -79.8 | 0.045 | 953ms | 91.6% | $0.17 |
+| 6 | [Liquid d1.3 Ultra](https://scalpbench.org/models/liquid-d1.3-ultra) (Liquid AI) | **62.5** | 60 | 56 | 77 | 68 | +45.8 | -260.6 | 0.090 | 1033ms | 70.7% | $0.06 |
+| 7 | [EMA-9/21 Momentum Scalp](https://scalpbench.org/models/baseline-ema-ribbon) (Quant Baseline) | **58.6** | 41 | 51 | 54 | 96 | -88.3 | -349.1 | 0.174 | - | 99.8% | - |
+| 8 | [Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14) (TypeSafe AI) | **57.6** | 29 | 74 | 80 | 85 | -173.0 | -175.5 | 0.080 | 577ms | 86.3% | $0.16 |
+| 9 | [Microsoft Decision 1.1](https://scalpbench.org/models/microsoft-decision-1.1) (Microsoft) | **50.1** | 49 | 42 | 44 | 69 | -32.2 | -326.7 | 0.212 | 985ms | 70.9% | $0.07 |
+| 10 | [Jev 1.13](https://scalpbench.org/models/typesafe-jev-1.13) (TypeSafe AI) | **48.0** | 16 | 58 | 83 | 77 | -261.7 | -280.2 | 0.070 | 768ms | 78.2% | $0.09 |
+| 11 | [Solar Decide](https://scalpbench.org/models/upstage-solar-decide) (Upstage) | **46.3** | 48 | 88 | 12 | 22 | -39.3 | -51.3 | 0.377 | 7936ms | 67.7% | $0.30 |
+| 12 | [VWAP Z-Score Reversion](https://scalpbench.org/models/baseline-vwap-reversion) (Quant Baseline) | **33.3** | 12 | 12 | 12 | 96 | -756.3 | -912.9 | 0.340 | - | 100.0% | - |
+
+## Empirical Model Selection Takeaways
+
+- **Highest All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
+- **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1) — Restraint 91, Objectivity 86; abstained through 99% of noisy chop/spike states, striking twice for +146.0 bps with only -47.4 bps drawdown.
+- **Strongest Raw Foresight / Signal Capture (68.5):** [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef) — Judgment 97 (+476.4 bps net), traded off against overconfident probabilities (ECE 0.222) and higher inference cost ($0.45/1k).
+- **Most Honest Probability Calibration (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions) — Calibration 90 (field-best ECE 0.045) and Objectivity 87 (91.6% mirror symmetry).
+- **Fastest System One Reflex (57.6):** [TypeSafe Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14) — Reflex 85 (577 ms median API latency) with strong calibration (ECE 0.080).
+
+## Multilingual Benchmark Editions (12 Languages)
+
+- [English (en)](https://scalpbench.org/)
+- [简体中文 (zh-CN)](https://scalpbench.org/zh)
+- [繁體中文 (zh-TW)](https://scalpbench.org/zh-tw)
+- [日本語 (ja)](https://scalpbench.org/ja)
+- [한국어 (ko)](https://scalpbench.org/ko)
+- [Deutsch (de)](https://scalpbench.org/de)
+- [Français (fr)](https://scalpbench.org/fr)
+- [Español (es)](https://scalpbench.org/es)
+- [Português (pt-BR)](https://scalpbench.org/pt)
+- [Русский (ru)](https://scalpbench.org/ru)
+- [العربية (ar)](https://scalpbench.org/ar)
+- [हिन्दी (hi)](https://scalpbench.org/hi)
+
+## Machine-Readable Resources
+
+- [Complete Benchmark Reference & Per-Market Tables](https://scalpbench.org/llms-full.txt)
+- [Full Leaderboard & Calibration JSON](https://scalpbench.org/data/leaderboard.json)
+- [Interactive Capability Leaderboard](https://scalpbench.org/)
+- [1-Minute Step-by-Step Replay Workbench](https://scalpbench.org/replay)
+- [Cross-Market & Condition Matrix](https://scalpbench.org/matrix)
+- [Methodology & Open-Source CLI](https://scalpbench.org/methodology)
+- [GitHub Repository (MIT)](https://github.com/tideline-sh/scalping-benchmark)

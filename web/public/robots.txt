@@ -1,4 +1,25 @@
+# ScalpBench — Open-Source Benchmark for System One Decision Models
+# Agent & LLM Discovery Endpoints:
+#   Summary Markdown: https://scalpbench.org/llms.txt
+#   Full Reference:   https://scalpbench.org/llms-full.txt
+#   Leaderboard JSON: https://scalpbench.org/data/leaderboard.json
+
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://scalpbench.org/sitemap.xml

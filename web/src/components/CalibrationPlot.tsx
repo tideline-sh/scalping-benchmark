@@ -18,12 +18,12 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
   compareBins,
   compareName,
 }) => {
-  const width = 340;
-  const height = 192;
-  const padL = 38;
+  const width = 460;
+  const height = 196;
+  const padL = 40;
   const padR = 16;
   const padT = 14;
-  const padB = 30;
+  const padB = 26;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
@@ -41,14 +41,19 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
   );
 
   const linePath = activeBins
-    .map((b, idx) => `${idx === 0 ? 'M' : 'L'} ${toX(b.pred_prob).toFixed(1)} ${toY(b.empirical_rate).toFixed(1)}`)
+    .map(
+      (b, idx) =>
+        `${idx === 0 ? 'M' : 'L'} ${toX(b.pred_prob).toFixed(1)} ${toY(b.empirical_rate).toFixed(1)}`
+    )
     .join(' ');
 
   const compPath = compActive
-    .map((b, idx) => `${idx === 0 ? 'M' : 'L'} ${toX(b.pred_prob).toFixed(1)} ${toY(b.empirical_rate).toFixed(1)}`)
+    .map(
+      (b, idx) =>
+        `${idx === 0 ? 'M' : 'L'} ${toX(b.pred_prob).toFixed(1)} ${toY(b.empirical_rate).toFixed(1)}`
+    )
     .join(' ');
 
-  // Hatched miscalibration zone polygon between empirical curve and 1:1 ideal diagonal
   const gapAreaPath =
     activeBins.length > 1
       ? [
@@ -64,29 +69,21 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
       : '';
 
   return (
-    <div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '6px',
-          padding: '5px 8px',
-          marginBottom: '6px',
-          backgroundColor: 'var(--bg-vellum)',
-          border: '1px solid var(--rule-hairline)',
-          borderRadius: '6px',
-          fontSize: '0.72rem',
-        }}
-      >
+    <div className="chart-surface">
+      <div className="chart-meta-bar">
         <span className="num" style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
-          ECE: {ece.toFixed(3)} · Brier: {brier.toFixed(3)}
+          ECE {ece.toFixed(3)} · Brier {brier.toFixed(3)}
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ color: '#174BB8', fontWeight: 600 }}>― {modelName}</span>
+        <span className="chart-legend-group">
+          <span className="chart-legend-item">
+            <span className="chart-swatch chart-swatch-primary" />
+            <span>{modelName}</span>
+          </span>
           {compareName && (
-            <span style={{ color: '#8C5808', fontWeight: 600 }}>-- {compareName}</span>
+            <span className="chart-legend-item">
+              <span className="chart-swatch chart-swatch-ref" />
+              <span>{compareName}</span>
+            </span>
           )}
         </span>
       </div>
@@ -95,29 +92,12 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
         viewBox={`0 0 ${width} ${height}`}
         width="100%"
         height="auto"
+        direction="ltr"
         role="img"
         aria-label={`Probability calibration diagram for ${modelName}, ECE ${ece.toFixed(3)}`}
-        style={{
-          display: 'block',
-          backgroundColor: '#FFFFFF',
-          border: '1px solid var(--rule-hairline)',
-          borderRadius: '8px',
-        }}
+        className="chart-svg"
       >
-        <defs>
-          <pattern
-            id="cal-gap-hatch"
-            width="6"
-            height="6"
-            patternTransform="rotate(-45 0 0)"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="6" height="6" fill="#FAEAE7" fillOpacity="0.45" />
-            <line x1="0" y1="0" x2="0" y2="6" stroke="#D97F70" strokeWidth="1.35" strokeOpacity="0.55" />
-          </pattern>
-        </defs>
-
-        {/* Gridlines */}
+        {/* Crisp Architectural Gridlines */}
         {[0, 0.25, 0.5, 0.75, 1.0].map((tick) => (
           <g key={tick}>
             <line
@@ -125,7 +105,7 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
               y1={toY(tick)}
               x2={width - padR}
               y2={toY(tick)}
-              stroke="#ECEAE2"
+              stroke="#ECE9E0"
               strokeWidth="1"
             />
             <line
@@ -133,25 +113,25 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
               y1={padT}
               x2={toX(tick)}
               y2={height - padB}
-              stroke="#ECEAE2"
+              stroke="#ECE9E0"
               strokeWidth="1"
             />
             <text
-              x={padL - 6}
+              x={padL - 7}
               y={toY(tick) + 3}
               textAnchor="end"
-              fill="#4F606E"
-              fontSize="9.5"
+              fill="#687785"
+              fontSize="9.2"
               fontFamily="var(--font-mono)"
             >
               {(tick * 100).toFixed(0)}%
             </text>
             <text
               x={toX(tick)}
-              y={height - 10}
+              y={height - 9}
               textAnchor="middle"
-              fill="#4F606E"
-              fontSize="9.5"
+              fill="#687785"
+              fontSize="9.2"
               fontFamily="var(--font-mono)"
             >
               {(tick * 100).toFixed(0)}%
@@ -159,85 +139,64 @@ export const CalibrationPlot: React.FC<CalibrationPlotProps> = ({
           </g>
         ))}
 
-        {/* Hatched Miscalibration Zone Polygon */}
-        {gapAreaPath && <path d={gapAreaPath} fill="url(#cal-gap-hatch)" />}
+        {/* Calm Miscalibration Gap Band */}
+        {gapAreaPath && <path d={gapAreaPath} fill="rgba(27, 77, 137, 0.07)" />}
 
-        {/* Ideal 1:1 Diagonal Reference */}
+        {/* Ideal 1:1 Perfect Calibration Diagonal */}
         <line
           x1={toX(0)}
           y1={toY(0)}
           x2={toX(1)}
           y2={toY(1)}
-          stroke="#4F606E"
-          strokeWidth="1.25"
-          strokeDasharray="4 3"
+          stroke="#9CA6B0"
+          strokeWidth="1.2"
+          strokeDasharray="3.5 3"
         />
 
-        {/* Head-to-Head Comparator Calibration Curve */}
+        {/* Comparator Calibration Curve */}
         {compActive.length > 1 && (
           <path
             d={compPath}
             fill="none"
-            stroke="#8C5808"
-            strokeWidth="1.75"
-            strokeDasharray="3 2.5"
+            stroke="#8A8578"
+            strokeWidth="1.5"
+            strokeDasharray="3.5 2.5"
             strokeLinecap="round"
           />
         )}
 
-        {/* Calibration Error Vertical Residuals */}
-        {activeBins.map((b) => (
-          <line
-            key={`res-${b.bin_center}`}
-            x1={toX(b.pred_prob)}
-            y1={toY(b.pred_prob)}
-            x2={toX(b.pred_prob)}
-            y2={toY(b.empirical_rate)}
-            stroke="#CF402C"
-            strokeWidth="1.4"
-            strokeOpacity="0.6"
-          />
-        ))}
-
-        {/* Empirical Curve */}
+        {/* Primary Empirical Curve */}
         {activeBins.length > 1 && (
           <path
             d={linePath}
             fill="none"
-            stroke="#1D5BD6"
-            strokeWidth="2.2"
+            stroke="#1B4D89"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         )}
 
-        {/* Bin Nodes */}
+        {/* Hollow Precision Instrument Nodes */}
         {activeBins.map((b) => {
-          const radius = Math.max(3.5, Math.min(6.8, 2.8 + Math.sqrt(b.count) * 0.22));
+          const radius = Math.max(3, Math.min(5.2, 2.4 + Math.sqrt(b.count) * 0.16));
           return (
             <circle
               key={`pt-${b.bin_center}`}
               cx={toX(b.pred_prob)}
               cy={toY(b.empirical_rate)}
               r={radius}
-              fill="#1D5BD6"
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
+              fill="#FFFFFF"
+              stroke="#1B4D89"
+              strokeWidth="1.75"
             />
           );
         })}
       </svg>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontSize: '0.72rem',
-          color: 'var(--ink-muted)',
-          marginTop: '4px',
-        }}
-      >
-        <span>X: Predicted P(+1 ATR &lt; 10m)</span>
-        <span>Y: Realized Hit Rate</span>
+
+      <div className="chart-foot-bar">
+        <span>Predicted</span>
+        <span>Realized</span>
       </div>
     </div>
   );

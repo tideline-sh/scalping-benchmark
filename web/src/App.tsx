@@ -1,78 +1,116 @@
-import React, { useEffect, useState } from 'react';
-import { Activity, BarChart3, BookOpen, ExternalLink, Grid3X3, Play } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ExternalLink,
+  Globe,
+  Grid3X3,
+  Play,
+} from 'lucide-react';
 import { LeaderboardPayload } from './types';
+import { computeTraitProfile } from './grades';
+import {
+  buildLocalizedPath,
+  clampSeoTitle,
+  LOCALE_MAP,
+  LocaleCode,
+  LOCALES,
+  recordExplicitLocaleChoice,
+  stripLocaleFromPathname,
+  UI_DICTIONARY,
+} from './i18n';
+import { trackEvent, trackPageView } from './analytics';
 import { LeaderboardView } from './components/LeaderboardView';
+import { ModelDetailView } from './components/ModelDetailView';
 import { TradeReplayView } from './components/TradeReplayView';
 import { RegimeMatrixView } from './components/RegimeMatrixView';
 import { MethodologyView } from './components/MethodologyView';
 
-type ActiveTab = 'leaderboard' | 'replay' | 'matrix' | 'methodology';
+type ActiveTab = 'leaderboard' | 'model_detail' | 'replay' | 'matrix' | 'methodology';
 
-const ROUTE_META: Record<
-  ActiveTab,
-  { path: string; title: string; description: string }
-> = {
-  leaderboard: {
-    path: '/',
-    title: 'ScalpBench — Intraday Scalping & Calibration Benchmark for Decision Models',
-    description:
-      'Open-source empirical benchmark evaluating System One Decision Models (Gemini Decision 1, TypeSafe Jev 1.14, GPT-6 Luna Decisions, Liquid d1.3, Microsoft Decision 1.1, Cloudflare Clef) on sequential 1-minute scalping across Gold, Silver, Bitcoin, and Nasdaq-100.',
-  },
-  replay: {
-    path: '/replay',
-    title: '1-Minute Trade Replay Workbench | ScalpBench',
-    description:
-      'Step bar-by-bar through normalized and mirror-inverted 1-minute candlesticks comparing System One Decision Models head-to-head on probabilities, entries, exits, and net PnL.',
-  },
-  matrix: {
-    path: '/matrix',
-    title: 'Cross-Market & Regime Performance Matrix | ScalpBench',
-    description:
-      'Compare Decision Models and quantitative baselines across Gold (XAUUSD), Silver (XAGUSD), Bitcoin (BTCUSDT), and Nasdaq-100 (NAS100) over Trend Breakout, Mean Reversion, and Volatility Spike regimes.',
-  },
-  methodology: {
-    path: '/methodology',
-    title: 'Methodology, Anti-Leakage Protocol & CLI | ScalpBench',
-    description:
-      'Technical specification of ScalpBench v1.0: single-pass System One primitives (choice, score, noul), affine P0=1000 normalization, multiplicative mirror twins, ECN spread friction, and reproducible CLI.',
-  },
+const TAB_SUBPATHS: Record<Exclude<ActiveTab, 'model_detail'>, string> = {
+  leaderboard: '/',
+  replay: '/replay',
+  matrix: '/matrix',
+  methodology: '/methodology',
 };
 
 function parseRouteFromLocation(): {
+  locale: LocaleCode;
   tab: ActiveTab;
+  modelSlug?: string;
   model?: string;
   episode?: string;
 } {
-  // Upgrade legacy #hash links cleanly if visited
+  const { locale, subPath } = stripLocaleFromPathname(window.location.pathname);
+
   const rawHash = window.location.hash.replace('#', '').trim();
   if (rawHash === 'replay' || rawHash === 'matrix' || rawHash === 'methodology') {
-    window.history.replaceState(null, '', `/${rawHash}`);
-    return { tab: rawHash };
+    const cleanTarget = buildLocalizedPath(locale, `/${rawHash}`);
+    window.history.replaceState(null, '', cleanTarget);
+    return { locale, tab: rawHash };
   }
 
-  const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(window.location.search);
   const model = params.get('model') || undefined;
   const episode = params.get('episode') || undefined;
 
-  if (cleanPath === '/replay') return { tab: 'replay', model, episode };
-  if (cleanPath === '/matrix') return { tab: 'matrix' };
-  if (cleanPath === '/methodology') return { tab: 'methodology' };
-  return { tab: 'leaderboard' };
+  if (subPath.startsWith('/models/')) {
+    const slug = decodeURIComponent(subPath.slice('/models/'.length));
+    if (slug) {
+      return { locale, tab: 'model_detail', modelSlug: slug };
+    }
+  }
+  if (subPath === '/replay') return { locale, tab: 'replay', model, episode };
+  if (subPath === '/matrix') return { locale, tab: 'matrix' };
+  if (subPath === '/methodology') return { locale, tab: 'methodology' };
+  return { locale, tab: 'leaderboard' };
 }
 
 export const App: React.FC = () => {
   const initialRoute = parseRouteFromLocation();
+  const [locale, setLocale] = useState<LocaleCode>(initialRoute.locale);
   const [data, setData] = useState<LeaderboardPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialRoute.tab);
-  const [selectedContenderId, setSelectedContenderId] = useState<string>('');
+  const [detailModelId, setDetailModelId] = useState<string>(initialRoute.modelSlug || '');
   const [replayTargetModel, setReplayTargetModel] = useState<string | undefined>(
     initialRoute.model
   );
   const [replayTargetEpisode, setReplayTargetEpisode] = useState<string | undefined>(
     initialRoute.episode
   );
+  const [langMenuOpen, setLangMenuOpen] = useState<boolean>(false);
+  const langWrapRef = useRef<HTMLDivElement | null>(null);
+
+  const t = UI_DICTIONARY[locale];
+  const localeConfig = LOCALE_MAP[locale];
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const onDocDown = (ev: MouseEvent) => {
+      if (langWrapRef.current && !langWrapRef.current.contains(ev.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setLangMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDocDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [langMenuOpen]);
+
+  useEffect(() => {
+    document.documentElement.lang = localeConfig.htmlLang;
+    document.documentElement.dir = localeConfig.dir;
+  }, [localeConfig]);
 
   useEffect(() => {
     fetch('/data/leaderboard.json')
@@ -84,8 +122,10 @@ export const App: React.FC = () => {
         setData(payload);
         if (payload.contenders.length > 0) {
           const firstDecision =
-            payload.contenders.find((c) => c.family === 'decision_model') || payload.contenders[0];
-          setSelectedContenderId(firstDecision.id);
+            payload.contenders.find((c) => c.id === 'liquid-d1.2-ultra') ||
+            payload.contenders.find((c) => c.family === 'decision_model') ||
+            payload.contenders[0];
+          setDetailModelId((prev) => prev || firstDecision.id);
         }
       })
       .catch((err) => {
@@ -96,7 +136,9 @@ export const App: React.FC = () => {
   useEffect(() => {
     const onPopState = () => {
       const parsed = parseRouteFromLocation();
+      setLocale(parsed.locale);
       setActiveTab(parsed.tab);
+      if (parsed.modelSlug) setDetailModelId(parsed.modelSlug);
       if (parsed.model) setReplayTargetModel(parsed.model);
       if (parsed.episode) setReplayTargetEpisode(parsed.episode);
     };
@@ -104,23 +146,88 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Synchronize document title, description, and canonical tag on route transitions
   useEffect(() => {
-    const meta = ROUTE_META[activeTab];
-    document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
-    const canonEl = document.querySelector('link[rel="canonical"]');
-    if (canonEl) {
-      canonEl.setAttribute(
-        'href',
-        `https://scalpbench.org${meta.path === '/' ? '/' : meta.path}`
-      );
+    let title = clampSeoTitle(t.seoHomeTitle);
+    let description = t.seoHomeDesc;
+    let subPath = '/';
+    let ogImg = 'https://scalpbench.org/og-image.png';
+
+    if (activeTab === 'model_detail' && data) {
+      const found =
+        data.contenders.find((c) => c.id === detailModelId) || data.contenders[0];
+      if (found) {
+        const prof = computeTraitProfile(found, found.overall, 24);
+        const netStr = `${found.overall.net_pnl_bps >= 0 ? '+' : ''}${found.overall.net_pnl_bps.toFixed(1)} bps`;
+        const latStr =
+          found.family === 'quant_baseline'
+            ? '-'
+            : `${found.overall.latency_p50_ms.toFixed(0)} ms`;
+        title = clampSeoTitle(t.seoModelTitle(found.display_name));
+        description = t.seoModelDesc(
+          found.display_name,
+          found.vendor,
+          prof.overallScore.toFixed(1),
+          netStr,
+          found.overall.ece.toFixed(3),
+          latStr
+        );
+        subPath = `/models/${found.id}`;
+        ogImg = `https://scalpbench.org/og/models/${found.id}.png`;
+      }
+    } else if (activeTab === 'replay') {
+      title = clampSeoTitle(t.seoReplayTitle);
+      description = t.seoReplayDesc;
+      subPath = '/replay';
+    } else if (activeTab === 'matrix') {
+      title = clampSeoTitle(t.seoMatrixTitle);
+      description = t.seoMatrixDesc;
+      subPath = '/matrix';
+    } else if (activeTab === 'methodology') {
+      title = clampSeoTitle(t.seoMethodTitle);
+      description = t.seoMethodDesc;
+      subPath = '/methodology';
     }
-  }, [activeTab]);
+
+    const localizedPath = buildLocalizedPath(locale, subPath);
+    const canonical = `https://scalpbench.org${localizedPath === '/' ? '/' : localizedPath}`;
+
+    document.title = title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', description);
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) canonEl.setAttribute('href', canonical);
+    const ogLocEl = document.querySelector('meta[property="og:locale"]');
+    if (ogLocEl) ogLocEl.setAttribute('content', localeConfig.ogLocale);
+    const ogImgEl = document.querySelector('meta[property="og:image"]');
+    if (ogImgEl) ogImgEl.setAttribute('content', ogImg);
+
+    trackPageView(window.location.pathname + window.location.search, title, locale);
+  }, [activeTab, detailModelId, data, locale, t, localeConfig]);
+
+  const getCurrentSubPath = (): string => {
+    if (activeTab === 'model_detail' && detailModelId) {
+      return `/models/${encodeURIComponent(detailModelId)}`;
+    }
+    if (activeTab === 'model_detail') {
+      return '/';
+    }
+    return TAB_SUBPATHS[activeTab];
+  };
+
+  const handleSwitchLocale = (nextLocale: LocaleCode) => {
+    setLangMenuOpen(false);
+    recordExplicitLocaleChoice(nextLocale);
+    setLocale(nextLocale);
+    const targetPath = buildLocalizedPath(nextLocale, getCurrentSubPath());
+    const targetUrl = targetPath + window.location.search;
+    if (window.location.pathname + window.location.search !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
+    }
+    trackEvent('switch_locale', { locale: nextLocale });
+  };
 
   const navigateTo = (
-    tab: ActiveTab,
+    tab: Exclude<ActiveTab, 'model_detail'>,
     query?: { model?: string; episode?: string },
     e?: React.MouseEvent
   ) => {
@@ -131,7 +238,7 @@ export const App: React.FC = () => {
       e.preventDefault();
     }
     setActiveTab(tab);
-    const base = ROUTE_META[tab].path;
+    const base = buildLocalizedPath(locale, TAB_SUBPATHS[tab]);
     const sp = new URLSearchParams();
     if (tab === 'replay') {
       if (query?.model) sp.set('model', query.model);
@@ -142,6 +249,24 @@ export const App: React.FC = () => {
     if (window.location.pathname + window.location.search !== targetUrl) {
       window.history.pushState(null, '', targetUrl);
     }
+    window.scrollTo({ top: 0 });
+  };
+
+  const navigateToModelDetail = (modelId: string, e?: React.MouseEvent) => {
+    if (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      e.preventDefault();
+    }
+    setDetailModelId(modelId);
+    setActiveTab('model_detail');
+    const targetUrl = buildLocalizedPath(locale, `/models/${encodeURIComponent(modelId)}`);
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
+    }
+    trackEvent('open_model_detail', { model_id: modelId, locale });
+    window.scrollTo({ top: 0 });
   };
 
   const handleJumpToReplay = (modelId: string, episodeId?: string) => {
@@ -149,8 +274,18 @@ export const App: React.FC = () => {
     if (episodeId) {
       setReplayTargetEpisode(episodeId);
     }
+    trackEvent('open_trade_replay', {
+      model_id: modelId,
+      episode_id: episodeId || 'default',
+      locale,
+    });
     navigateTo('replay', { model: modelId, episode: episodeId || replayTargetEpisode });
   };
+
+  const homeHref = buildLocalizedPath(locale, '/');
+  const replayHref = buildLocalizedPath(locale, '/replay');
+  const matrixHref = buildLocalizedPath(locale, '/matrix');
+  const methodHref = buildLocalizedPath(locale, '/methodology');
 
   return (
     <div>
@@ -160,7 +295,7 @@ export const App: React.FC = () => {
           <div className="shell-top-row">
             <div className="brand-cluster">
               <a
-                href="/"
+                href={homeHref}
                 onClick={(e) => navigateTo('leaderboard', undefined, e)}
                 aria-label="ScalpBench Home"
                 style={{ display: 'inline-flex', textDecoration: 'none' }}
@@ -171,71 +306,110 @@ export const App: React.FC = () => {
                   fill="none"
                   aria-hidden="true"
                 >
+                  <defs>
+                    <linearGradient
+                      id="sb-nav-steel"
+                      gradientUnits="userSpaceOnUse"
+                      x1="6"
+                      y1="46"
+                      x2="58"
+                      y2="18"
+                    >
+                      <stop stopColor="#658492" />
+                      <stop offset="0.37" stopColor="#94B5C1" />
+                      <stop offset="0.64" stopColor="#577788" />
+                      <stop offset="1" stopColor="#C1D2D6" />
+                    </linearGradient>
+                  </defs>
                   <rect
                     width="64"
                     height="64"
-                    rx="14"
+                    rx="10"
                     fill="#182732"
                     stroke="#334B5E"
                     strokeWidth="2"
                   />
-                  <rect x="31.5" y="7" width="5" height="9" rx="2.3" fill="#18B77F" />
+                  <path fill="#14B87A" d="M22 15H32.9V7H35.1V15H46V21.9L22 34.7Z" />
+                  <path fill="#E04F38" d="M18 42.1L42 29.3V49H31.1V57H28.9V49H18Z" />
+                  <path fill="#86E5BF" d="M22 33.65L46 20.85V21.9L22 34.7Z" />
+                  <path fill="#F4907E" d="M18 42.1L42 29.3V30.1L18 42.9Z" />
                   <path
-                    d="M22 18.2C22 16.43 23.43 15 25.2 15H42.8C44.57 15 46 16.43 46 18.2V20.6Q34 26.0 22 32.6V18.2Z"
-                    fill="#18B77F"
+                    fill="url(#sb-nav-steel)"
+                    d="M6 46.4C20.1 36.1 42 24.1 58 17.6C43.7 27.95 21.9 39.8 6 46.4Z"
                   />
                   <path
-                    d="M22 32.6Q34 26.0 46 20.6V22.1Q34 27.5 22 34.1V32.6Z"
-                    fill="#6FF2C3"
-                  />
-                  <rect x="27.5" y="48" width="5" height="9" rx="2.3" fill="#E0523C" />
-                  <path
-                    d="M18 43.4Q30 36.6 42 31.2V45.8C42 47.57 40.57 49 38.8 49H21.2C19.43 49 18 47.57 18 45.8V43.4Z"
-                    fill="#E0523C"
-                  />
-                  <path
-                    d="M18 41.9Q30 35.1 42 29.7V31.2Q30 36.6 18 43.4V41.9Z"
-                    fill="#FF8E7A"
-                  />
-                  <path
-                    d="M6.5 46.2Q29.8 29.8 57.5 17.8Q33.2 34.4 6.5 46.2Z"
-                    fill="#7CE7FF"
-                    fillOpacity="0.5"
-                  />
-                  <path
-                    d="M6.5 45.8Q29.8 29.4 57.5 17.8Q32.2 33.4 6.5 45.8Z"
-                    fill="#FFFFFF"
+                    fill="#F6F5F0"
+                    d="M6 46.4C20.1 36.1 42 24.1 58 17.6C43.4 26.05 21.1 38.85 6 46.4Z"
                   />
                 </svg>
               </a>
 
               <div className="brand-title-wrap">
-                <h1>
+                <div className="brand-heading">
                   <a
-                    href="/"
+                    href={homeHref}
                     onClick={(e) => navigateTo('leaderboard', undefined, e)}
                     style={{ color: 'inherit', textDecoration: 'none' }}
                   >
                     ScalpBench
                   </a>
                   <span className="version-stamp">v{data?.version || '1.0'}</span>
-                </h1>
-                <p className="brand-subtitle">
-                  Sequential 1-Minute Intraday Scalping &amp; Calibration Benchmark for System One Decision Models
-                </p>
+                </div>
+                <p className="brand-subtitle">{t.siteSubtitle}</p>
               </div>
             </div>
 
             <div className="shell-actions">
+              <div className="lang-dropdown" ref={langWrapRef}>
+                <button
+                  type="button"
+                  className="btn-shell-ghost lang-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded={langMenuOpen}
+                  aria-label="Language"
+                  onClick={() => setLangMenuOpen((prev) => !prev)}
+                >
+                  <Globe size={14} strokeWidth={1.9} aria-hidden="true" />
+                  <span>{localeConfig.nativeName}</span>
+                  <ChevronDown
+                    size={13}
+                    strokeWidth={2}
+                    className={`lang-chevron ${langMenuOpen ? 'is-open' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {langMenuOpen && (
+                  <div className="lang-menu" role="listbox" aria-label="Language">
+                    {LOCALES.map((loc) => {
+                      const active = loc.code === locale;
+                      return (
+                        <button
+                          key={loc.code}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          className={`lang-option ${active ? 'is-active' : ''}`}
+                          onClick={() => handleSwitchLocale(loc.code)}
+                        >
+                          <span>{loc.nativeName}</span>
+                          {active && <Check size={13} strokeWidth={2.3} aria-hidden="true" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
               <a
                 id="primary-replay-cta"
-                href="/replay"
+                href={replayHref}
                 className="btn-primary-action"
                 style={{ textDecoration: 'none' }}
                 onClick={(e) => navigateTo('replay', undefined, e)}
               >
                 <Play size={14} strokeWidth={2.2} />
-                Inspect Trade Replay
+                {t.inspectReplayCta}
               </a>
               <a
                 href="https://github.com/tideline-sh/scalping-benchmark"
@@ -252,63 +426,65 @@ export const App: React.FC = () => {
           <div className="shell-bottom-row">
             <nav className="nav-tabs" aria-label="Benchmark workbench sections">
               <a
-                href="/"
-                aria-current={activeTab === 'leaderboard' ? 'page' : undefined}
+                href={homeHref}
+                aria-current={
+                  activeTab === 'leaderboard' || activeTab === 'model_detail' ? 'page' : undefined
+                }
                 className="nav-tab"
                 onClick={(e) => navigateTo('leaderboard', undefined, e)}
               >
                 <BarChart3 size={15} strokeWidth={1.9} />
-                Leaderboard &amp; Calibration
+                {t.navLeaderboard}
               </a>
               <a
-                href="/replay"
+                href={replayHref}
                 aria-current={activeTab === 'replay' ? 'page' : undefined}
                 className="nav-tab"
                 onClick={(e) => navigateTo('replay', undefined, e)}
               >
                 <Activity size={15} strokeWidth={1.9} />
-                1m Trade Replay
+                {t.navReplay}
               </a>
               <a
-                href="/matrix"
+                href={matrixHref}
                 aria-current={activeTab === 'matrix' ? 'page' : undefined}
                 className="nav-tab"
                 onClick={(e) => navigateTo('matrix', undefined, e)}
               >
                 <Grid3X3 size={15} strokeWidth={1.9} />
-                Regime &amp; Asset Matrix
+                {t.navMatrix}
               </a>
               <a
-                href="/methodology"
+                href={methodHref}
                 aria-current={activeTab === 'methodology' ? 'page' : undefined}
                 className="nav-tab"
                 onClick={(e) => navigateTo('methodology', undefined, e)}
               >
                 <BookOpen size={15} strokeWidth={1.9} />
-                Methodology &amp; CLI
+                {t.navMethodology}
               </a>
             </nav>
 
             <div className="spec-stub-row" aria-label="Benchmark protocol summary">
               <div className="spec-cell">
-                <span className="spec-cell-label">Markets</span>
-                <span className="spec-cell-val">XAU · XAG · BTC · NQ</span>
+                <span className="spec-cell-label">{t.specMarkets}</span>
+                <span className="spec-cell-val num">XAU · XAG · BTC · NQ</span>
               </div>
               <div className="spec-cell">
-                <span className="spec-cell-label">Suite</span>
-                <span className="spec-cell-val">
+                <span className="spec-cell-label">{t.specSuite}</span>
+                <span className="spec-cell-val num">
                   {data ? `${data.protocol.total_episodes} Eps (12+12M)` : '24 Eps (12+12M)'}
                 </span>
               </div>
               <div className="spec-cell">
-                <span className="spec-cell-label">Calls / Model</span>
-                <span className="spec-cell-val">
+                <span className="spec-cell-label">{t.specCalls}</span>
+                <span className="spec-cell-val num">
                   {data ? `${data.protocol.decisions_per_model} Closed-Loop` : '720 Closed-Loop'}
                 </span>
               </div>
               <div className="spec-cell">
-                <span className="spec-cell-label">Primitives</span>
-                <span className="spec-cell-val">choice · score · noul</span>
+                <span className="spec-cell-label">{t.specPrimitives}</span>
+                <span className="spec-cell-val num">choice · score · noul</span>
               </div>
             </div>
           </div>
@@ -324,7 +500,10 @@ export const App: React.FC = () => {
         )}
 
         {!data && !error && (
-          <div className="plate" style={{ padding: '36px', textAlign: 'center', color: 'var(--ink-muted)' }}>
+          <div
+            className="plate"
+            style={{ padding: '36px', textAlign: 'center', color: 'var(--ink-muted)' }}
+          >
             Loading empirical benchmark records...
           </div>
         )}
@@ -332,8 +511,20 @@ export const App: React.FC = () => {
         {data && activeTab === 'leaderboard' && (
           <LeaderboardView
             data={data}
-            selectedId={selectedContenderId}
-            onSelectContender={setSelectedContenderId}
+            locale={locale}
+            onOpenModelDetail={navigateToModelDetail}
+            onJumpToReplay={handleJumpToReplay}
+            onOpenMethodology={(e) => navigateTo('methodology', undefined, e)}
+          />
+        )}
+
+        {data && activeTab === 'model_detail' && (
+          <ModelDetailView
+            data={data}
+            locale={locale}
+            modelId={detailModelId}
+            onNavigateHome={(e) => navigateTo('leaderboard', undefined, e)}
+            onSelectModelPage={navigateToModelDetail}
             onJumpToReplay={handleJumpToReplay}
           />
         )}
@@ -341,36 +532,66 @@ export const App: React.FC = () => {
         {data && activeTab === 'replay' && (
           <TradeReplayView
             leaderboard={data}
+            locale={locale}
             initialModelA={replayTargetModel}
             initialEpisodeId={replayTargetEpisode}
+            onOpenModelDetail={navigateToModelDetail}
           />
         )}
 
         {data && activeTab === 'matrix' && (
-          <RegimeMatrixView data={data} onJumpToReplay={handleJumpToReplay} />
+          <RegimeMatrixView
+            data={data}
+            locale={locale}
+            onOpenModelDetail={navigateToModelDetail}
+            onJumpToReplay={handleJumpToReplay}
+          />
         )}
 
-        {data && activeTab === 'methodology' && <MethodologyView data={data} />}
+        {data && activeTab === 'methodology' && (
+          <MethodologyView
+            data={data}
+            locale={locale}
+            onOpenModelDetail={navigateToModelDetail}
+          />
+        )}
       </main>
 
       <footer className="site-footer">
         <div>
-          <strong>ScalpBench v{data?.version || '1.0.0'}</strong> · Open-source empirical benchmark
-          for System One Decision Models · MIT License ·{' '}
+          <strong>ScalpBench v{data?.version || '1.0.0'}</strong> ·{' '}
+          <a href={homeHref} onClick={(e) => navigateTo('leaderboard', undefined, e)}>
+            {t.navLeaderboard}
+          </a>{' '}
+          ·{' '}
+          <a href={replayHref} onClick={(e) => navigateTo('replay', undefined, e)}>
+            {t.navReplay}
+          </a>{' '}
+          ·{' '}
+          <a href={matrixHref} onClick={(e) => navigateTo('matrix', undefined, e)}>
+            {t.navMatrix}
+          </a>{' '}
+          ·{' '}
+          <a href={methodHref} onClick={(e) => navigateTo('methodology', undefined, e)}>
+            {t.navMethodology}
+          </a>{' '}
+          ·{' '}
           <a
             href="https://github.com/tideline-sh/scalping-benchmark"
             target="_blank"
             rel="noopener noreferrer"
           >
-            tideline-sh/scalping-benchmark
-          </a>
+            GitHub
+          </a>{' '}
+          · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> ·{' '}
+          <a href="/data/leaderboard.json">JSON</a>
         </div>
         <div>
           Seed: <span className="num">{data?.seed || 20261206}</span> · Updated:{' '}
           <span className="num">
             {data?.generated_at ? data.generated_at.slice(0, 10) : '2026-12-06'}
           </span>{' '}
-          · Research benchmark only, not financial advice
+          · {t.footerDisclaimer}
         </div>
       </footer>
     </div>

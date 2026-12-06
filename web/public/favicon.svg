@@ -1,20 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Deep Prussian-Slate Squircle Chassis -->
-  <rect width="64" height="64" rx="14" fill="#111C24"/>
-
-  <!-- Upper Bullish Green Candle (100% Plumb Vertical, sheared +2px right along slash momentum) -->
-  <rect x="31.5" y="7" width="5" height="9" rx="2.3" fill="#18B77F"/>
-  <path d="M22 18.2C22 16.43 23.43 15 25.2 15H42.8C44.57 15 46 16.43 46 18.2V20.6Q34 26.0 22 32.6V18.2Z" fill="#18B77F"/>
-  <!-- Sliced Watermelon-Rind / Mint Specular Bevel -->
-  <path d="M22 32.6Q34 26.0 46 20.6V22.1Q34 27.5 22 34.1V32.6Z" fill="#6FF2C3"/>
-
-  <!-- Lower Bearish Watermelon-Red Candle (100% Plumb Vertical, sheared -2px left) -->
-  <rect x="27.5" y="48" width="5" height="9" rx="2.3" fill="#E0523C"/>
-  <path d="M18 43.4Q30 36.6 42 31.2V45.8C42 47.57 40.57 49 38.8 49H21.2C19.43 49 18 47.57 18 45.8V43.4Z" fill="#E0523C"/>
-  <!-- Sliced Watermelon-Core Coral Specular Bevel -->
-  <path d="M18 41.9Q30 35.1 42 29.7V31.2Q30 36.6 18 43.4V41.9Z" fill="#FF8E7A"/>
-
-  <!-- Sweeping Katana Crescent Arc with Subtle Icy Edge Gleam -->
-  <path d="M6.5 46.2Q29.8 29.8 57.5 17.8Q33.2 34.4 6.5 46.2Z" fill="#7CE7FF" fill-opacity="0.5"/>
-  <path d="M6.5 45.8Q29.8 29.4 57.5 17.8Q32.2 33.4 6.5 45.8Z" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sb-steel" gradientUnits="userSpaceOnUse" x1="6" y1="46" x2="58" y2="18">
+      <stop stop-color="#658492"/>
+      <stop offset=".37" stop-color="#94B5C1"/>
+      <stop offset=".64" stop-color="#577788"/>
+      <stop offset="1" stop-color="#C1D2D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="10" fill="#111C24"/>
+  <!-- Sharp 90-degree institutional OHLC upper bullish green half + crisp 2.2px wick -->
+  <path fill="#14B87A" d="M22 15H32.9V7H35.1V15H46V21.9L22 34.7Z"/>
+  <!-- Sharp 90-degree lower bearish vermilion half + crisp 2.2px wick -->
+  <path fill="#E04F38" d="M18 42.1L42 29.3V49H31.1V57H28.9V49H18Z"/>
+  <!-- Crisp cut-plane inner bevels -->
+  <path fill="#86E5BF" d="M22 33.65L46 20.85V21.9L22 34.7Z"/>
+  <path fill="#F4907E" d="M18 42.1L42 29.3V30.1L18 42.9Z"/>
+  <!-- Two-facet polished katana blade ridge converging to needle points -->
+  <path fill="url(#sb-steel)" d="M6 46.4C20.1 36.1 42 24.1 58 17.6C43.7 27.95 21.9 39.8 6 46.4Z"/>
+  <path fill="#F6F5F0" d="M6 46.4C20.1 36.1 42 24.1 58 17.6C43.4 26.05 21.1 38.85 6 46.4Z"/>
 </svg>
