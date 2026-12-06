@@ -80,7 +80,7 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
     let cancelled = false;
     setLoading(true);
     setError(null);
-    fetch(`./data/episodes/${episodeId}.json`)
+    fetch(`/data/episodes/${episodeId}.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

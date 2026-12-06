@@ -3,28 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ScalpBench — Intraday Scalping Benchmark for System One Decision Models</title>
+    <title>ScalpBench — Intraday Scalping &amp; Calibration Benchmark for Decision Models</title>
     <meta
       name="description"
-      content="Open-source empirical benchmark evaluating System One Decision Models (Gemini Decision 1, TypeSafe Jev, GPT-6 Luna Decisions, Liquid d1.3, Microsoft Decision, Cloudflare Clef) on sequential 1-minute scalping across Gold, Silver, Bitcoin, and Nasdaq-100."
+      content="Open-source empirical benchmark evaluating System One Decision Models (Gemini Decision 1, TypeSafe Jev 1.14, GPT-6 Luna Decisions, Liquid d1.3, Microsoft Decision 1.1, Cloudflare Clef) on sequential 1-minute scalping across Gold, Silver, Bitcoin, and Nasdaq-100."
     />
     <meta
       name="keywords"
-      content="ScalpBench, Decision Models, System One Models, Gemini Decision 1, Google Decisions API, TypeSafe Jev, GPT-6 Luna Decisions, Liquid d1.3, AI Trading Benchmark, Scalping Benchmark, Probability Calibration, ECE"
+      content="ScalpBench, Decision Models, System One AI, Gemini Decision 1, Google Decisions API, TypeSafe Jev, GPT-6 Luna Decisions, Liquid d1.3 Ultra, Cloudflare Clef, AI Trading Benchmark, Scalping Benchmark, Expected Calibration Error, ECE"
     />
     <meta name="author" content="Tideline" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#111C24" />
     <link rel="canonical" href="https://scalpbench.org/" />
 
     <!-- Favicons & App Icons -->
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="ScalpBench" />
     <meta property="og:url" content="https://scalpbench.org/" />
     <meta
@@ -36,11 +38,13 @@
       content="Evaluating System One models on closed-loop 1-minute execution, drawdown discipline, mirror-inversion bias, and probability calibration across XAUUSD, XAGUSD, BTCUSDT, and NAS100."
     />
     <meta property="og:image" content="https://scalpbench.org/og-image.png" />
+    <meta property="og:image:secure_url" content="https://scalpbench.org/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="ScalpBench Leaderboard comparing System One Decision Models on Net PnL, Mirror Symmetry, Calibration Error, and Latency"
+      content="ScalpBench v1.0 Leaderboard comparing System One Decision Models on Net PnL, Mirror Symmetry, Calibration Error, and Latency"
     />
 
     <!-- Twitter / X Card -->
@@ -55,48 +59,16 @@
       content="Zero-output-token System One models tested bar-by-bar across Gold, Silver, Bitcoin, and Nasdaq-100 with spread friction and mirror-inverted anti-bias episodes."
     />
     <meta name="twitter:image" content="https://scalpbench.org/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="ScalpBench v1.0 Leaderboard comparing System One Decision Models"
+    />
 
-    <!-- Structured Data (JSON-LD Dataset + WebApplication) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Dataset",
-            "name": "ScalpBench v1.0 — Decision Model Intraday Scalping Benchmark",
-            "description": "Sequential 1-minute scalping benchmark evaluating commercial System One Decision Models and quantitative baselines across anonymized, price-anchored, and mirror-inverted historical episodes of Gold (XAUUSD), Silver (XAGUSD), Bitcoin (BTCUSDT), and Nasdaq-100 (NAS100).",
-            "url": "https://scalpbench.org/",
-            "sameAs": "https://github.com/tideline-sh/scalping-benchmark",
-            "version": "1.0.0",
-            "license": "https://opensource.org/licenses/MIT",
-            "isAccessibleForFree": true,
-            "creator": {
-              "@type": "Organization",
-              "name": "Tideline",
-              "url": "https://github.com/tideline-sh"
-            },
-            "keywords": [
-              "Decision Models",
-              "System One AI",
-              "Gemini Decision 1",
-              "TypeSafe Jev",
-              "Intraday Scalping",
-              "Probability Calibration"
-            ]
-          },
-          {
-            "@type": "WebApplication",
-            "name": "ScalpBench Workbench",
-            "url": "https://scalpbench.org/",
-            "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "All"
-          }
-        ]
-      }
-    </script>
+    <!-- Structured Data Placeholder Replaced at Build Time by prerender-routes.mjs -->
+    <!-- SCALPBENCH_JSONLD -->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!-- SCALPBENCH_SSR_FALLBACK --></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

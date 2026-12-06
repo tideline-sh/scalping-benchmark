@@ -310,6 +310,7 @@ input {
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: -0.01em;
+  text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   transition: color 140ms ease, border-color 140ms ease;
@@ -317,7 +318,8 @@ input {
 .nav-tab:hover {
   color: var(--shell-ink);
 }
-.nav-tab[aria-selected="true"] {
+.nav-tab[aria-selected="true"],
+.nav-tab[aria-current="page"] {
   color: #ffffff;
   border-bottom-color: #5b91ff;
 }

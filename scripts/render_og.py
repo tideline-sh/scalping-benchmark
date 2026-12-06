@@ -142,16 +142,16 @@ def main() -> None:
 <body>
   <div class="top-shell">
     <div class="brand">
-      <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
-        <rect width="64" height="64" rx="12" fill="#182732" stroke="#334B5E" stroke-width="2"/>
-        <line x1="10" y1="32" x2="54" y2="32" stroke="#637B8E" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <line x1="20" y1="13" x2="20" y2="29" stroke="#18A974" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="16" y="17" width="8" height="9" rx="1.5" fill="#18A974"/>
-        <line x1="32" y1="11" x2="32" y2="28" stroke="#18A974" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="28" y="14" width="8" height="11" rx="1.5" fill="#18A974"/>
-        <line x1="44" y1="35" x2="44" y2="51" stroke="#E0523C" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="40" y="37" width="8" height="10" rx="1.5" fill="#E0523C"/>
-        <circle cx="44" cy="20" r="4" fill="#4D89FF"/>
+      <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+        <rect width="64" height="64" rx="14" fill="#182732" stroke="#334B5E" stroke-width="2"/>
+        <rect x="31.5" y="7" width="5" height="9" rx="2.3" fill="#18B77F"/>
+        <path d="M22 18.2C22 16.43 23.43 15 25.2 15H42.8C44.57 15 46 16.43 46 18.2V20.6Q34 26.0 22 32.6V18.2Z" fill="#18B77F"/>
+        <path d="M22 32.6Q34 26.0 46 20.6V22.1Q34 27.5 22 34.1V32.6Z" fill="#6FF2C3"/>
+        <rect x="27.5" y="48" width="5" height="9" rx="2.3" fill="#E0523C"/>
+        <path d="M18 43.4Q30 36.6 42 31.2V45.8C42 47.57 40.57 49 38.8 49H21.2C19.43 49 18 47.57 18 45.8V43.4Z" fill="#E0523C"/>
+        <path d="M18 41.9Q30 35.1 42 29.7V31.2Q30 36.6 18 43.4V41.9Z" fill="#FF8E7A"/>
+        <path d="M6.5 46.2Q29.8 29.8 57.5 17.8Q33.2 34.4 6.5 46.2Z" fill="#7CE7FF" fill-opacity="0.5"/>
+        <path d="M6.5 45.8Q29.8 29.4 57.5 17.8Q32.2 33.4 6.5 45.8Z" fill="#FFFFFF"/>
       </svg>
       <div>
         <h1>ScalpBench <span class="ver">v1.0</span></h1>

@@ -8,23 +8,74 @@ import { MethodologyView } from './components/MethodologyView';
 
 type ActiveTab = 'leaderboard' | 'replay' | 'matrix' | 'methodology';
 
+const ROUTE_META: Record<
+  ActiveTab,
+  { path: string; title: string; description: string }
+> = {
+  leaderboard: {
+    path: '/',
+    title: 'ScalpBench — Intraday Scalping & Calibration Benchmark for Decision Models',
+    description:
+      'Open-source empirical benchmark evaluating System One Decision Models (Gemini Decision 1, TypeSafe Jev 1.14, GPT-6 Luna Decisions, Liquid d1.3, Microsoft Decision 1.1, Cloudflare Clef) on sequential 1-minute scalping across Gold, Silver, Bitcoin, and Nasdaq-100.',
+  },
+  replay: {
+    path: '/replay',
+    title: '1-Minute Trade Replay Workbench | ScalpBench',
+    description:
+      'Step bar-by-bar through normalized and mirror-inverted 1-minute candlesticks comparing System One Decision Models head-to-head on probabilities, entries, exits, and net PnL.',
+  },
+  matrix: {
+    path: '/matrix',
+    title: 'Cross-Market & Regime Performance Matrix | ScalpBench',
+    description:
+      'Compare Decision Models and quantitative baselines across Gold (XAUUSD), Silver (XAGUSD), Bitcoin (BTCUSDT), and Nasdaq-100 (NAS100) over Trend Breakout, Mean Reversion, and Volatility Spike regimes.',
+  },
+  methodology: {
+    path: '/methodology',
+    title: 'Methodology, Anti-Leakage Protocol & CLI | ScalpBench',
+    description:
+      'Technical specification of ScalpBench v1.0: single-pass System One primitives (choice, score, noul), affine P0=1000 normalization, multiplicative mirror twins, ECN spread friction, and reproducible CLI.',
+  },
+};
+
+function parseRouteFromLocation(): {
+  tab: ActiveTab;
+  model?: string;
+  episode?: string;
+} {
+  // Upgrade legacy #hash links cleanly if visited
+  const rawHash = window.location.hash.replace('#', '').trim();
+  if (rawHash === 'replay' || rawHash === 'matrix' || rawHash === 'methodology') {
+    window.history.replaceState(null, '', `/${rawHash}`);
+    return { tab: rawHash };
+  }
+
+  const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(window.location.search);
+  const model = params.get('model') || undefined;
+  const episode = params.get('episode') || undefined;
+
+  if (cleanPath === '/replay') return { tab: 'replay', model, episode };
+  if (cleanPath === '/matrix') return { tab: 'matrix' };
+  if (cleanPath === '/methodology') return { tab: 'methodology' };
+  return { tab: 'leaderboard' };
+}
+
 export const App: React.FC = () => {
+  const initialRoute = parseRouteFromLocation();
   const [data, setData] = useState<LeaderboardPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'replay' || hash === 'matrix' || hash === 'methodology') {
-      return hash;
-    }
-    return 'leaderboard';
-  });
-
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialRoute.tab);
   const [selectedContenderId, setSelectedContenderId] = useState<string>('');
-  const [replayTargetModel, setReplayTargetModel] = useState<string | undefined>(undefined);
-  const [replayTargetEpisode, setReplayTargetEpisode] = useState<string | undefined>(undefined);
+  const [replayTargetModel, setReplayTargetModel] = useState<string | undefined>(
+    initialRoute.model
+  );
+  const [replayTargetEpisode, setReplayTargetEpisode] = useState<string | undefined>(
+    initialRoute.episode
+  );
 
   useEffect(() => {
-    fetch('./data/leaderboard.json')
+    fetch('/data/leaderboard.json')
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -42,9 +93,55 @@ export const App: React.FC = () => {
       });
   }, []);
 
-  const switchTab = (tab: ActiveTab) => {
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseRouteFromLocation();
+      setActiveTab(parsed.tab);
+      if (parsed.model) setReplayTargetModel(parsed.model);
+      if (parsed.episode) setReplayTargetEpisode(parsed.episode);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Synchronize document title, description, and canonical tag on route transitions
+  useEffect(() => {
+    const meta = ROUTE_META[activeTab];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) {
+      canonEl.setAttribute(
+        'href',
+        `https://scalpbench.org${meta.path === '/' ? '/' : meta.path}`
+      );
+    }
+  }, [activeTab]);
+
+  const navigateTo = (
+    tab: ActiveTab,
+    query?: { model?: string; episode?: string },
+    e?: React.MouseEvent
+  ) => {
+    if (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      e.preventDefault();
+    }
     setActiveTab(tab);
-    window.history.replaceState(null, '', `#${tab}`);
+    const base = ROUTE_META[tab].path;
+    const sp = new URLSearchParams();
+    if (tab === 'replay') {
+      if (query?.model) sp.set('model', query.model);
+      if (query?.episode) sp.set('episode', query.episode);
+    }
+    const qs = sp.toString();
+    const targetUrl = qs ? `${base}?${qs}` : base;
+    if (window.location.pathname + window.location.search !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
+    }
   };
 
   const handleJumpToReplay = (modelId: string, episodeId?: string) => {
@@ -52,7 +149,7 @@ export const App: React.FC = () => {
     if (episodeId) {
       setReplayTargetEpisode(episodeId);
     }
-    switchTab('replay');
+    navigateTo('replay', { model: modelId, episode: episodeId || replayTargetEpisode });
   };
 
   return (
@@ -62,26 +159,65 @@ export const App: React.FC = () => {
         <div className="shell-inner">
           <div className="shell-top-row">
             <div className="brand-cluster">
-              <svg
-                className="brand-mark"
-                viewBox="0 0 64 64"
-                fill="none"
-                aria-hidden="true"
+              <a
+                href="/"
+                onClick={(e) => navigateTo('leaderboard', undefined, e)}
+                aria-label="ScalpBench Home"
+                style={{ display: 'inline-flex', textDecoration: 'none' }}
               >
-                <rect width="64" height="64" rx="12" fill="#182732" stroke="#334B5E" strokeWidth="2" />
-                <line x1="10" y1="32" x2="54" y2="32" stroke="#637B8E" strokeWidth="1.5" strokeDasharray="3 3" />
-                <line x1="20" y1="13" x2="20" y2="29" stroke="#18A974" strokeWidth="2.5" strokeLinecap="round" />
-                <rect x="16" y="17" width="8" height="9" rx="1.5" fill="#18A974" />
-                <line x1="32" y1="11" x2="32" y2="28" stroke="#18A974" strokeWidth="2.5" strokeLinecap="round" />
-                <rect x="28" y="14" width="8" height="11" rx="1.5" fill="#18A974" />
-                <line x1="44" y1="35" x2="44" y2="51" stroke="#E0523C" strokeWidth="2.5" strokeLinecap="round" />
-                <rect x="40" y="37" width="8" height="10" rx="1.5" fill="#E0523C" />
-                <circle cx="44" cy="20" r="4" fill="#4D89FF" />
-              </svg>
+                <svg
+                  className="brand-mark"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    width="64"
+                    height="64"
+                    rx="14"
+                    fill="#182732"
+                    stroke="#334B5E"
+                    strokeWidth="2"
+                  />
+                  <rect x="31.5" y="7" width="5" height="9" rx="2.3" fill="#18B77F" />
+                  <path
+                    d="M22 18.2C22 16.43 23.43 15 25.2 15H42.8C44.57 15 46 16.43 46 18.2V20.6Q34 26.0 22 32.6V18.2Z"
+                    fill="#18B77F"
+                  />
+                  <path
+                    d="M22 32.6Q34 26.0 46 20.6V22.1Q34 27.5 22 34.1V32.6Z"
+                    fill="#6FF2C3"
+                  />
+                  <rect x="27.5" y="48" width="5" height="9" rx="2.3" fill="#E0523C" />
+                  <path
+                    d="M18 43.4Q30 36.6 42 31.2V45.8C42 47.57 40.57 49 38.8 49H21.2C19.43 49 18 47.57 18 45.8V43.4Z"
+                    fill="#E0523C"
+                  />
+                  <path
+                    d="M18 41.9Q30 35.1 42 29.7V31.2Q30 36.6 18 43.4V41.9Z"
+                    fill="#FF8E7A"
+                  />
+                  <path
+                    d="M6.5 46.2Q29.8 29.8 57.5 17.8Q33.2 34.4 6.5 46.2Z"
+                    fill="#7CE7FF"
+                    fillOpacity="0.5"
+                  />
+                  <path
+                    d="M6.5 45.8Q29.8 29.4 57.5 17.8Q32.2 33.4 6.5 45.8Z"
+                    fill="#FFFFFF"
+                  />
+                </svg>
+              </a>
 
               <div className="brand-title-wrap">
                 <h1>
-                  ScalpBench
+                  <a
+                    href="/"
+                    onClick={(e) => navigateTo('leaderboard', undefined, e)}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                  >
+                    ScalpBench
+                  </a>
                   <span className="version-stamp">v{data?.version || '1.0'}</span>
                 </h1>
                 <p className="brand-subtitle">
@@ -91,15 +227,16 @@ export const App: React.FC = () => {
             </div>
 
             <div className="shell-actions">
-              <button
+              <a
                 id="primary-replay-cta"
-                type="button"
+                href="/replay"
                 className="btn-primary-action"
-                onClick={() => switchTab('replay')}
+                style={{ textDecoration: 'none' }}
+                onClick={(e) => navigateTo('replay', undefined, e)}
               >
                 <Play size={14} strokeWidth={2.2} />
                 Inspect Trade Replay
-              </button>
+              </a>
               <a
                 href="https://github.com/tideline-sh/scalping-benchmark"
                 target="_blank"
@@ -113,47 +250,43 @@ export const App: React.FC = () => {
           </div>
 
           <div className="shell-bottom-row">
-            <nav className="nav-tabs" role="tablist" aria-label="Benchmark workbench sections">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'leaderboard'}
+            <nav className="nav-tabs" aria-label="Benchmark workbench sections">
+              <a
+                href="/"
+                aria-current={activeTab === 'leaderboard' ? 'page' : undefined}
                 className="nav-tab"
-                onClick={() => switchTab('leaderboard')}
+                onClick={(e) => navigateTo('leaderboard', undefined, e)}
               >
                 <BarChart3 size={15} strokeWidth={1.9} />
                 Leaderboard &amp; Calibration
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'replay'}
+              </a>
+              <a
+                href="/replay"
+                aria-current={activeTab === 'replay' ? 'page' : undefined}
                 className="nav-tab"
-                onClick={() => switchTab('replay')}
+                onClick={(e) => navigateTo('replay', undefined, e)}
               >
                 <Activity size={15} strokeWidth={1.9} />
                 1m Trade Replay
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'matrix'}
+              </a>
+              <a
+                href="/matrix"
+                aria-current={activeTab === 'matrix' ? 'page' : undefined}
                 className="nav-tab"
-                onClick={() => switchTab('matrix')}
+                onClick={(e) => navigateTo('matrix', undefined, e)}
               >
                 <Grid3X3 size={15} strokeWidth={1.9} />
                 Regime &amp; Asset Matrix
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'methodology'}
+              </a>
+              <a
+                href="/methodology"
+                aria-current={activeTab === 'methodology' ? 'page' : undefined}
                 className="nav-tab"
-                onClick={() => switchTab('methodology')}
+                onClick={(e) => navigateTo('methodology', undefined, e)}
               >
                 <BookOpen size={15} strokeWidth={1.9} />
                 Methodology &amp; CLI
-              </button>
+              </a>
             </nav>
 
             <div className="spec-stub-row" aria-label="Benchmark protocol summary">
