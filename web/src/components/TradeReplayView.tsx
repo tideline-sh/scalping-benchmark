@@ -1,0 +1,800 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  CandlestickSeries,
+  ColorType,
+  createChart,
+  createSeriesMarkers,
+  IChartApi,
+  ISeriesApi,
+  ISeriesMarkersPluginApi,
+  LineSeries,
+  LineStyle,
+  SeriesMarker,
+  Time,
+  UTCTimestamp,
+} from 'lightweight-charts';
+import { FlipVertical2, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
+import { EpisodeReplayBundle, LeaderboardPayload, TrajectoryStep } from '../types';
+
+interface TradeReplayViewProps {
+  leaderboard: LeaderboardPayload;
+  initialModelA?: string;
+  initialEpisodeId?: string;
+}
+
+const REGIME_LABELS: Record<string, string> = {
+  trend_breakout: 'Trend Breakout',
+  mean_reversion: 'Mean Reversion',
+  volatility_spike: 'Volatility Spike',
+};
+
+export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
+  leaderboard,
+  initialModelA,
+  initialEpisodeId,
+}) => {
+  const firstSysOne = leaderboard.contenders.find((c) => c.family === 'decision_model')?.id;
+  const defaultModelA = initialModelA || firstSysOne || leaderboard.contenders[0]?.id || '';
+  const defaultModelB =
+    leaderboard.contenders.find((c) => c.id !== defaultModelA && c.family === 'decision_model')?.id ||
+    leaderboard.contenders[1]?.id ||
+    defaultModelA;
+
+  const [episodeId, setEpisodeId] = useState<string>(
+    initialEpisodeId || leaderboard.episodes_index[0]?.id || 'EP-01'
+  );
+  const [modelA, setModelA] = useState<string>(defaultModelA);
+  const [modelB, setModelB] = useState<string>(defaultModelB);
+  const [bundle, setBundle] = useState<EpisodeReplayBundle | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const [stepCursor, setStepCursor] = useState<number>(29);
+  const [playing, setPlaying] = useState<boolean>(false);
+  const [speedMs, setSpeedMs] = useState<number>(380);
+
+  const chartContainerRef = useRef<HTMLDivElement | null>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+  const candleSeriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
+  const vwapSeriesRef = useRef<ISeriesApi<'Line'> | null>(null);
+  const emaSeriesRef = useRef<ISeriesApi<'Line'> | null>(null);
+  const markersPluginRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
+
+  useEffect(() => {
+    if (initialModelA && initialModelA !== modelA) {
+      setModelA(initialModelA);
+      if (initialModelA === modelB) {
+        const alt = leaderboard.contenders.find((c) => c.id !== initialModelA)?.id;
+        if (alt) setModelB(alt);
+      }
+    }
+  }, [initialModelA]);
+
+  useEffect(() => {
+    if (initialEpisodeId) {
+      setEpisodeId(initialEpisodeId);
+    }
+  }, [initialEpisodeId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    fetch(`./data/episodes/${episodeId}.json`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((json: EpisodeReplayBundle) => {
+        if (!cancelled) {
+          setBundle(json);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(`Could not load episode ${episodeId}: ${String(err)}`);
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [episodeId]);
+
+  // Playback timer
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setStepCursor((prev) => {
+        if (prev >= 29) {
+          setPlaying(false);
+          return 29;
+        }
+        return prev + 1;
+      });
+    }, speedMs);
+    return () => window.clearInterval(timer);
+  }, [playing, speedMs]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        setPlaying(false);
+        setStepCursor((s) => Math.min(29, s + 1));
+      } else if (e.key === 'ArrowLeft') {
+        setPlaying(false);
+        setStepCursor((s) => Math.max(0, s - 1));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Initialize TradingView Lightweight Chart
+  useEffect(() => {
+    const el = chartContainerRef.current;
+    if (!el) return;
+
+    const chart = createChart(el, {
+      width: el.clientWidth,
+      height: 330,
+      layout: {
+        background: { type: ColorType.Solid, color: '#FFFFFF' },
+        textColor: '#374653',
+        fontFamily: '"JetBrains Mono", monospace',
+        fontSize: 11,
+      },
+      grid: {
+        vertLines: { color: '#ECEAE2' },
+        horzLines: { color: '#ECEAE2' },
+      },
+      rightPriceScale: {
+        borderColor: '#D4D1C7',
+      },
+      timeScale: {
+        borderColor: '#D4D1C7',
+        timeVisible: true,
+        secondsVisible: false,
+      },
+      crosshair: {
+        vertLine: { color: '#4F606E', width: 1, style: LineStyle.Dashed },
+        horzLine: { color: '#4F606E', width: 1, style: LineStyle.Dashed },
+      },
+    });
+
+    const candles = chart.addSeries(CandlestickSeries, {
+      upColor: '#12875D',
+      downColor: '#CF402C',
+      borderVisible: false,
+      wickUpColor: '#12875D',
+      wickDownColor: '#CF402C',
+    });
+
+    const vwap = chart.addSeries(LineSeries, {
+      color: '#1D5BD6',
+      lineWidth: 2,
+      lineStyle: LineStyle.Solid,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+
+    const ema = chart.addSeries(LineSeries, {
+      color: '#8C5808',
+      lineWidth: 1,
+      lineStyle: LineStyle.Dotted,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+
+    const markersPlugin = createSeriesMarkers(candles, []);
+
+    chartRef.current = chart;
+    candleSeriesRef.current = candles;
+    vwapSeriesRef.current = vwap;
+    emaSeriesRef.current = ema;
+    markersPluginRef.current = markersPlugin;
+
+    const handleResize = () => {
+      if (chartContainerRef.current && chartRef.current) {
+        chartRef.current.applyOptions({ width: chartContainerRef.current.clientWidth });
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      chart.remove();
+      chartRef.current = null;
+    };
+  }, []);
+
+  // Update chart series up to current stepCursor
+  useEffect(() => {
+    if (!bundle || !candleSeriesRef.current || !vwapSeriesRef.current || !emaSeriesRef.current) {
+      return;
+    }
+
+    // Synthetic relative UTC timestamp starting at 09:30:00 so minute ticks read naturally (t=0 -> 10:10)
+    const baseEpoch = 1735689600 + 40 * 60;
+    const visibleBars = bundle.bars.filter((b) => b.t <= stepCursor + 1);
+
+    const candleData = visibleBars.map((b) => ({
+      time: (baseEpoch + b.t * 60) as UTCTimestamp,
+      open: b.o,
+      high: b.h,
+      low: b.l,
+      close: b.c,
+    }));
+
+    const vwapData = visibleBars.map((b) => ({
+      time: (baseEpoch + b.t * 60) as UTCTimestamp,
+      value: b.vwap,
+    }));
+
+    const emaData = visibleBars.map((b) => ({
+      time: (baseEpoch + b.t * 60) as UTCTimestamp,
+      value: b.ema9,
+    }));
+
+    candleSeriesRef.current.setData(candleData);
+    vwapSeriesRef.current.setData(vwapData);
+    emaSeriesRef.current.setData(emaData);
+
+    // Build trade transition markers for Model A + Active Window start marker
+    const markers: SeriesMarker<Time>[] = [
+      {
+        time: baseEpoch as UTCTimestamp,
+        position: 'aboveBar',
+        color: '#111C24',
+        shape: 'square',
+        text: 'START t=0',
+      },
+    ];
+
+    const trajA = bundle.trajectories[modelA]?.steps || [];
+    let prevAct: string = 'flat';
+    trajA.forEach((st) => {
+      if (st.s > stepCursor) return;
+      if (st.a !== prevAct) {
+        const barTime = (baseEpoch + st.s * 60) as UTCTimestamp;
+        if (st.a === 'long') {
+          markers.push({
+            time: barTime,
+            position: 'belowBar',
+            color: '#0B6B49',
+            shape: 'arrowUp',
+            text: `A: LONG ${Math.abs(st.sz).toFixed(2)}x`,
+          });
+        } else if (st.a === 'short') {
+          markers.push({
+            time: barTime,
+            position: 'aboveBar',
+            color: '#B43220',
+            shape: 'arrowDown',
+            text: `A: SHORT ${Math.abs(st.sz).toFixed(2)}x`,
+          });
+        } else if (prevAct !== 'flat') {
+          markers.push({
+            time: barTime,
+            position: 'inBar',
+            color: '#4F606E',
+            shape: 'circle',
+            text: 'A: EXIT',
+          });
+        }
+        prevAct = st.a;
+      }
+    });
+
+    markers.sort((x, y) => Number(x.time) - Number(y.time));
+    markersPluginRef.current?.setMarkers(markers);
+    chartRef.current?.timeScale().fitContent();
+  }, [bundle, stepCursor, modelA]);
+
+  const contenderMap = useMemo(() => {
+    const m: Record<string, (typeof leaderboard.contenders)[0]> = {};
+    leaderboard.contenders.forEach((c) => {
+      m[c.id] = c;
+    });
+    return m;
+  }, [leaderboard]);
+
+  const toggleMirrorTwin = () => {
+    if (episodeId.endsWith('M')) {
+      setEpisodeId(episodeId.slice(0, -1));
+    } else {
+      setEpisodeId(`${episodeId}M`);
+    }
+  };
+
+  const trajA = bundle?.trajectories[modelA];
+  const trajB = bundle?.trajectories[modelB];
+  const stepA: TrajectoryStep | undefined = trajA?.steps[stepCursor];
+  const stepB: TrajectoryStep | undefined = trajB?.steps[stepCursor];
+
+  // Build Dual Equity SVG path up to stepCursor
+  const renderEquityCurve = () => {
+    if (!trajA || !trajB) return null;
+    const w = 780;
+    const h = 135;
+    const padL = 46;
+    const padR = 16;
+    const padT = 12;
+    const padB = 22;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+
+    const ptsA = [0, ...trajA.steps.slice(0, stepCursor + 1).map((s) => s.eq)];
+    const ptsB = [0, ...trajB.steps.slice(0, stepCursor + 1).map((s) => s.eq)];
+    const allVals = [...ptsA, ...ptsB, 8, -8];
+    const minV = Math.min(...allVals) * 1.12;
+    const maxV = Math.max(...allVals) * 1.12;
+    const span = Math.max(1, maxV - minV);
+
+    const toX = (idx: number) => padL + (idx / 30) * pw;
+    const toY = (v: number) => padT + ((maxV - v) / span) * ph;
+    const yZero = toY(0);
+
+    const pathOf = (arr: number[]) =>
+      arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(v).toFixed(1)}`).join(' ');
+
+    return (
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        width="100%"
+        height="auto"
+        role="img"
+        aria-label="Head-to-head cumulative net PnL curve in basis points"
+        style={{ display: 'block', borderTop: '1px solid var(--rule-hairline)' }}
+      >
+        <rect x={0} y={0} width={w} height={h} fill="#F6F5F0" />
+        <line
+          x1={padL}
+          y1={yZero}
+          x2={w - padR}
+          y2={yZero}
+          stroke="#9CA6B0"
+          strokeWidth="1"
+          strokeDasharray="3 3"
+        />
+        <text
+          x={padL - 6}
+          y={yZero + 3}
+          textAnchor="end"
+          fontSize="10"
+          fill="#4F606E"
+          fontFamily="var(--font-mono)"
+        >
+          0 bps
+        </text>
+        {Math.abs(padT + 8 - (yZero + 3)) > 14 && (
+          <text
+            x={padL - 6}
+            y={padT + 8}
+            textAnchor="end"
+            fontSize="9.5"
+            fill="#0B6B49"
+            fontFamily="var(--font-mono)"
+          >
+            +{maxV.toFixed(0)}
+          </text>
+        )}
+        {Math.abs(h - padB - (yZero + 3)) > 14 && (
+          <text
+            x={padL - 6}
+            y={h - padB}
+            textAnchor="end"
+            fontSize="9.5"
+            fill="#B43220"
+            fontFamily="var(--font-mono)"
+          >
+            {minV.toFixed(0)}
+          </text>
+        )}
+
+        <path d={pathOf(ptsB)} fill="none" stroke="#8C5808" strokeWidth="2" strokeDasharray="4 2" />
+        <path d={pathOf(ptsA)} fill="none" stroke="#1D5BD6" strokeWidth="2.4" />
+
+        <circle
+          cx={toX(ptsB.length - 1)}
+          cy={toY(ptsB[ptsB.length - 1])}
+          r="3.5"
+          fill="#8C5808"
+        />
+        <circle
+          cx={toX(ptsA.length - 1)}
+          cy={toY(ptsA[ptsA.length - 1])}
+          r="4"
+          fill="#1D5BD6"
+        />
+
+        {/* Inline Legend */}
+        <g transform={`translate(${padL + 8}, ${padT + 4})`}>
+          <line x1="0" y1="5" x2="16" y2="5" stroke="#1D5BD6" strokeWidth="2.5" />
+          <text x="21" y="8.5" fontSize="10.5" fontWeight="600" fill="#111C24">
+            A: {contenderMap[modelA]?.display_name || modelA} ({ptsA[ptsA.length - 1] >= 0 ? '+' : ''}
+            {ptsA[ptsA.length - 1].toFixed(1)} bps)
+          </text>
+          <line x1="255" y1="5" x2="271" y2="5" stroke="#8C5808" strokeWidth="2" strokeDasharray="4 2" />
+          <text x="276" y="8.5" fontSize="10.5" fontWeight="600" fill="#374653">
+            B: {contenderMap[modelB]?.display_name || modelB} ({ptsB[ptsB.length - 1] >= 0 ? '+' : ''}
+            {ptsB[ptsB.length - 1].toFixed(1)} bps)
+          </text>
+        </g>
+      </svg>
+    );
+  };
+
+  const renderStepCard = (
+    slotLabel: string,
+    accentHex: string,
+    contenderId: string,
+    step: TrajectoryStep | undefined
+  ) => {
+    const info = contenderMap[contenderId];
+    if (!step) {
+      return (
+        <div className="plate">
+          <div className="plate-header">
+            <h2>
+              {slotLabel}: {info?.display_name || contenderId}
+            </h2>
+          </div>
+          <div className="inspector-body">No trajectory recorded for this contender.</div>
+        </div>
+      );
+    }
+
+    const [pLong, pFlat, pShort] = step.p;
+    const actBadgeColor =
+      step.a === 'long'
+        ? 'var(--alpha-pos)'
+        : step.a === 'short'
+        ? 'var(--alpha-neg)'
+        : 'var(--ink-secondary)';
+
+    return (
+      <section className="plate" aria-label={`${slotLabel} step telemetry`}>
+        <div className="plate-header">
+          <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span
+              style={{
+                display: 'inline-block',
+                width: 9,
+                height: 9,
+                borderRadius: '50%',
+                backgroundColor: accentHex,
+              }}
+            />
+            {slotLabel}: {info?.display_name || contenderId}
+          </h2>
+          <span className="num" style={{ fontSize: '0.8rem', fontWeight: 600, color: actBadgeColor }}>
+            {step.a.toUpperCase()} {step.a !== 'flat' ? `(${Math.abs(step.sz).toFixed(2)}x)` : ''}
+          </span>
+        </div>
+
+        <div className="inspector-body" style={{ gap: 12 }}>
+          <div className="kv-grid">
+            <div className="kv-item">
+              <div className="kv-label">Cumulative Net PnL</div>
+              <div className={`kv-val ${step.eq >= 0 ? 'pos-val' : 'neg-val'}`}>
+                {step.eq >= 0 ? '+' : ''}
+                {step.eq.toFixed(2)} bps
+              </div>
+            </div>
+            <div className="kv-item">
+              <div className="kv-label">Step Return / Latency</div>
+              <div className="kv-val">
+                {step.net >= 0 ? '+' : ''}
+                {step.net.toFixed(2)} bps · {step.ms.toFixed(0)}ms
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div className="inspector-section-title" style={{ marginTop: 0 }}>
+              <span>
+                <code className="num">choice</code> Action Probabilities
+              </span>
+              <span className="num" style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+                Step {step.s + 1}/30
+              </span>
+            </div>
+            <div className="prob-bar-row">
+              <span className="num pos-val">LONG</span>
+              <div className="prob-track">
+                <div
+                  style={{
+                    width: `${Math.min(100, pLong * 100)}%`,
+                    height: '100%',
+                    backgroundColor: 'var(--alpha-pos-fill)',
+                  }}
+                />
+              </div>
+              <span className="num" style={{ textAlign: 'right' }}>
+                {(pLong * 100).toFixed(1)}%
+              </span>
+            </div>
+
+            <div className="prob-bar-row">
+              <span className="num">FLAT</span>
+              <div className="prob-track">
+                <div
+                  style={{
+                    width: `${Math.min(100, pFlat * 100)}%`,
+                    height: '100%',
+                    backgroundColor: '#7A8B99',
+                  }}
+                />
+              </div>
+              <span className="num" style={{ textAlign: 'right' }}>
+                {(pFlat * 100).toFixed(1)}%
+              </span>
+            </div>
+
+            <div className="prob-bar-row" style={{ marginBottom: 0 }}>
+              <span className="num neg-val">SHORT</span>
+              <div className="prob-track">
+                <div
+                  style={{
+                    width: `${Math.min(100, pShort * 100)}%`,
+                    height: '100%',
+                    backgroundColor: 'var(--alpha-neg-fill)',
+                  }}
+                />
+              </div>
+              <span className="num" style={{ textAlign: 'right' }}>
+                {(pShort * 100).toFixed(1)}%
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '7px 10px',
+              borderRadius: '6px',
+              backgroundColor: 'var(--bg-vellum)',
+              border: '1px solid var(--rule-hairline)',
+              fontSize: '0.78rem',
+            }}
+          >
+            <span>
+              <code className="num">noul</code> P(+1 ATR &lt; 10m):{' '}
+              <strong className="num">{(step.u * 100).toFixed(1)}%</strong>
+            </span>
+            <span
+              className="num"
+              style={{
+                fontWeight: 600,
+                color: step.ugt === 1 ? 'var(--alpha-pos)' : 'var(--alpha-neg)',
+              }}
+            >
+              Realized: {step.ugt === 1 ? '+1 ATR HIT' : '-1 ATR HIT'}
+            </span>
+          </div>
+        </div>
+      </section>
+    );
+  };
+
+  return (
+    <div>
+      <div className="replay-controls-bar" role="region" aria-label="Trade replay controls">
+        <div className="control-cluster">
+          <label htmlFor="ep-select" className="filter-group-label">
+            Episode:
+          </label>
+          <select
+            id="ep-select"
+            className="select-input"
+            value={episodeId}
+            onChange={(e) => {
+              setPlaying(false);
+              setEpisodeId(e.target.value);
+            }}
+          >
+            {leaderboard.episodes_index.map((ep) => (
+              <option key={ep.id} value={ep.id}>
+                {ep.id} · {ep.asset} · {REGIME_LABELS[ep.regime] || ep.regime}{' '}
+                {ep.is_mirror ? '(Mirror Twin)' : '(Original)'} [{ep.summary.net_move_bps >= 0 ? '+' : ''}
+                {ep.summary.net_move_bps.toFixed(0)} bps]
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            className={`icon-btn ${episodeId.endsWith('M') ? 'is-active' : ''}`}
+            onClick={toggleMirrorTwin}
+            title="Switch instantaneously between Original historical episode and its Price-Inverted Mirror Twin"
+          >
+            <FlipVertical2 size={14} strokeWidth={1.9} />
+            {episodeId.endsWith('M') ? 'Viewing Mirror Twin (Flip to Orig)' : 'Flip to Mirror Twin'}
+          </button>
+        </div>
+
+        <div className="control-cluster">
+          <label htmlFor="model-a-select" className="filter-group-label">
+            Model A:
+          </label>
+          <select
+            id="model-a-select"
+            className="select-input"
+            value={modelA}
+            onChange={(e) => setModelA(e.target.value)}
+          >
+            {leaderboard.contenders.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.display_name} ({c.vendor})
+              </option>
+            ))}
+          </select>
+
+          <label htmlFor="model-b-select" className="filter-group-label">
+            vs Model B:
+          </label>
+          <select
+            id="model-b-select"
+            className="select-input"
+            value={modelB}
+            onChange={(e) => setModelB(e.target.value)}
+          >
+            {leaderboard.contenders.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.display_name} ({c.vendor})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {error && (
+        <div
+          className="plate"
+          style={{ padding: '18px', marginBottom: '14px', color: 'var(--alpha-neg)' }}
+        >
+          {error}
+        </div>
+      )}
+
+      <div className="replay-grid">
+        <section className="plate" aria-label="1-minute Candlestick and Equity Replay">
+          <div className="plate-header">
+            <h2>
+              {bundle
+                ? `${bundle.id} · ${bundle.asset_name} · ${
+                    REGIME_LABELS[bundle.regime] || bundle.regime
+                  } ${bundle.is_mirror ? '(Price-Inverted Mirror)' : ''}`
+                : 'Loading Episode...'}
+            </h2>
+            {bundle && (
+              <span className="plate-meta num">
+                Spread: {bundle.spread_bps.toFixed(2)} bps · Mean ATR:{' '}
+                {bundle.summary.mean_atr_bps.toFixed(2)} bps/m · Underlying Move:{' '}
+                {bundle.summary.net_move_bps >= 0 ? '+' : ''}
+                {bundle.summary.net_move_bps.toFixed(1)} bps
+              </span>
+            )}
+          </div>
+
+          <div className="chart-canvas-wrap">
+            <div
+              ref={chartContainerRef}
+              style={{ width: '100%', height: '330px', opacity: loading ? 0.5 : 1 }}
+            />
+            <div
+              style={{
+                display: 'flex',
+                gap: '16px',
+                fontSize: '0.74rem',
+                color: 'var(--ink-muted)',
+                paddingTop: '4px',
+              }}
+            >
+              <span>Candles: Normalized 1m OHLC (P₀ = 1000.00 at active start)</span>
+              <span style={{ color: '#1D5BD6', fontWeight: 600 }}>Solid Blue: Session VWAP</span>
+              <span style={{ color: '#8C5808', fontWeight: 600 }}>Dotted Amber: EMA(9)</span>
+            </div>
+          </div>
+
+          {renderEquityCurve()}
+
+          <div className="scrubber-row">
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepCursor(0);
+              }}
+              aria-label="Reset to step 1"
+            >
+              <RotateCcw size={14} strokeWidth={1.9} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              disabled={stepCursor <= 0}
+              onClick={() => {
+                setPlaying(false);
+                setStepCursor((s) => Math.max(0, s - 1));
+              }}
+              aria-label="Previous minute"
+            >
+              <SkipBack size={14} strokeWidth={1.9} />
+            </button>
+            <button
+              type="button"
+              className={`icon-btn ${playing ? 'is-active' : ''}`}
+              onClick={() => {
+                if (!playing && stepCursor >= 29) {
+                  setStepCursor(0);
+                }
+                setPlaying((p) => !p);
+              }}
+            >
+              {playing ? <Pause size={14} strokeWidth={2} /> : <Play size={14} strokeWidth={2} />}
+              {playing ? 'Pause' : 'Play'}
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              disabled={stepCursor >= 29}
+              onClick={() => {
+                setPlaying(false);
+                setStepCursor((s) => Math.min(29, s + 1));
+              }}
+              aria-label="Next minute"
+            >
+              <SkipForward size={14} strokeWidth={1.9} />
+            </button>
+
+            <input
+              type="range"
+              min={0}
+              max={29}
+              value={stepCursor}
+              onChange={(e) => {
+                setPlaying(false);
+                setStepCursor(Number(e.target.value));
+              }}
+              className="scrubber-slider"
+              aria-label="Active trading minute scrubber"
+            />
+
+            <span className="num" style={{ fontSize: '0.82rem', fontWeight: 600, minWidth: 84 }}>
+              Bar {stepCursor + 1} / 30
+            </span>
+
+            <select
+              className="select-input"
+              value={speedMs}
+              onChange={(e) => setSpeedMs(Number(e.target.value))}
+              aria-label="Playback speed"
+            >
+              <option value={650}>1x</option>
+              <option value={280}>2.5x</option>
+              <option value={110}>6x</option>
+            </select>
+          </div>
+        </section>
+
+        <div className="telemetry-stack">
+          {renderStepCard('Model A', '#1D5BD6', modelA, stepA)}
+          {renderStepCard('Model B', '#8C5808', modelB, stepB)}
+        </div>
+      </div>
+    </div>
+  );
+};

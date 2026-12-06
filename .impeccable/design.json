@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T14:36:00Z",
+  "title": "Design System: ScalpBench",
+  "extensions": {
+    "colorMeta": {
+      "dichroic-cobalt-fill": {
+        "role": "primary",
+        "displayName": "Dichroic Cobalt Fill",
+        "canonical": "oklch(51.1% 0.199 262.1)",
+        "tonalRamp": [
+          "oklch(18% 0.065 262.1)",
+          "oklch(29% 0.125 262.1)",
+          "oklch(40% 0.175 262.1)",
+          "oklch(51.1% 0.199 262.1)",
+          "oklch(63% 0.165 262.1)",
+          "oklch(75% 0.115 262.1)",
+          "oklch(86% 0.060 262.1)",
+          "oklch(95% 0.020 262.1)"
+        ]
+      },
+      "dichroic-cobalt": {
+        "role": "primary",
+        "displayName": "Dichroic Cobalt Ink",
+        "canonical": "oklch(45.2% 0.181 262.5)",
+        "tonalRamp": [
+          "oklch(17% 0.060 262.5)",
+          "oklch(27% 0.115 262.5)",
+          "oklch(36% 0.155 262.5)",
+          "oklch(45.2% 0.181 262.5)",
+          "oklch(58% 0.155 262.5)",
+          "oklch(71% 0.110 262.5)",
+          "oklch(84% 0.058 262.5)",
+          "oklch(95% 0.018 262.5)"
+        ]
+      },
+      "cobalt-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Hover",
+        "canonical": "oklch(44.2% 0.176 262.4)",
+        "tonalRamp": [
+          "oklch(16% 0.058 262.4)",
+          "oklch(26% 0.110 262.4)",
+          "oklch(35% 0.150 262.4)",
+          "oklch(44.2% 0.176 262.4)",
+          "oklch(57% 0.150 262.4)",
+          "oklch(70% 0.105 262.4)",
+          "oklch(83% 0.055 262.4)",
+          "oklch(95% 0.018 262.4)"
+        ]
+      },
+      "viridian-ink": {
+        "role": "secondary",
+        "displayName": "Viridian Alpha Ink",
+        "canonical": "oklch(46.8% 0.099 162.2)",
+        "tonalRamp": [
+          "oklch(17% 0.036 162.2)",
+          "oklch(27% 0.062 162.2)",
+          "oklch(37% 0.084 162.2)",
+          "oklch(46.8% 0.099 162.2)",
+          "oklch(59% 0.092 162.2)",
+          "oklch(72% 0.068 162.2)",
+          "oklch(85% 0.038 162.2)",
+          "oklch(95.2% 0.017 162.2)"
+        ]
+      },
+      "viridian-fill": {
+        "role": "secondary",
+        "displayName": "Viridian Bar Fill",
+        "canonical": "oklch(55.3% 0.117 162.0)",
+        "tonalRamp": [
+          "oklch(18% 0.040 162.0)",
+          "oklch(30% 0.072 162.0)",
+          "oklch(43% 0.098 162.0)",
+          "oklch(55.3% 0.117 162.0)",
+          "oklch(67% 0.100 162.0)",
+          "oklch(78% 0.070 162.0)",
+          "oklch(88% 0.038 162.0)",
+          "oklch(95.5% 0.016 162.0)"
+        ]
+      },
+      "viridian-tint": {
+        "role": "secondary",
+        "displayName": "Viridian Matrix Wash",
+        "canonical": "oklch(95.2% 0.017 168.5)",
+        "tonalRamp": [
+          "oklch(18% 0.028 168.5)",
+          "oklch(30% 0.045 168.5)",
+          "oklch(44% 0.058 168.5)",
+          "oklch(58% 0.056 168.5)",
+          "oklch(71% 0.044 168.5)",
+          "oklch(82% 0.032 168.5)",
+          "oklch(90% 0.024 168.5)",
+          "oklch(95.2% 0.017 168.5)"
+        ]
+      },
+      "vermilion-ink": {
+        "role": "secondary",
+        "displayName": "Oxidized Vermilion Ink",
+        "canonical": "oklch(51.4% 0.170 31.1)",
+        "tonalRamp": [
+          "oklch(18% 0.055 31.1)",
+          "oklch(29% 0.105 31.1)",
+          "oklch(40% 0.142 31.1)",
+          "oklch(51.4% 0.170 31.1)",
+          "oklch(63% 0.145 31.1)",
+          "oklch(75% 0.102 31.1)",
+          "oklch(86% 0.054 31.1)",
+          "oklch(94.9% 0.018 31.1)"
+        ]
+      },
+      "vermilion-fill": {
+        "role": "secondary",
+        "displayName": "Vermilion Bar Fill",
+        "canonical": "oklch(57.6% 0.183 31.1)",
+        "tonalRamp": [
+          "oklch(19% 0.058 31.1)",
+          "oklch(31% 0.112 31.1)",
+          "oklch(44% 0.155 31.1)",
+          "oklch(57.6% 0.183 31.1)",
+          "oklch(68% 0.150 31.1)",
+          "oklch(79% 0.102 31.1)",
+          "oklch(88% 0.052 31.1)",
+          "oklch(95% 0.018 31.1)"
+        ]
+      },
+      "vermilion-tint": {
+        "role": "secondary",
+        "displayName": "Vermilion Penalty Wash",
+        "canonical": "oklch(94.9% 0.018 30.3)",
+        "tonalRamp": [
+          "oklch(18% 0.030 30.3)",
+          "oklch(30% 0.048 30.3)",
+          "oklch(44% 0.062 30.3)",
+          "oklch(58% 0.060 30.3)",
+          "oklch(71% 0.048 30.3)",
+          "oklch(82% 0.035 30.3)",
+          "oklch(90% 0.025 30.3)",
+          "oklch(94.9% 0.018 30.3)"
+        ]
+      },
+      "ochre-amber": {
+        "role": "tertiary",
+        "displayName": "Ochre-Amber Trace",
+        "canonical": "oklch(50.7% 0.107 69.2)",
+        "tonalRamp": [
+          "oklch(18% 0.038 69.2)",
+          "oklch(29% 0.068 69.2)",
+          "oklch(40% 0.092 69.2)",
+          "oklch(50.7% 0.107 69.2)",
+          "oklch(63% 0.100 69.2)",
+          "oklch(75% 0.076 69.2)",
+          "oklch(86% 0.044 69.2)",
+          "oklch(95% 0.018 69.2)"
+        ]
+      },
+      "warm-vellum": {
+        "role": "neutral",
+        "displayName": "Warm Vellum Ground",
+        "canonical": "oklch(97.0% 0.007 97.4)",
+        "tonalRamp": [
+          "oklch(20% 0.012 97.4)",
+          "oklch(33% 0.015 97.4)",
+          "oklch(47% 0.017 97.4)",
+          "oklch(62% 0.016 97.4)",
+          "oklch(76% 0.014 97.4)",
+          "oklch(88% 0.011 97.4)",
+          "oklch(93.6% 0.009 97.4)",
+          "oklch(97.0% 0.007 97.4)"
+        ]
+      },
+      "vellum-well": {
+        "role": "neutral",
+        "displayName": "Tonal Vellum Well",
+        "canonical": "oklch(93.6% 0.011 95.2)",
+        "tonalRamp": [
+          "oklch(19% 0.013 95.2)",
+          "oklch(32% 0.016 95.2)",
+          "oklch(46% 0.018 95.2)",
+          "oklch(61% 0.018 95.2)",
+          "oklch(76% 0.016 95.2)",
+          "oklch(86% 0.014 95.2)",
+          "oklch(93.6% 0.011 95.2)",
+          "oklch(97% 0.007 95.2)"
+        ]
+      },
+      "vellum-well-deep": {
+        "role": "neutral",
+        "displayName": "Deep Vellum Well",
+        "canonical": "oklch(90.0% 0.015 94.2)",
+        "tonalRamp": [
+          "oklch(18% 0.014 94.2)",
+          "oklch(31% 0.018 94.2)",
+          "oklch(45% 0.020 94.2)",
+          "oklch(60% 0.020 94.2)",
+          "oklch(75% 0.018 94.2)",
+          "oklch(84% 0.016 94.2)",
+          "oklch(90.0% 0.015 94.2)",
+          "oklch(96% 0.009 94.2)"
+        ]
+      },
+      "data-plate": {
+        "role": "neutral",
+        "displayName": "Optical Data Plate",
+        "canonical": "oklch(100.0% 0.000 0.0)",
+        "tonalRamp": [
+          "oklch(18% 0.000 0.0)",
+          "oklch(32% 0.000 0.0)",
+          "oklch(46% 0.000 0.0)",
+          "oklch(60% 0.000 0.0)",
+          "oklch(74% 0.000 0.0)",
+          "oklch(86% 0.000 0.0)",
+          "oklch(94% 0.000 0.0)",
+          "oklch(100.0% 0.000 0.0)"
+        ]
+      },
+      "plate-selected": {
+        "role": "neutral",
+        "displayName": "Cobalt Selection Wash",
+        "canonical": "oklch(96.3% 0.012 259.8)",
+        "tonalRamp": [
+          "oklch(19% 0.025 259.8)",
+          "oklch(32% 0.036 259.8)",
+          "oklch(46% 0.042 259.8)",
+          "oklch(60% 0.038 259.8)",
+          "oklch(74% 0.030 259.8)",
+          "oklch(85% 0.022 259.8)",
+          "oklch(92% 0.016 259.8)",
+          "oklch(96.3% 0.012 259.8)"
+        ]
+      },
+      "prussian-slate": {
+        "role": "neutral",
+        "displayName": "Prussian Slate",
+        "canonical": "oklch(22.0% 0.022 240.6)",
+        "tonalRamp": [
+          "oklch(16% 0.016 240.6)",
+          "oklch(22.0% 0.022 240.6)",
+          "oklch(35% 0.030 240.6)",
+          "oklch(48% 0.031 240.6)",
+          "oklch(62% 0.028 240.6)",
+          "oklch(75% 0.022 240.6)",
+          "oklch(86% 0.014 240.6)",
+          "oklch(95% 0.006 240.6)"
+        ]
+      },
+      "prussian-surface": {
+        "role": "neutral",
+        "displayName": "Prussian Shell Surface",
+        "canonical": "oklch(26.5% 0.029 241.0)",
+        "tonalRamp": [
+          "oklch(17% 0.018 241.0)",
+          "oklch(26.5% 0.029 241.0)",
+          "oklch(38% 0.034 241.0)",
+          "oklch(50% 0.034 241.0)",
+          "oklch(64% 0.029 241.0)",
+          "oklch(76% 0.022 241.0)",
+          "oklch(87% 0.014 241.0)",
+          "oklch(95% 0.006 241.0)"
+        ]
+      },
+      "prussian-border": {
+        "role": "neutral",
+        "displayName": "Prussian Shell Border",
+        "canonical": "oklch(35.4% 0.037 241.5)",
+        "tonalRamp": [
+          "oklch(18% 0.020 241.5)",
+          "oklch(26% 0.030 241.5)",
+          "oklch(35.4% 0.037 241.5)",
+          "oklch(48% 0.038 241.5)",
+          "oklch(62% 0.033 241.5)",
+          "oklch(75% 0.025 241.5)",
+          "oklch(86% 0.015 241.5)",
+          "oklch(95% 0.007 241.5)"
+        ]
+      },
+      "shell-muted": {
+        "role": "neutral",
+        "displayName": "Shell Muted Ink",
+        "canonical": "oklch(81.0% 0.023 243.9)",
+        "tonalRamp": [
+          "oklch(18% 0.018 243.9)",
+          "oklch(30% 0.026 243.9)",
+          "oklch(43% 0.030 243.9)",
+          "oklch(56% 0.030 243.9)",
+          "oklch(69% 0.027 243.9)",
+          "oklch(81.0% 0.023 243.9)",
+          "oklch(89% 0.015 243.9)",
+          "oklch(95% 0.008 243.9)"
+        ]
+      },
+      "slate-secondary": {
+        "role": "neutral",
+        "displayName": "Calibrated Secondary Slate",
+        "canonical": "oklch(38.6% 0.029 244.8)",
+        "tonalRamp": [
+          "oklch(17% 0.016 244.8)",
+          "oklch(27% 0.024 244.8)",
+          "oklch(38.6% 0.029 244.8)",
+          "oklch(51% 0.030 244.8)",
+          "oklch(64% 0.026 244.8)",
+          "oklch(77% 0.020 244.8)",
+          "oklch(87% 0.013 244.8)",
+          "oklch(95% 0.006 244.8)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Calibrated Muted Slate",
+        "canonical": "oklch(48.0% 0.031 243.3)",
+        "tonalRamp": [
+          "oklch(18% 0.016 243.3)",
+          "oklch(28% 0.024 243.3)",
+          "oklch(38% 0.029 243.3)",
+          "oklch(48.0% 0.031 243.3)",
+          "oklch(61% 0.028 243.3)",
+          "oklch(74% 0.022 243.3)",
+          "oklch(86% 0.014 243.3)",
+          "oklch(95% 0.006 243.3)"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Grid Rule",
+        "canonical": "oklch(86.0% 0.014 93.0)",
+        "tonalRamp": [
+          "oklch(19% 0.012 93.0)",
+          "oklch(32% 0.016 93.0)",
+          "oklch(46% 0.018 93.0)",
+          "oklch(60% 0.018 93.0)",
+          "oklch(74% 0.016 93.0)",
+          "oklch(86.0% 0.014 93.0)",
+          "oklch(92% 0.010 93.0)",
+          "oklch(96.5% 0.006 93.0)"
+        ]
+      },
+      "strong-rule": {
+        "role": "neutral",
+        "displayName": "Reinforced Control Rule",
+        "canonical": "oklch(76.3% 0.019 92.7)",
+        "tonalRamp": [
+          "oklch(18% 0.013 92.7)",
+          "oklch(31% 0.017 92.7)",
+          "oklch(45% 0.020 92.7)",
+          "oklch(61% 0.020 92.7)",
+          "oklch(76.3% 0.019 92.7)",
+          "oklch(85% 0.015 92.7)",
+          "oklch(91% 0.011 92.7)",
+          "oklch(96% 0.007 92.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary ScalpBench command-shell brand title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings in Methodology & CLI specification plates."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Data plate headers, contender inspector headers, and primary navigation tabs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI labels, contender names, filter pills, and 72ch methodology prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sortable table column header buttons, filter group labels, and clearinghouse spec-cell captions."
+      },
+      "mono": {
+        "displayName": "Tabular Mono",
+        "purpose": "All quantitative basis-point returns, calibration errors, latencies, costs, slugs, seeds, dates, and CLI code blocks."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "bar-morph",
+        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reduced-motion-safe width and zero-origin morphing on composite score, twin-tape horizon, and action-mix bars."
+      },
+      {
+        "name": "action-snap",
+        "value": "140ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary cobalt CTA button background transition."
+      },
+      {
+        "name": "shell-state",
+        "value": "140ms ease",
+        "purpose": "Command-shell navigation tab and ghost button hover/active transitions."
+      },
+      {
+        "name": "pill-toggle",
+        "value": "120ms ease",
+        "purpose": "Scope filter pill border, background, and ink state transitions."
+      },
+      {
+        "name": "row-highlight",
+        "value": "100ms ease",
+        "purpose": "Leaderboard row hover tint transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1120px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast dichroic cobalt CTA used for jumping into 1-minute trade replay.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg>Inspect Trade Replay</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: var(--radius-control, 6px); border: 1px solid #4880f7; background-color: var(--accent-cobalt-fill, #1d5bd6); color: #ffffff; font-family: var(--font-sans, 'Public Sans', sans-serif); font-weight: 600; font-size: 0.86rem; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background-color: #1649b2; } .ds-btn-primary:active { background-color: #123c94; } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Shell Ghost Button",
+      "kind": "button",
+      "refersTo": "button-shell-ghost",
+      "description": "Secondary external-link button set against the Prussian-slate command header.",
+      "html": "<div class=\"ds-shell-canvas\"><a href=\"#github\" class=\"ds-btn-shell-ghost\">GitHub<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg></a></div>",
+      "css": ".ds-shell-canvas { display: inline-flex; padding: 10px 14px; border-radius: 8px; background-color: var(--shell-bg, #111c24); } .ds-btn-shell-ghost { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: var(--radius-control, 6px); border: 1px solid var(--shell-border, #2a3e4d); background-color: var(--shell-surface, #182732); color: var(--shell-ink, #f6f5f0); text-decoration: none; font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 0.84rem; font-weight: 500; transition: border-color 140ms ease, background-color 140ms ease; } .ds-btn-shell-ghost:hover { background-color: #213443; border-color: #466178; } .ds-btn-shell-ghost:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Row Replay Audit Trigger",
+      "kind": "button",
+      "refersTo": "button-row-replay",
+      "description": "Compact vellum table-cell button that inverts to Prussian slate on hover to audit an individual contender.",
+      "html": "<button type=\"button\" class=\"ds-btn-row-replay\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg>Replay</button>",
+      "css": ".ds-btn-row-replay { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: var(--radius-control, 6px); border: 1px solid var(--rule-strong, #b6b2a5); background-color: var(--bg-vellum, #f6f5f0); color: var(--ink-primary, #111c24); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; } .ds-btn-row-replay:hover { background-color: var(--ink-primary, #111c24); border-color: var(--ink-primary, #111c24); color: #ffffff; } .ds-btn-row-replay:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sortable Column Header Button",
+      "kind": "button",
+      "refersTo": "button-th-sort",
+      "description": "Accessible full-cell table header sort trigger stepping from tonal well to deep well on hover.",
+      "html": "<div class=\"ds-th-wrap\" aria-sort=\"descending\"><button type=\"button\" class=\"ds-th-sort-btn\">Score<svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg></button></div>",
+      "css": ".ds-th-wrap { display: inline-block; background-color: var(--bg-well, #eceae2); border-bottom: 1px solid var(--rule-strong, #b6b2a5); border-right: 1px solid var(--rule-hairline, #d4d1c7); } .ds-th-sort-btn { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 9px 10px; border: none; background: transparent; color: var(--ink-secondary, #374653); font-family: var(--font-display, 'Archivo', sans-serif); font-size: 0.73rem; font-weight: 600; cursor: pointer; transition: background-color 120ms ease, color 120ms ease; } .ds-th-sort-btn:hover { background-color: var(--bg-well-deep, #e1ded3); color: var(--ink-primary, #111c24); } .ds-th-sort-btn:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: -2px; }"
+    },
+    {
+      "name": "Scope Filter Pill Toolbar",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Tonal vellum well housing 999px pill toggles for market, regime, and model-cohort slicing.",
+      "html": "<div class=\"ds-pill-bar\" role=\"group\" aria-label=\"Market scope\"><span class=\"ds-pill-label\">Market:</span><button type=\"button\" class=\"ds-pill-btn\" aria-pressed=\"true\">All Markets (24)</button><button type=\"button\" class=\"ds-pill-btn\" aria-pressed=\"false\">Gold · XAUUSD</button><button type=\"button\" class=\"ds-pill-btn\" aria-pressed=\"false\">Bitcoin · BTCUSDT</button></div>",
+      "css": ".ds-pill-bar { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 14px; background-color: var(--bg-well, #eceae2); border: 1px solid var(--rule-hairline, #d4d1c7); border-radius: var(--radius-plate, 12px); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-pill-label { font-size: 0.76rem; font-weight: 600; color: var(--ink-secondary, #374653); margin-right: 4px; } .ds-pill-btn { padding: 5px 11px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--rule-strong, #b6b2a5); background-color: var(--bg-plate, #ffffff); color: var(--ink-secondary, #374653); font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; } .ds-pill-btn:hover { border-color: var(--ink-primary, #111c24); color: var(--ink-primary, #111c24); } .ds-pill-btn[aria-pressed='true'] { background-color: var(--ink-primary, #111c24); border-color: var(--ink-primary, #111c24); color: #ffffff; } .ds-pill-btn:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Command Navigation & Clearinghouse Stub",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Prussian-slate navigation tab strip paired with bordered clearinghouse protocol cells.",
+      "html": "<div class=\"ds-nav-shell\"><nav class=\"ds-nav-tabs\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-nav-tab\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18\"></path><path d=\"M18 17V9\"></path><path d=\"M13 17V5\"></path><path d=\"M8 17v-3\"></path></svg>Leaderboard &amp; Calibration</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-nav-tab\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"></path></svg>1m Trade Replay</button></nav><div class=\"ds-spec-stub\"><div class=\"ds-spec-cell\"><span class=\"ds-spec-label\">Suite</span><span class=\"ds-spec-val\">24 Eps (12+12M)</span></div><div class=\"ds-spec-cell\"><span class=\"ds-spec-label\">Primitives</span><span class=\"ds-spec-val\">choice · score · noul</span></div></div></div>",
+      "css": ".ds-nav-shell { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 0 16px; background-color: var(--shell-bg, #111c24); border: 1px solid var(--shell-border, #2a3e4d); border-radius: 8px; } .ds-nav-tabs { display: flex; align-items: stretch; gap: 4px; } .ds-nav-tab { display: inline-flex; align-items: center; gap: 7px; padding: 11px 14px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--shell-muted, #b5c3cf); font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 600; font-size: 0.9rem; letter-spacing: -0.01em; cursor: pointer; transition: color 140ms ease, border-color 140ms ease; } .ds-nav-tab:hover { color: var(--shell-ink, #f6f5f0); } .ds-nav-tab[aria-selected='true'] { color: #ffffff; border-bottom-color: #5b91ff; } .ds-nav-tab:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: -2px; } .ds-spec-stub { display: flex; align-items: center; border-left: 1px solid var(--shell-border, #2a3e4d); } .ds-spec-cell { padding: 7px 14px; border-right: 1px solid var(--shell-border, #2a3e4d); display: flex; flex-direction: column; justify-content: center; } .ds-spec-label { font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--shell-muted, #b5c3cf); } .ds-spec-val { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 500; color: var(--shell-ink, #f6f5f0); }"
+    },
+    {
+      "name": "Replay Select & Transport Controls",
+      "kind": "input",
+      "refersTo": "input-select",
+      "description": "Episode selector dropdown paired with mechanical step-transport buttons and active cobalt toggle.",
+      "html": "<div class=\"ds-control-bar\"><select class=\"ds-select\" aria-label=\"Episode selector\"><option>EP-01 · XAUUSD · Trend Breakout (Original) [+42 bps]</option><option>EP-01M · XAUUSD · Trend Breakout (Mirror Twin) [-42 bps]</option></select><button type=\"button\" class=\"ds-icon-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"19 20 9 12 19 4 19 20\"></polygon><line x1=\"5\" y1=\"19\" x2=\"5\" y2=\"5\"></line></svg>Step</button><button type=\"button\" class=\"ds-icon-btn ds-is-active\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\"></rect><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\"></rect></svg>Playing</button></div>",
+      "css": ".ds-control-bar { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; background-color: var(--bg-well, #eceae2); border: 1px solid var(--rule-hairline, #d4d1c7); border-radius: var(--radius-plate, 12px); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-select { padding: 6px 10px; border-radius: var(--radius-control, 6px); border: 1px solid var(--rule-strong, #b6b2a5); background-color: var(--bg-plate, #ffffff); color: var(--ink-primary, #111c24); font-family: inherit; font-weight: 500; font-size: 0.84rem; } .ds-select:focus-visible, .ds-icon-btn:focus-visible { outline: 2px solid var(--accent-cobalt-fill, #1d5bd6); outline-offset: 2px; } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 11px; border-radius: var(--radius-control, 6px); border: 1px solid var(--rule-strong, #b6b2a5); background-color: var(--bg-plate, #ffffff); color: var(--ink-primary, #111c24); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease; } .ds-icon-btn:hover { border-color: var(--ink-primary, #111c24); background-color: var(--bg-vellum, #f6f5f0); } .ds-icon-btn.ds-is-active { background-color: var(--accent-cobalt-fill, #1d5bd6); border-color: var(--accent-cobalt-fill, #1d5bd6); color: #ffffff; }"
+    },
+    {
+      "name": "Data Plate & Hatched Friction Attribution Grid",
+      "kind": "card",
+      "refersTo": "card-plate",
+      "description": "Flat optical-white data plate with warm-vellum header strip and 2x2 hairline attribution cells including SVG-hatched friction cost.",
+      "html": "<section class=\"ds-plate\"><svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs><pattern id=\"ds-kv-hatch\" width=\"6\" height=\"6\" patternTransform=\"rotate(-45 0 0)\" patternUnits=\"userSpaceOnUse\"><rect width=\"6\" height=\"6\" fill=\"#faeae7\"></rect><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#e5b7ae\" stroke-width=\"1.75\"></line></pattern></defs></svg><div class=\"ds-plate-header\"><h3>Liquid d1.2 Ultra</h3><span class=\"ds-plate-meta\">Symmetry: 85.0%</span></div><div class=\"ds-plate-body\"><div class=\"ds-kv-grid\"><div class=\"ds-kv-item\"><div class=\"ds-kv-label\">Gross Alpha</div><div class=\"ds-kv-val ds-pos\">+579.8 bps</div></div><div class=\"ds-kv-item ds-kv-hatched\"><svg class=\"ds-hatch-svg\" viewBox=\"0 0 160 54\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect width=\"160\" height=\"54\" fill=\"url(#ds-kv-hatch)\"></rect></svg><div class=\"ds-kv-label ds-z1\">Spread + Slippage</div><div class=\"ds-kv-val ds-neg ds-z1\">-136.0 bps</div></div><div class=\"ds-kv-item\"><div class=\"ds-kv-label\">Profit Factor / Win%</div><div class=\"ds-kv-val\">1.56 · 20%</div></div><div class=\"ds-kv-item\"><div class=\"ds-kv-label\">Calmar / Trades</div><div class=\"ds-kv-val\">1.59 · 102</div></div></div></div></section>",
+      "css": ".ds-plate { max-width: 354px; background-color: var(--bg-plate, #ffffff); border: 1px solid var(--rule-hairline, #d4d1c7); border-radius: var(--radius-plate, 12px); overflow: hidden; font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-plate-header { padding: 14px 18px 12px; border-bottom: 1px solid var(--rule-hairline, #d4d1c7); background-color: var(--bg-vellum, #f6f5f0); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .ds-plate-header h3 { margin: 0; font-family: var(--font-display, 'Archivo', sans-serif); font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary, #111c24); } .ds-plate-meta { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.76rem; color: var(--ink-muted, #4f606e); } .ds-plate-body { padding: 16px 18px; } .ds-kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--rule-hairline, #d4d1c7); border-radius: 8px; overflow: hidden; } .ds-kv-item { padding: 8px 11px; border-right: 1px solid var(--rule-hairline, #d4d1c7); border-bottom: 1px solid var(--rule-hairline, #d4d1c7); background-color: var(--bg-vellum, #f6f5f0); } .ds-kv-hatched { position: relative; overflow: hidden; } .ds-hatch-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .ds-z1 { position: relative; z-index: 1; } .ds-kv-item:nth-child(2n) { border-right: none; } .ds-kv-item:nth-last-child(-n+2) { border-bottom: none; } .ds-kv-label { font-size: 0.72rem; color: var(--ink-muted, #4f606e); } .ds-kv-val { margin-top: 1px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.92rem; font-weight: 600; color: var(--ink-primary, #111c24); } .ds-pos { color: var(--alpha-pos, #0b6b49); } .ds-neg { color: var(--alpha-neg, #b43220); }"
+    },
+    {
+      "name": "Twin-Tape Mirror Horizon & SVG Drawdown Hatch",
+      "kind": "custom",
+      "refersTo": "twin-tape-cell",
+      "description": "Signature bidirectional ORG/MIR basis-point horizon bars centered on a 50% zero axis beside an SVG-hatched drawdown penalty cell.",
+      "html": "<div class=\"ds-twin-demo\"><svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs><pattern id=\"ds-dd-hatch-pat\" width=\"6\" height=\"6\" patternTransform=\"rotate(-45 0 0)\" patternUnits=\"userSpaceOnUse\"><rect width=\"6\" height=\"6\" fill=\"#faeae7\"></rect><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#e5b7ae\" stroke-width=\"1.75\"></line></pattern></defs></svg><div class=\"ds-twin-bars\"><div class=\"ds-twin-row\"><span class=\"ds-twin-tag\">ORG</span><div class=\"ds-twin-horizon\"><div class=\"ds-twin-zero\"></div><div class=\"ds-twin-pos\" style=\"left: 50%; width: 34%;\"></div></div><span class=\"ds-twin-num\">+165</span></div><div class=\"ds-twin-row\"><span class=\"ds-twin-tag\">MIR</span><div class=\"ds-twin-horizon\"><div class=\"ds-twin-zero\"></div><div class=\"ds-twin-neg\" style=\"left: 36%; width: 14%;\"></div></div><span class=\"ds-twin-num\">-68</span></div></div><span class=\"ds-dd-hatch\"><svg class=\"ds-dd-svg\" viewBox=\"0 0 80 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect width=\"80\" height=\"24\" fill=\"url(#ds-dd-hatch-pat)\"></rect></svg><span class=\"ds-dd-text\">-279.3</span></span></div>",
+      "css": ".ds-twin-demo { display: inline-flex; align-items: center; gap: 18px; padding: 10px 14px; background-color: var(--bg-plate, #ffffff); border: 1px solid var(--rule-hairline, #d4d1c7); border-radius: 8px; } .ds-twin-bars { min-width: 148px; display: flex; flex-direction: column; gap: 3px; } .ds-twin-row { display: grid; grid-template-columns: 22px 1fr 44px; align-items: center; gap: 6px; } .ds-twin-tag { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.66rem; color: var(--ink-muted, #4f606e); } .ds-twin-horizon { position: relative; height: 7px; background-color: var(--bg-well, #eceae2); border-radius: 2px; overflow: hidden; } .ds-twin-zero { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background-color: var(--ink-secondary, #374653); z-index: 2; } .ds-twin-pos { position: absolute; top: 0; bottom: 0; background-color: var(--alpha-pos-fill, #12875d); transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1), left 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-twin-neg { position: absolute; top: 0; bottom: 0; background-color: var(--alpha-neg-fill, #cf402c); transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1), left 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-twin-num { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.69rem; text-align: right; color: var(--ink-secondary, #374653); } .ds-dd-hatch { position: relative; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 68px; padding: 2px 6px; border-radius: 4px; border: 1px solid #e7beb7; overflow: hidden; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.82rem; font-weight: 600; color: var(--alpha-neg, #b43220); } .ds-dd-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .ds-dd-text { position: relative; z-index: 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Optical Calibration Sheet",
+    "overview": "ScalpBench presents quantitative Decision Model telemetry with the daytime clarity of a precision metrology specimen and clearinghouse record sheet. Model rankings, bidirectional Original-versus-Mirror PnL horizon bars, head-to-head cumulative equity curves, reliability diagrams, and 1-minute execution replays cohabit one high-density hairline grid. A committed Prussian-slate command header anchors global navigation and protocol invariants along the top edge, opening onto an archival warm-vellum canvas where optical-white data plates display empirical evidence without glare.\n\nThe system refuses dark neon crypto-terminal cliches, glowing profit tickers, glassmorphic overlays, and decorative KPI hero cards. Where early exploration proposed single viridian and vermilion accents, the shipped system splits directional and selection signals into dark WCAG-verified text inks and higher-chroma graphical fills so dense numerical tables remain legible across columns. Crisp control transitions (100ms to 140ms) pair with reduced-motion-safe 320ms (`cubic-bezier(0.16, 1, 0.3, 1)`) bar morphing when researchers slice markets, compare models head-to-head, and scrub minute candlesticks.",
+    "keyCharacteristics": [
+      "Daylight warm-vellum ground (`#f6f5f0`) with stepped tonal wells (`#eceae2`, `#e1ded3`) and optical-white data plates (`#ffffff`)",
+      "Committed Prussian-slate command header (`#111c24`) housing responsive clearinghouse protocol stubs and section navigation",
+      "Dual-grade quantitative inks and graphical fills across Dichroic Cobalt, Viridian Alpha, Oxidized Vermilion, and Ochre-Amber",
+      "Zero drop shadows; depth relies strictly on stepped surface lightness and 1px hairline rules (`#d4d1c7`, `#b6b2a5`)",
+      "Self-hosted variable typography pairing `Archivo` structural headers, `Public Sans` interface copy, and `JetBrains Mono` tabular figures",
+      "Signature Twin-Tape Mirror Horizon bars and `-45deg` diagonal SVG conflict hatching across drawdown cells, friction costs, underwater equity zones, and calibration gaps"
+    ],
+    "rules": [
+      {
+        "name": "The Dual-Grade Signal Rule",
+        "body": "Quantitative hues split into darker text inks (`#0b6b49`, `#b43220`, `#174bb8`) for typography and brighter fills (`#12875d`, `#cf402c`, `#1d5bd6`) for bars, candles, and curves so every figure passes WCAG AA/AAA contrast on `#ffffff` and `#f6f5f0`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Committed Prussian Frame Rule",
+        "body": "Dark Prussian slate (`#111c24`) is restricted to the top command header, CLI code blocks, active filter pills, and top-3 rank stamps—never applied to analytical data plates or chart canvases.",
+        "section": "colors"
+      },
+      {
+        "name": "The Conflict Hatch Rule",
+        "body": "Friction, drawdown, and miscalibration zones reinforce hue with `-45deg` `6x6` SVG diagonal hatch patterns (`#faeae7` ground with `#e5b7ae` strokes on severe drawdowns `> 220 bps`, underwater equity areas, and spread/slippage attribution cells; translucent `#faeae7` / `#d97f70` strokes across calibration gap polygons).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Metrology Rule",
+        "body": "Every quantitative figure, signed basis-point delta, probability percentage, latency, cost, seed, ISO date, and model identifier renders in `JetBrains Mono` with `font-variant-numeric: tabular-nums` and right-aligned numerical columns, while surrounding prose disclaimers stay in `Public Sans`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Eyebrow Rule",
+        "body": "Section and plate titles establish hierarchy directly in `Archivo` `700` beside inline contextual metadata—never preceded by decorative uppercase kicker or eyebrow labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Tonal Sheet Rule",
+        "body": "Never apply `box-shadow` or `backdrop-filter` to plates, buttons, or sticky panels; separate planes strictly by stepping surface lightness (`#e1ded3` -> `#eceae2` -> `#f6f5f0` -> `#ffffff`) across `1px` solid rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every numerical value, signed basis-point return, calibration score, latency, dollar cost, seed, ISO date, and model slug in `JetBrains Mono` with `font-variant-numeric: tabular-nums` and right-align numerical table columns.",
+      "Do separate text-grade signal inks (`#0b6b49`, `#b43220`, `#174bb8`) from graphical signal fills (`#12875d`, `#cf402c`, `#1d5bd6`) so tabular figures and chart marks each hold high contrast on `#ffffff` and `#f6f5f0`.",
+      "Do pair aggregate PnL rankings with bidirectional `ORG` and `MIR` twin-tape horizon bars centered on a `50%` zero line, and apply `-45deg` SVG diagonal conflict hatching to severe drawdowns (`> 220 bps`), spread/slippage cells, underwater equity regions, and calibration gaps.",
+      "Do build hierarchy strictly from `1px` hairline rules (`#d4d1c7`, `#b6b2a5`) and stepped vellum surfaces (`#e1ded3` -> `#eceae2` -> `#f6f5f0` -> `#ffffff`) inside the `1480px` workbench frame, using native `<button>` triggers inside `aria-sort` column headers and keyboard-accessible rows.",
+      "Do reserve `999px` pill geometry exclusively for scope filter toggles while keeping action buttons, selects, and transport controls at `6px` radius and outer plates at `12px` radius."
+    ],
+    "donts": [
+      "Don't apply dark backgrounds to analytical data plates, leaderboard tables, or candlestick, equity, and calibration chart canvases; dark Prussian slate (`#111c24`) belongs only on the top command header, CLI code blocks, active filter pills, and top-3 rank stamps.",
+      "Don't introduce `box-shadow`, `backdrop-filter` glass blurs, neon glow accents, or oversized decorative KPI hero cards above the working split shell.",
+      "Don't place decorative uppercase kicker or eyebrow labels above section or plate headings; restrict uppercase styling to clearinghouse protocol cell captions and compact directional state codes (`ORG`, `MIR`, `LONG`, `FLAT`, `SHORT`).",
+      "Don't set quantitative metrics in proportional sans-serif (`Archivo` or `Public Sans`), animate data bars without gating on `prefers-reduced-motion: no-preference`, or encode risk breaches through color alone without signed tabular numbers and diagonal conflict hatching."
+    ]
+  }
+}

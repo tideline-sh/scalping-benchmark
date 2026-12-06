@@ -1,0 +1,21 @@
+{
+  "name": "ScalpBench — Decision Model Intraday Scalping Benchmark",
+  "short_name": "ScalpBench",
+  "description": "Empirical benchmark evaluating System One Decision Models on 1-minute intraday scalping across Gold, Silver, Bitcoin, and Nasdaq-100.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F0",
+  "theme_color": "#111C24",
+  "icons": [
+    {
+      "src": "./favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
