@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Play } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { ContenderEntry, LeaderboardPayload } from '../types';
 import { computeTraitProfile, TRAIT_AXES } from '../grades';
 import { buildLocalizedPath, LocaleCode, UI_DICTIONARY } from '../i18n';
+import { buildVsSlug, FEATURED_VS_PAIRS } from '../comparisons';
 import { HexRadar } from './HexRadar';
 import { CalibrationPlot } from './CalibrationPlot';
 import { TraitIcon } from './TraitIcon';
 import { AssetIcon } from './AssetIcon';
 import { ConditionIcon } from './ConditionIcon';
 import { VendorIcon } from './VendorIcon';
+import { ShareBar } from './ShareBar';
 
 interface ModelDetailViewProps {
   data: LeaderboardPayload;
@@ -16,7 +18,8 @@ interface ModelDetailViewProps {
   modelId: string;
   onNavigateHome: (e?: React.MouseEvent) => void;
   onSelectModelPage: (id: string, e?: React.MouseEvent) => void;
-  onJumpToReplay: (modelId: string, episodeId?: string) => void;
+  onOpenCompare: (slug: string, e?: React.MouseEvent) => void;
+  onJumpToReplay: (modelId: string, episodeId?: string, modelB?: string) => void;
 }
 
 export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
@@ -25,6 +28,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
   modelId,
   onNavigateHome,
   onSelectModelPage,
+  onOpenCompare,
   onJumpToReplay,
 }) => {
   const t = UI_DICTIONARY[locale];
@@ -294,14 +298,42 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
                 ))}
             </select>
 
+            {compareEntry && (
+              <a
+                href={buildLocalizedPath(
+                  locale,
+                  `/vs/${buildVsSlug(contender.id, compareEntry.contender.id)}`
+                )}
+                className="btn-qp-secondary"
+                onClick={(e) =>
+                  onOpenCompare(buildVsSlug(contender.id, compareEntry.contender.id), e)
+                }
+              >
+                <span>{t.compareLinkBtn}</span>
+                <ArrowUpRight size={12} strokeWidth={2.2} />
+              </a>
+            )}
+
             <button
               type="button"
               className="btn-qp-secondary"
-              onClick={() => onJumpToReplay(contender.id)}
+              onClick={() => onJumpToReplay(contender.id, undefined, compareEntry?.contender.id)}
             >
               <Play size={12} strokeWidth={2.2} />
               {t.qpReplayBtn}
             </button>
+
+            <ShareBar
+              locale={locale}
+              surface="model_detail"
+              shareUrl={`https://scalpbench.org${buildLocalizedPath(
+                locale,
+                `/models/${contender.id}`
+              )}`}
+              shareText={`${contender.display_name} (${contender.vendor}) on ScalpBench: ${profile.overallScore.toFixed(
+                1
+              )}/100 score · ${netStr} net · ECE ${eceStr} · ${latStr}`}
+            />
           </div>
         </div>
 
@@ -628,6 +660,38 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
               })}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className="plate" aria-label={t.featuredMatchupsTitle}>
+        <div className="plate-header">
+          <h2>{t.featuredMatchupsTitle}</h2>
+        </div>
+        <div className="vs-links-grid">
+          {FEATURED_VS_PAIRS.map((pair) => {
+            const ca = data.contenders.find((c) => c.id === pair.modelA);
+            const cb = data.contenders.find((c) => c.id === pair.modelB);
+            if (!ca || !cb) return null;
+            const href = buildLocalizedPath(locale, `/vs/${pair.slug}`);
+            return (
+              <a
+                key={pair.slug}
+                href={href}
+                className="vs-link-card"
+                onClick={(e) => onOpenCompare(pair.slug, e)}
+              >
+                <span className="vs-link-side">
+                  <VendorIcon vendor={ca.vendor} modelId={ca.id} size="sm" />
+                  <span className="vs-link-name">{ca.display_name}</span>
+                </span>
+                <span className="vs-badge num">VS</span>
+                <span className="vs-link-side vs-link-side-right">
+                  <span className="vs-link-name">{cb.display_name}</span>
+                  <VendorIcon vendor={cb.vendor} modelId={cb.id} size="sm" />
+                </span>
+              </a>
+            );
+          })}
         </div>
       </section>
     </div>

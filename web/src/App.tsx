@@ -22,16 +22,27 @@ import {
   stripLocaleFromPathname,
   UI_DICTIONARY,
 } from './i18n';
+import { FEATURED_VS_PAIRS, parseVsSlug } from './comparisons';
 import { trackEvent, trackPageView } from './analytics';
 import { LeaderboardView } from './components/LeaderboardView';
 import { ModelDetailView } from './components/ModelDetailView';
+import { ModelCompareView } from './components/ModelCompareView';
 import { TradeReplayView } from './components/TradeReplayView';
 import { RegimeMatrixView } from './components/RegimeMatrixView';
 import { MethodologyView } from './components/MethodologyView';
 
-type ActiveTab = 'leaderboard' | 'model_detail' | 'replay' | 'matrix' | 'methodology';
+type ActiveTab =
+  | 'leaderboard'
+  | 'model_detail'
+  | 'model_compare'
+  | 'replay'
+  | 'matrix'
+  | 'methodology';
 
-const TAB_SUBPATHS: Record<Exclude<ActiveTab, 'model_detail'>, string> = {
+const TAB_SUBPATHS: Record<
+  Exclude<ActiveTab, 'model_detail' | 'model_compare'>,
+  string
+> = {
   leaderboard: '/',
   replay: '/replay',
   matrix: '/matrix',
@@ -42,7 +53,9 @@ function parseRouteFromLocation(): {
   locale: LocaleCode;
   tab: ActiveTab;
   modelSlug?: string;
+  vsSlug?: string;
   model?: string;
+  modelB?: string;
   episode?: string;
 } {
   const { locale, subPath } = stripLocaleFromPathname(window.location.pathname);
@@ -56,15 +69,22 @@ function parseRouteFromLocation(): {
 
   const params = new URLSearchParams(window.location.search);
   const model = params.get('model') || undefined;
+  const modelB = params.get('vs') || params.get('modelB') || undefined;
   const episode = params.get('episode') || undefined;
 
   if (subPath.startsWith('/models/')) {
-    const slug = decodeURIComponent(subPath.slice('/models/'.length));
+    const slug = decodeURIComponent(subPath.slice('/models/'.length)).replace(/\/+$/, '');
     if (slug) {
       return { locale, tab: 'model_detail', modelSlug: slug };
     }
   }
-  if (subPath === '/replay') return { locale, tab: 'replay', model, episode };
+  if (subPath.startsWith('/vs/')) {
+    const slug = decodeURIComponent(subPath.slice('/vs/'.length)).replace(/\/+$/, '');
+    if (slug) {
+      return { locale, tab: 'model_compare', vsSlug: slug };
+    }
+  }
+  if (subPath === '/replay') return { locale, tab: 'replay', model, modelB, episode };
   if (subPath === '/matrix') return { locale, tab: 'matrix' };
   if (subPath === '/methodology') return { locale, tab: 'methodology' };
   return { locale, tab: 'leaderboard' };
@@ -77,8 +97,14 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialRoute.tab);
   const [detailModelId, setDetailModelId] = useState<string>(initialRoute.modelSlug || '');
+  const [compareSlug, setCompareSlug] = useState<string>(
+    initialRoute.vsSlug || FEATURED_VS_PAIRS[0].slug
+  );
   const [replayTargetModel, setReplayTargetModel] = useState<string | undefined>(
     initialRoute.model
+  );
+  const [replayTargetModelB, setReplayTargetModelB] = useState<string | undefined>(
+    initialRoute.modelB
   );
   const [replayTargetEpisode, setReplayTargetEpisode] = useState<string | undefined>(
     initialRoute.episode
@@ -139,7 +165,9 @@ export const App: React.FC = () => {
       setLocale(parsed.locale);
       setActiveTab(parsed.tab);
       if (parsed.modelSlug) setDetailModelId(parsed.modelSlug);
+      if (parsed.vsSlug) setCompareSlug(parsed.vsSlug);
       if (parsed.model) setReplayTargetModel(parsed.model);
+      if (parsed.modelB) setReplayTargetModelB(parsed.modelB);
       if (parsed.episode) setReplayTargetEpisode(parsed.episode);
     };
     window.addEventListener('popstate', onPopState);
@@ -165,7 +193,7 @@ export const App: React.FC = () => {
         title = clampSeoTitle(t.seoModelTitle(found.display_name));
         description = t.seoModelDesc(
           found.display_name,
-          found.vendor,
+          `${found.vendor} · ${found.resolved_model}`,
           prof.overallScore.toFixed(1),
           netStr,
           found.overall.ece.toFixed(3),
@@ -173,6 +201,26 @@ export const App: React.FC = () => {
         );
         subPath = `/models/${found.id}`;
         ogImg = `https://scalpbench.org/og/models/${found.id}.png`;
+      }
+    } else if (activeTab === 'model_compare' && data) {
+      const parsed = parseVsSlug(compareSlug, data.contenders);
+      const ca =
+        data.contenders.find((c) => c.id === parsed?.modelA) || data.contenders[0];
+      const cb =
+        data.contenders.find((c) => c.id === parsed?.modelB && c.id !== ca.id) ||
+        data.contenders[1];
+      if (ca && cb) {
+        const pa = computeTraitProfile(ca, ca.overall, 24);
+        const pb = computeTraitProfile(cb, cb.overall, 24);
+        title = clampSeoTitle(t.seoVsTitle(ca.display_name, cb.display_name));
+        description = t.seoVsDesc(
+          ca.display_name,
+          pa.overallScore.toFixed(1),
+          cb.display_name,
+          pb.overallScore.toFixed(1)
+        );
+        subPath = `/vs/${compareSlug}`;
+        ogImg = `https://scalpbench.org/og/models/${ca.id}.png`;
       }
     } else if (activeTab === 'replay') {
       title = clampSeoTitle(t.seoReplayTitle);
@@ -189,7 +237,7 @@ export const App: React.FC = () => {
     }
 
     const localizedPath = buildLocalizedPath(locale, subPath);
-    const canonical = `https://scalpbench.org${localizedPath === '/' ? '/' : localizedPath}`;
+    const canonical = `https://scalpbench.org${localizedPath}`;
 
     document.title = title;
     const descEl = document.querySelector('meta[name="description"]');
@@ -202,13 +250,16 @@ export const App: React.FC = () => {
     if (ogImgEl) ogImgEl.setAttribute('content', ogImg);
 
     trackPageView(window.location.pathname + window.location.search, title, locale);
-  }, [activeTab, detailModelId, data, locale, t, localeConfig]);
+  }, [activeTab, detailModelId, compareSlug, data, locale, t, localeConfig]);
 
   const getCurrentSubPath = (): string => {
     if (activeTab === 'model_detail' && detailModelId) {
       return `/models/${encodeURIComponent(detailModelId)}`;
     }
-    if (activeTab === 'model_detail') {
+    if (activeTab === 'model_compare' && compareSlug) {
+      return `/vs/${encodeURIComponent(compareSlug)}`;
+    }
+    if (activeTab === 'model_detail' || activeTab === 'model_compare') {
       return '/';
     }
     return TAB_SUBPATHS[activeTab];
@@ -227,8 +278,8 @@ export const App: React.FC = () => {
   };
 
   const navigateTo = (
-    tab: Exclude<ActiveTab, 'model_detail'>,
-    query?: { model?: string; episode?: string },
+    tab: Exclude<ActiveTab, 'model_detail' | 'model_compare'>,
+    query?: { model?: string; modelB?: string; episode?: string },
     e?: React.MouseEvent
   ) => {
     if (e) {
@@ -242,6 +293,7 @@ export const App: React.FC = () => {
     const sp = new URLSearchParams();
     if (tab === 'replay') {
       if (query?.model) sp.set('model', query.model);
+      if (query?.modelB) sp.set('vs', query.modelB);
       if (query?.episode) sp.set('episode', query.episode);
     }
     const qs = sp.toString();
@@ -269,17 +321,42 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
-  const handleJumpToReplay = (modelId: string, episodeId?: string) => {
+  const navigateToCompare = (slug: string, e?: React.MouseEvent) => {
+    if (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      e.preventDefault();
+    }
+    setCompareSlug(slug);
+    setActiveTab('model_compare');
+    const targetUrl = buildLocalizedPath(locale, `/vs/${encodeURIComponent(slug)}`);
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
+    }
+    trackEvent('open_model_compare', { vs_slug: slug, locale });
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleJumpToReplay = (modelId: string, episodeId?: string, modelB?: string) => {
     setReplayTargetModel(modelId);
+    if (modelB) {
+      setReplayTargetModelB(modelB);
+    }
     if (episodeId) {
       setReplayTargetEpisode(episodeId);
     }
     trackEvent('open_trade_replay', {
       model_id: modelId,
+      model_b: modelB || 'default',
       episode_id: episodeId || 'default',
       locale,
     });
-    navigateTo('replay', { model: modelId, episode: episodeId || replayTargetEpisode });
+    navigateTo('replay', {
+      model: modelId,
+      modelB: modelB || replayTargetModelB,
+      episode: episodeId || replayTargetEpisode,
+    });
   };
 
   const homeHref = buildLocalizedPath(locale, '/');
@@ -428,7 +505,11 @@ export const App: React.FC = () => {
               <a
                 href={homeHref}
                 aria-current={
-                  activeTab === 'leaderboard' || activeTab === 'model_detail' ? 'page' : undefined
+                  activeTab === 'leaderboard' ||
+                  activeTab === 'model_detail' ||
+                  activeTab === 'model_compare'
+                    ? 'page'
+                    : undefined
                 }
                 className="nav-tab"
                 onClick={(e) => navigateTo('leaderboard', undefined, e)}
@@ -513,6 +594,7 @@ export const App: React.FC = () => {
             data={data}
             locale={locale}
             onOpenModelDetail={navigateToModelDetail}
+            onOpenCompare={navigateToCompare}
             onJumpToReplay={handleJumpToReplay}
             onOpenMethodology={(e) => navigateTo('methodology', undefined, e)}
           />
@@ -525,6 +607,19 @@ export const App: React.FC = () => {
             modelId={detailModelId}
             onNavigateHome={(e) => navigateTo('leaderboard', undefined, e)}
             onSelectModelPage={navigateToModelDetail}
+            onOpenCompare={navigateToCompare}
+            onJumpToReplay={handleJumpToReplay}
+          />
+        )}
+
+        {data && activeTab === 'model_compare' && (
+          <ModelCompareView
+            data={data}
+            locale={locale}
+            vsSlug={compareSlug}
+            onNavigateHome={(e) => navigateTo('leaderboard', undefined, e)}
+            onOpenModelDetail={navigateToModelDetail}
+            onOpenCompare={navigateToCompare}
             onJumpToReplay={handleJumpToReplay}
           />
         )}
@@ -534,6 +629,7 @@ export const App: React.FC = () => {
             leaderboard={data}
             locale={locale}
             initialModelA={replayTargetModel}
+            initialModelB={replayTargetModelB}
             initialEpisodeId={replayTargetEpisode}
             onOpenModelDetail={navigateToModelDetail}
           />

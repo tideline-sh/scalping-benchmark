@@ -34,7 +34,8 @@ if (htmlFiles.length === 0) {
 const routePathToFile = new Map();
 for (const file of htmlFiles) {
   const rel = path.relative(distDir, path.dirname(file)).replace(/\\/g, '/');
-  const urlPath = rel === '' ? '/' : `/${rel}`;
+  // Every directory route ends with trailing slash to match GitHub Pages 200 OK direct serve
+  const urlPath = rel === '' ? '/' : `/${rel}/`;
   routePathToFile.set(urlPath, file);
 }
 
@@ -60,7 +61,7 @@ for (const [urlPath, file] of routePathToFile.entries()) {
     }
   }
 
-  // Check #2: Single <h1> + direct-answer-lead paragraph
+  // Check #2: Single <h1> + direct-answer-lead paragraph in SSR fallback
   const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
   if (h1Matches.length !== 1) {
     errors.push(`${urlPath}: Expected exact 1 <h1>, found ${h1Matches.length}`);
@@ -69,19 +70,28 @@ for (const [urlPath, file] of routePathToFile.entries()) {
     errors.push(`${urlPath}: Missing direct-answer-lead paragraph below <h1>`);
   }
 
-  // Check #3 & #6: Valid JSON-LD + FAQPage + Canonical + 13 Hreflang tags
+  // Check #3 & #6: Trailing-slash Canonical + 13 Hreflang tags + Valid JSON-LD + FAQPage
   const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
-  const expectedCanonical =
-    urlPath === '/' ? 'https://scalpbench.org/' : `https://scalpbench.org${urlPath}`;
+  const expectedCanonical = `https://scalpbench.org${urlPath}`;
   if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
     errors.push(
       `${urlPath}: Canonical mismatch (got "${canonicalMatch?.[1]}", expected "${expectedCanonical}")`
     );
   }
 
-  const hreflangMatches = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"/gi)];
+  const hreflangMatches = [
+    ...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/gi),
+  ];
   if (hreflangMatches.length !== 13) {
-    errors.push(`${urlPath}: Expected 13 hreflang tags (12 locales + x-default), got ${hreflangMatches.length}`);
+    errors.push(
+      `${urlPath}: Expected 13 hreflang tags (12 locales + x-default), got ${hreflangMatches.length}`
+    );
+  } else {
+    for (const hm of hreflangMatches) {
+      if (!hm[2].endsWith('/')) {
+        errors.push(`${urlPath}: hreflang "${hm[1]}" URL missing trailing slash ("${hm[2]}")`);
+      }
+    }
   }
 
   const jsonLdMatches = [
@@ -109,28 +119,29 @@ for (const [urlPath, file] of routePathToFile.entries()) {
     errors.push(`${urlPath}: Found placeholder text ([CHECK] / TODO / Lorem ipsum)`);
   }
 
-  // Check #5: Internal links resolve & record incoming links
+  // Check #5: Internal links resolve WITHOUT 301 trailing-slash redirect & record incoming links
   const anchorMatches = [...html.matchAll(/<a\s+[^>]*href="([^"]+)"/gi)];
   for (const a of anchorMatches) {
     const href = a[1];
     if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('#')) {
       continue;
     }
-    const cleanHref = href.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    const cleanHref = href.split('?')[0].split('#')[0] || '/';
     if (routePathToFile.has(cleanHref)) {
       if (cleanHref !== urlPath) {
         incomingLinks.get(cleanHref).add(urlPath);
       }
     } else {
       const staticAsset = path.join(distDir, cleanHref.replace(/^\//, ''));
-      if (!fs.existsSync(staticAsset)) {
-        errors.push(`${urlPath}: Broken internal link -> "${href}"`);
+      if (!fs.existsSync(staticAsset) || fs.statSync(staticAsset).isDirectory()) {
+        errors.push(
+          `${urlPath}: Non-canonical or broken internal link -> "${href}" (must end with '/' for directory routes)`
+        );
       }
     }
   }
 }
 
-// Verify >= 3 incoming internal links per indexable page
 for (const [urlPath, sources] of incomingLinks.entries()) {
   if (sources.size < 3) {
     errors.push(`${urlPath}: Only ${sources.size} incoming internal links (minimum 3 required)`);
@@ -144,5 +155,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[seo-check] PASS: All ${routePathToFile.size} localized static routes verified (<60 char titles, single H1 + direct answer, 13 hreflangs, valid JSON-LD + FAQPage, 0 broken links, >=3 incoming links/page).`
+  `[seo-check] PASS: All ${routePathToFile.size} localized static routes verified (<60 char titles, zero-301 trailing slashes, single H1 + direct answer, 13 hreflangs, valid JSON-LD + FAQPage, 0 broken links, >=3 incoming links/page).`
 );

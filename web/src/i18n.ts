@@ -48,15 +48,25 @@ export function isValidLocale(val: string): val is LocaleCode {
   return Object.prototype.hasOwnProperty.call(LOCALE_MAP, val);
 }
 
+export function ensureTrailingSlash(p: string): string {
+  if (!p || p === '/') return '/';
+  const lastSeg = p.split('/').filter(Boolean).pop() || '';
+  if (lastSeg.includes('.') && /\.(txt|json|xml|png|svg|ico|webmanifest)$/i.test(lastSeg)) {
+    return p;
+  }
+  return p.endsWith('/') ? p : `${p}/`;
+}
+
 export function buildLocalizedPath(locale: LocaleCode, subPath: string): string {
-  const cleanSub = subPath.startsWith('/') ? subPath : `/${subPath}`;
+  const trimmed = subPath.replace(/^\/+|\/+$/g, '');
+  const cleanSub = trimmed ? `/${trimmed}` : '/';
   if (locale === 'en') {
-    return cleanSub === '' ? '/' : cleanSub;
+    return cleanSub === '/' ? '/' : ensureTrailingSlash(cleanSub);
   }
   if (cleanSub === '/') {
-    return `/${locale}`;
+    return `/${locale}/`;
   }
-  return `/${locale}${cleanSub}`;
+  return ensureTrailingSlash(`/${locale}${cleanSub}`);
 }
 
 export function stripLocaleFromPathname(pathname: string): {
@@ -144,10 +154,20 @@ export function resolveInitialLocaleRedirect(): void {
     const alreadyVisited = window.localStorage.getItem(VISITED_STORAGE_KEY) === '1';
     const parsed = stripLocaleFromPathname(window.location.pathname);
 
-    // Normalize `/en/...` to clean `/` if visited
+    // Normalize `/en/...` to clean `/` and ensure trailing slash on directory routes
     if (parsed.hasExplicitPrefix && parsed.locale === 'en') {
-      const normalized = parsed.subPath + window.location.search + window.location.hash;
+      const normalized =
+        buildLocalizedPath('en', parsed.subPath) + window.location.search + window.location.hash;
       window.history.replaceState(null, '', normalized);
+    } else {
+      const canonicalCurrent = buildLocalizedPath(parsed.locale, parsed.subPath);
+      if (window.location.pathname !== canonicalCurrent) {
+        window.history.replaceState(
+          null,
+          '',
+          canonicalCurrent + window.location.search + window.location.hash
+        );
+      }
     }
 
     if (!alreadyVisited) {
@@ -225,6 +245,20 @@ export interface UiStrings {
   colLatency: string;
   colNetPnl: string;
   badgeBaseline: string;
+  refBaselinesHeader: string;
+  shareXBtn: string;
+  copyLinkBtn: string;
+  copiedBtn: string;
+  compareLinkBtn: string;
+  featuredMatchupsTitle: string;
+  presetLabel: string;
+  presetSniper: string;
+  presetMirror: string;
+  presetReversal: string;
+  presetChurn: string;
+  vsH1: (nameA: string, nameB: string) => string;
+  seoVsTitle: (nameA: string, nameB: string) => string;
+  seoVsDesc: (nameA: string, scoreA: string, nameB: string, scoreB: string) => string;
   qpGross: string;
   qpFriction: string;
   qpSymmetry: string;
@@ -338,6 +372,21 @@ const EN_STRINGS: UiStrings = {
   colLatency: 'Latency',
   colNetPnl: 'Net PnL',
   badgeBaseline: 'Baseline',
+  refBaselinesHeader: 'Reference Rule Baselines',
+  shareXBtn: 'Share on X',
+  copyLinkBtn: 'Copy Link',
+  copiedBtn: 'Copied',
+  compareLinkBtn: 'Compare Page',
+  featuredMatchupsTitle: 'Head-to-Head Comparisons',
+  presetLabel: 'Highlights:',
+  presetSniper: 'Gemini 1-Shot Sniper (BTC +165 bps)',
+  presetMirror: 'Liquid Mirror Short (Inverted BTC +255 bps)',
+  presetReversal: 'Clef vs Liquid Reversal Spike',
+  presetChurn: 'Liquid vs Microsoft 10-Flip Churn',
+  vsH1: (a, b) => `${a} vs ${b}`,
+  seoVsTitle: (a, b) => `${a} vs ${b} | ScalpBench`,
+  seoVsDesc: (a, sa, b, sb) =>
+    `Head-to-head System One benchmark comparing ${a} (${sa}/100) vs ${b} (${sb}/100) across 720 1-minute closed-loop steps, calibration ECE, latency, and mirror symmetry.`,
   qpGross: 'Gross Signal',
   qpFriction: 'Friction Cost',
   qpSymmetry: 'Mirror Symmetry',
@@ -475,6 +524,21 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: '中位延迟',
     colNetPnl: '净收益轨迹',
     badgeBaseline: '规则基线',
+    refBaselinesHeader: '确定性规则基线对照',
+    shareXBtn: '分享到 X',
+    copyLinkBtn: '复制链接',
+    copiedBtn: '已复制',
+    compareLinkBtn: '独立对比页',
+    featuredMatchupsTitle: '热门模型两两对比',
+    presetLabel: '精选对局：',
+    presetSniper: 'Gemini 一击狙击（BTC +165 bps）',
+    presetMirror: 'Liquid 镜像做空（倒置 BTC +255 bps）',
+    presetReversal: 'Clef 逆转胜出（BTC 剧烈反转）',
+    presetChurn: 'Liquid 对决 Microsoft 高频磨损',
+    vsH1: (a, b) => `${a} 对比 ${b}`,
+    seoVsTitle: (a, b) => `${a} vs ${b} 评测对比 | ScalpBench`,
+    seoVsDesc: (a, sa, b, sb) =>
+      `在 720 步 1 分钟真实闭环与镜像防偏测试上正面对比 ${a}（${sa}/100）与 ${b}（${sb}/100）的净收益、最大回撤、校准误差 ECE 与响应延迟。`,
     qpGross: '毛信号收益',
     qpFriction: '点差与滑点成本',
     qpSymmetry: '镜像对称率',
@@ -605,6 +669,19 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: '中位延遲',
     colNetPnl: '淨收益軌跡',
     badgeBaseline: '規則基線',
+    refBaselinesHeader: '確定性規則基線對照',
+    shareXBtn: '分享到 X',
+    copyLinkBtn: '複製連結',
+    copiedBtn: '已複製',
+    compareLinkBtn: '獨立對比頁',
+    featuredMatchupsTitle: '熱門模型兩兩對比',
+    presetLabel: '精選對局：',
+    presetSniper: 'Gemini 一擊狙擊（BTC +165 bps）',
+    presetMirror: 'Liquid 鏡像做空（倒置 BTC +255 bps）',
+    presetReversal: 'Clef 逆轉勝出（BTC 劇烈反轉）',
+    presetChurn: 'Liquid 對決 Microsoft 高頻磨損',
+    vsH1: (a, b) => `${a} 對比 ${b}`,
+    seoVsTitle: (a, b) => `${a} vs ${b} 評測對比 | ScalpBench`,
     qpGross: '毛訊號收益',
     qpFriction: '點差與滑價成本',
     qpSymmetry: '鏡像對稱率',
@@ -697,6 +774,19 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: '応答速度',
     colNetPnl: '累積損益推移',
     badgeBaseline: 'ルール基準',
+    refBaselinesHeader: '決定論的ルールベースライン（参照基準）',
+    shareXBtn: 'Xで共有',
+    copyLinkBtn: 'リンクをコピー',
+    copiedBtn: 'コピー済み',
+    compareLinkBtn: '比較ページ',
+    featuredMatchupsTitle: 'モデル徹底比較（1対1）',
+    presetLabel: '注目リプレイ:',
+    presetSniper: 'Gemini 一撃スナイプ (BTC +165 bps)',
+    presetMirror: 'Liquid 反転ミラー空売り (+255 bps)',
+    presetReversal: 'Clef vs Liquid 急反転対決',
+    presetChurn: 'Liquid vs Microsoft 高頻度往復',
+    vsH1: (a, b) => `${a} vs ${b} 徹底比較`,
+    seoVsTitle: (a, b) => `${a} vs ${b} 比較 | ScalpBench`,
     qpGross: 'グロス損益',
     qpFriction: 'スプレッド・遅延コスト',
     qpSymmetry: 'ミラー対称性',
@@ -779,6 +869,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: '지연 시간',
     colNetPnl: '누적 손익 추이',
     badgeBaseline: '규칙 베이스라인',
+    refBaselinesHeader: '결정론적 규칙 베이스라인 (참조 기준)',
+    shareXBtn: 'X 공유',
+    copyLinkBtn: '링크 복사',
+    copiedBtn: '복사됨',
+    compareLinkBtn: '비교 페이지',
+    featuredMatchupsTitle: '주요 모델 1:1 비교',
+    presetLabel: '추천 매치:',
     qpReplayBtn: '1분 리플레이',
     qpDetailsBtn: '상세 보고서',
     traitsTitle: '6대 핵심 역량 지표',
@@ -830,6 +927,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'Latenz',
     colNetPnl: 'Netto-PnL',
     qpDetailsBtn: 'Modellbericht',
+    refBaselinesHeader: 'Deterministische Regel-Baselines (Referenz)',
+    shareXBtn: 'Auf X teilen',
+    copyLinkBtn: 'Link kopieren',
+    copiedBtn: 'Kopiert',
+    compareLinkBtn: 'Vergleich',
+    featuredMatchupsTitle: '1-gegen-1 Modellvergleiche',
+    presetLabel: 'Highlights:',
     traitsTitle: 'Sechs Kernfähigkeiten',
     hexTitle: '6-Achsen-Fähigkeitsprofil',
     traitNames: {
@@ -879,6 +983,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'Latence',
     colNetPnl: 'PnL Net',
     qpDetailsBtn: 'Rapport complet',
+    refBaselinesHeader: 'Baselines déterministes de référence',
+    shareXBtn: 'Partager sur X',
+    copyLinkBtn: 'Copier le lien',
+    copiedBtn: 'Copié',
+    compareLinkBtn: 'Comparatif',
+    featuredMatchupsTitle: 'Comparatifs Face-à-Face',
+    presetLabel: 'Moments clés :',
     traitsTitle: 'Six Traits Intrinsèques',
     hexTitle: 'Hexagone de Capacités',
     traitNames: {
@@ -928,6 +1039,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'Latencia',
     colNetPnl: 'PnL Neto',
     qpDetailsBtn: 'Informe completo',
+    refBaselinesHeader: 'Baselines deterministas de referencia',
+    shareXBtn: 'Compartir en X',
+    copyLinkBtn: 'Copiar enlace',
+    copiedBtn: 'Copiado',
+    compareLinkBtn: 'Comparar',
+    featuredMatchupsTitle: 'Comparativas 1 contra 1',
+    presetLabel: 'Destacados:',
     traitsTitle: 'Seis Rasgos Intrínsecos',
     hexTitle: 'Hexágono de Capacidades',
     traitNames: {
@@ -977,6 +1095,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'Latência',
     colNetPnl: 'PnL Líquido',
     qpDetailsBtn: 'Relatório completo',
+    refBaselinesHeader: 'Baselines determinísticos de referência',
+    shareXBtn: 'Compartilhar no X',
+    copyLinkBtn: 'Copiar link',
+    copiedBtn: 'Copiado',
+    compareLinkBtn: 'Comparar',
+    featuredMatchupsTitle: 'Comparações Diretas (1v1)',
+    presetLabel: 'Destaques:',
     traitsTitle: 'Seis Atributos Intrínsecos',
     hexTitle: 'Hexágono de Capacidades',
     traitNames: {
@@ -1026,6 +1151,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'Задержка',
     colNetPnl: 'Чистый PnL',
     qpDetailsBtn: 'Полный отчёт',
+    refBaselinesHeader: 'Детерминированные базовые правила (ориентир)',
+    shareXBtn: 'Поделиться в X',
+    copyLinkBtn: 'Копировать',
+    copiedBtn: 'Скопировано',
+    compareLinkBtn: 'Сравнение',
+    featuredMatchupsTitle: 'Прямые сравнения моделей',
+    presetLabel: 'Моменты:',
     traitsTitle: 'Шесть базовых качеств',
     hexTitle: 'Гексагон способностей',
     traitNames: {
@@ -1075,6 +1207,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'الاستجابة',
     colNetPnl: 'صافي العائد',
     qpDetailsBtn: 'التقرير الكامل',
+    refBaselinesHeader: 'القواعد المرجعية الحتمية (للمقارنة)',
+    shareXBtn: 'مشاركة على X',
+    copyLinkBtn: 'نسخ الرابط',
+    copiedBtn: 'تم النسخ',
+    compareLinkBtn: 'صفحة المقارنة',
+    featuredMatchupsTitle: 'مقارنات مباشرة بين النماذج',
+    presetLabel: 'لقطات مختارة:',
     traitsTitle: 'السمات الجوهرية الست',
     hexTitle: 'سداسي القدرات',
     traitNames: {
@@ -1124,6 +1263,13 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     colLatency: 'लेटेंसी',
     colNetPnl: 'शुद्ध PnL',
     qpDetailsBtn: 'पूरी रिपोर्ट',
+    refBaselinesHeader: 'संदर्भ नियम बेसलाइन (तुलना हेतु)',
+    shareXBtn: 'X पर साझा करें',
+    copyLinkBtn: 'लिंक कॉपी करें',
+    copiedBtn: 'कॉपी हो गया',
+    compareLinkBtn: 'तुलना पृष्ठ',
+    featuredMatchupsTitle: 'मॉडल आमने-सामने तुलना',
+    presetLabel: 'चयनित रीप्ले:',
     traitsTitle: 'छह आंतरिक गुण',
     hexTitle: '6-अक्षीय क्षमता षट्भुज',
     traitNames: {

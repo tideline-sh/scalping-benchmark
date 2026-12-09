@@ -11,20 +11,23 @@ const lbPath = path.join(webRoot, 'public', 'data', 'leaderboard.json');
 const templateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 const leaderboard = JSON.parse(fs.readFileSync(lbPath, 'utf8'));
 
-// Bundle src/i18n.ts in-memory so prerender uses the exact same single source of truth
-const i18nBundle = await esbuild.build({
-  entryPoints: [path.join(webRoot, 'src', 'i18n.ts')],
-  bundle: true,
-  write: false,
-  format: 'esm',
-  platform: 'neutral',
-});
-const i18nCode = i18nBundle.outputFiles[0].text;
-const i18nModule = await import(
-  `data:text/javascript;base64,${Buffer.from(i18nCode).toString('base64')}`
-);
+async function importTsModule(entryRelPath) {
+  const b = await esbuild.build({
+    entryPoints: [path.join(webRoot, entryRelPath)],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'neutral',
+  });
+  const code = b.outputFiles[0].text;
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+}
+
+const i18nModule = await importTsModule('src/i18n.ts');
+const compModule = await importTsModule('src/comparisons.ts');
 
 const { LOCALES, UI_DICTIONARY, buildLocalizedPath, clampSeoTitle } = i18nModule;
+const { FEATURED_VS_PAIRS } = compModule;
 
 const GA_ID = (process.env.VITE_GA_MEASUREMENT_ID || '').trim();
 const GSC_VERIFICATION = (process.env.VITE_GSC_VERIFICATION || '').trim();
@@ -96,6 +99,11 @@ const rankedContenders = leaderboard.contenders
   .map((c) => ({ contender: c, profile: computeTraitProfile(c, c.overall) }))
   .sort((a, b) => b.profile.overallScore - a.profile.overallScore);
 
+const contenderMap = Object.fromEntries(rankedContenders.map((r) => [r.contender.id, r]));
+
+// Separate rank numbering for AI decision models (#1..#9) vs reference baselines
+const decisionRanked = rankedContenders.filter((r) => r.contender.family === 'decision_model');
+
 function toCanonicalUrl(localizedPath) {
   if (!localizedPath || localizedPath === '/') return 'https://scalpbench.org/';
   return `https://scalpbench.org${localizedPath}`;
@@ -104,7 +112,6 @@ function toCanonicalUrl(localizedPath) {
 function buildAnalyticsAndGscHead() {
   const tags = [];
   if (GSC_VERIFICATION) {
-    // Strip prefix if user pasted full `google-site-verification=...`
     const cleanToken = GSC_VERIFICATION.replace(/^google-site-verification=/i, '').trim();
     tags.push(`<meta name="google-site-verification" content="${escapeHtml(cleanToken)}" />`);
   }
@@ -190,6 +197,9 @@ function buildRoutesForLocale(localeObj) {
     const eceStr = o.ece.toFixed(3);
     const symStr = `${o.mirror_symmetry_pct.toFixed(1)}%`;
     const latStr = c.family === 'quant_baseline' ? '-' : `${o.latency_p50_ms.toFixed(0)} ms`;
+    const aiIdx = decisionRanked.findIndex((d) => d.contender.id === c.id);
+    const dispRank = aiIdx >= 0 ? aiIdx + 1 : idx + 1;
+    const dispTotal = aiIdx >= 0 ? decisionRanked.length : rankedContenders.length;
 
     return {
       subPath: `/models/${c.id}`,
@@ -197,7 +207,7 @@ function buildRoutesForLocale(localeObj) {
       title: clampSeoTitle(t.seoModelTitle(c.display_name)),
       description: t.seoModelDesc(
         c.display_name,
-        c.vendor,
+        `${c.vendor} · ${c.resolved_model}`,
         p.overallScore.toFixed(1),
         netStr,
         eceStr,
@@ -205,10 +215,10 @@ function buildRoutesForLocale(localeObj) {
       ),
       heading: c.display_name,
       directAnswer: t.modelDirectAnswer(
-        c.display_name,
+        `${c.display_name} (${c.resolved_model})`,
         c.vendor,
-        idx + 1,
-        rankedContenders.length,
+        dispRank,
+        dispTotal,
         p.overallScore.toFixed(1),
         netStr,
         mddStr,
@@ -218,8 +228,8 @@ function buildRoutesForLocale(localeObj) {
       faqs: t.modelFaqs(
         c.display_name,
         c.vendor,
-        idx + 1,
-        rankedContenders.length,
+        dispRank,
+        dispTotal,
         p.overallScore.toFixed(1),
         netStr,
         mddStr,
@@ -227,13 +237,78 @@ function buildRoutesForLocale(localeObj) {
         symStr,
         latStr
       ),
-      modelEntry: { contender: c, profile: p, rank: idx + 1 },
-      priority: locale === 'en' ? '0.85' : '0.75',
+      modelEntry: { contender: c, profile: p, rank: dispRank },
+      priority: locale === 'en' ? '0.88' : '0.78',
       freq: 'weekly',
     };
   });
 
-  return [...core, ...models].map((r) => {
+  const vsRoutes = FEATURED_VS_PAIRS.map((pair) => {
+    const ea = contenderMap[pair.modelA];
+    const eb = contenderMap[pair.modelB];
+    const ca = ea.contender;
+    const cb = eb.contender;
+    const pa = ea.profile;
+    const pb = eb.profile;
+    const netA = `${ca.overall.net_pnl_bps >= 0 ? '+' : ''}${ca.overall.net_pnl_bps.toFixed(1)} bps`;
+    const netB = `${cb.overall.net_pnl_bps >= 0 ? '+' : ''}${cb.overall.net_pnl_bps.toFixed(1)} bps`;
+    const latA = ca.overall.latency_p50_ms.toFixed(0);
+    const latB = cb.overall.latency_p50_ms.toFixed(0);
+    const winner = pa.overallScore >= pb.overallScore ? ca.display_name : cb.display_name;
+
+    const directAnswer = `${ca.display_name} (${ca.resolved_model}) scores ${pa.overallScore.toFixed(
+      1
+    )}/100 (${netA} net, ECE ${ca.overall.ece.toFixed(3)}, ${latA} ms P50) versus ${
+      cb.display_name
+    } (${cb.resolved_model}) at ${pb.overallScore.toFixed(1)}/100 (${netB} net, ECE ${cb.overall.ece.toFixed(
+      3
+    )}, ${latB} ms P50) across 720 closed-loop 1-minute steps on ScalpBench.`;
+
+    const faqs = [
+      {
+        q: `${ca.display_name} vs ${cb.display_name}: which decision model scores higher?`,
+        a: `${winner} leads overall on ScalpBench v1.0 (${ca.display_name}: ${pa.overallScore.toFixed(
+          1
+        )}/100 with ${netA} net return and -${ca.overall.max_drawdown_bps.toFixed(
+          1
+        )} bps max loss; ${cb.display_name}: ${pb.overallScore.toFixed(1)}/100 with ${netB} net return and -${cb.overall.max_drawdown_bps.toFixed(
+          1
+        )} bps max loss).`,
+      },
+      {
+        q: `How do ${ca.display_name} and ${cb.display_name} compare on latency and probability calibration?`,
+        a: `${ca.display_name} posts ${latA} ms median single-pass latency and ${ca.overall.ece.toFixed(
+          3
+        )} Expected Calibration Error (${ca.overall.mirror_symmetry_pct.toFixed(
+          1
+        )}% mirror symmetry), compared with ${latB} ms median latency and ${cb.overall.ece.toFixed(
+          3
+        )} ECE (${cb.overall.mirror_symmetry_pct.toFixed(1)}% mirror symmetry) for ${
+          cb.display_name
+        }.`,
+      },
+    ];
+
+    return {
+      subPath: `/vs/${pair.slug}`,
+      ogImage: `https://scalpbench.org/og/models/${ca.id}.png`,
+      title: clampSeoTitle(t.seoVsTitle(ca.display_name, cb.display_name)),
+      description: t.seoVsDesc(
+        ca.display_name,
+        pa.overallScore.toFixed(1),
+        cb.display_name,
+        pb.overallScore.toFixed(1)
+      ),
+      heading: t.vsH1(ca.display_name, cb.display_name),
+      directAnswer,
+      faqs,
+      vsEntry: { ca, cb, pa, pb, pair },
+      priority: locale === 'en' ? '0.84' : '0.74',
+      freq: 'weekly',
+    };
+  });
+
+  return [...core, ...models, ...vsRoutes].map((r) => {
     const localizedPath = buildLocalizedPath(locale, r.subPath);
     return {
       ...r,
@@ -252,12 +327,12 @@ function buildJsonLd(route) {
   const { localeObj, locale, t } = route;
   const homeUrl = toCanonicalUrl(buildLocalizedPath(locale, '/'));
 
-  const itemListElements = rankedContenders.map(({ contender: c, profile: p }, idx) => ({
+  const itemListElements = decisionRanked.map(({ contender: c, profile: p }, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
     name: `${c.display_name} (${c.vendor})`,
     url: toCanonicalUrl(buildLocalizedPath(locale, `/models/${c.id}`)),
-    description: `Score ${p.overallScore.toFixed(1)}/100 — Net PnL ${c.overall.net_pnl_bps >= 0 ? '+' : ''}${c.overall.net_pnl_bps.toFixed(1)} bps, ECE ${c.overall.ece.toFixed(3)}.`,
+    description: `Score ${p.overallScore.toFixed(1)}/100 (${c.resolved_model}) — Net PnL ${c.overall.net_pnl_bps >= 0 ? '+' : ''}${c.overall.net_pnl_bps.toFixed(1)} bps, ECE ${c.overall.ece.toFixed(3)}.`,
   }));
 
   const graph = [
@@ -306,6 +381,7 @@ function buildJsonLd(route) {
       '@type': 'SoftwareApplication',
       '@id': `${route.canonical}#model`,
       name: c.display_name,
+      alternateName: c.resolved_model,
       applicationCategory: 'ArtificialIntelligenceApplication',
       author: { '@type': 'Organization', name: c.vendor },
       url: route.canonical,
@@ -321,6 +397,7 @@ function buildJsonLd(route) {
       },
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Rank', value: rank },
+        { '@type': 'PropertyValue', name: 'API Model ID', value: c.resolved_model },
         { '@type': 'PropertyValue', name: 'Judgment', value: p.scores.judgment.toFixed(0) },
         { '@type': 'PropertyValue', name: 'Restraint', value: p.scores.restraint.toFixed(0) },
         { '@type': 'PropertyValue', name: 'Calibration', value: p.scores.calibration.toFixed(0) },
@@ -334,6 +411,36 @@ function buildJsonLd(route) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.navLeaderboard, item: homeUrl },
         { '@type': 'ListItem', position: 2, name: c.display_name, item: route.canonical },
+      ],
+    });
+  } else if (route.vsEntry) {
+    const { ca, cb, pa, pb } = route.vsEntry;
+    graph.push({
+      '@type': 'ItemList',
+      name: route.heading,
+      numberOfItems: 2,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: `${ca.display_name} (${ca.resolved_model})`,
+          url: toCanonicalUrl(buildLocalizedPath(locale, `/models/${ca.id}`)),
+          description: `Score ${pa.overallScore.toFixed(1)}/100`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: `${cb.display_name} (${cb.resolved_model})`,
+          url: toCanonicalUrl(buildLocalizedPath(locale, `/models/${cb.id}`)),
+          description: `Score ${pb.overallScore.toFixed(1)}/100`,
+        },
+      ],
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.navLeaderboard, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: route.heading, item: route.canonical },
       ],
     });
   } else {
@@ -403,22 +510,27 @@ function buildStaticBody(route) {
 
   const modelDirectoryLinks = rankedContenders
     .map(
-      (r, i) =>
-        `<a href="${buildLocalizedPath(locale, `/models/${r.contender.id}`)}">#${i + 1} ${escapeHtml(
+      (r) =>
+        `<a href="${buildLocalizedPath(locale, `/models/${r.contender.id}`)}">${escapeHtml(
           r.contender.display_name
         )} (${r.profile.overallScore.toFixed(1)})</a>`
     )
     .join(' · ');
+
+  const vsDirectoryLinks = FEATURED_VS_PAIRS.map((pair) => {
+    const ea = contenderMap[pair.modelA];
+    const eb = contenderMap[pair.modelB];
+    return `<a href="${buildLocalizedPath(locale, `/vs/${pair.slug}`)}">${escapeHtml(
+      ea.contender.display_name
+    )} vs ${escapeHtml(eb.contender.display_name)}</a>`;
+  }).join(' · ');
 
   const faqHtml =
     Array.isArray(route.faqs) && route.faqs.length > 0
       ? `<section>
       <h2>${escapeHtml(t.faqTitle)}</h2>
       <dl>${route.faqs
-        .map(
-          (f) =>
-            `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`
-        )
+        .map((f) => `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`)
         .join('')}</dl>
     </section>`
       : '';
@@ -437,7 +549,9 @@ function buildStaticBody(route) {
         ${navHtml}
       </header>
       <section>
-        <h2>${escapeHtml(t.hexTitle)} — #${rank} (${p.overallScore.toFixed(1)} / 100)</h2>
+        <h2>${escapeHtml(t.hexTitle)} — #${rank} (${p.overallScore.toFixed(1)} / 100 · ${escapeHtml(
+          c.resolved_model
+        )})</h2>
         <ul>
           <li>${escapeHtml(t.traitNames.judgment)}: ${s.judgment.toFixed(0)}/100 (${o.net_pnl_bps >= 0 ? '+' : ''}${o.net_pnl_bps.toFixed(1)} bps)</li>
           <li>${escapeHtml(t.traitNames.restraint)}: ${s.restraint.toFixed(0)}/100 (-${o.max_drawdown_bps.toFixed(1)} bps)</li>
@@ -446,6 +560,47 @@ function buildStaticBody(route) {
           <li>${escapeHtml(t.traitNames.objectivity)}: ${s.objectivity.toFixed(0)}/100 (${o.mirror_symmetry_pct.toFixed(1)}%)</li>
           <li>${escapeHtml(t.traitNames.efficiency)}: ${s.efficiency.toFixed(0)}/100 (${costDisp})</li>
         </ul>
+      </section>
+      <section>
+        <h2>${escapeHtml(t.featuredMatchupsTitle)}</h2>
+        <p>${vsDirectoryLinks}</p>
+      </section>
+      <section>
+        <h2>${escapeHtml(t.exploreModelsTitle)}</h2>
+        <p>${modelDirectoryLinks}</p>
+      </section>
+      ${faqHtml}
+    </div>`;
+  }
+
+  if (route.vsEntry) {
+    const { ca, cb, pa, pb } = route.vsEntry;
+    return `<div class="workbench-main" style="max-width:1200px;margin:0 auto;padding:24px">
+      <header>
+        <h1>${escapeHtml(route.heading)}</h1>
+        <p class="direct-answer-lead">${escapeHtml(route.directAnswer)}</p>
+        ${navHtml}
+      </header>
+      <section>
+        <h2>6-Axis Head-to-Head Comparison</h2>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th><a href="${buildLocalizedPath(locale, `/models/${ca.id}`)}">${escapeHtml(ca.display_name)}</a></th><th><a href="${buildLocalizedPath(locale, `/models/${cb.id}`)}">${escapeHtml(cb.display_name)}</a></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>API Model ID</td><td>${escapeHtml(ca.resolved_model)}</td><td>${escapeHtml(cb.resolved_model)}</td></tr>
+            <tr><td>Overall Score</td><td>${pa.overallScore.toFixed(1)}/100</td><td>${pb.overallScore.toFixed(1)}/100</td></tr>
+            <tr><td>Net Return</td><td>${ca.overall.net_pnl_bps.toFixed(1)} bps</td><td>${cb.overall.net_pnl_bps.toFixed(1)} bps</td></tr>
+            <tr><td>Max Loss</td><td>-${ca.overall.max_drawdown_bps.toFixed(1)} bps</td><td>-${cb.overall.max_drawdown_bps.toFixed(1)} bps</td></tr>
+            <tr><td>Calibration ECE</td><td>${ca.overall.ece.toFixed(3)}</td><td>${cb.overall.ece.toFixed(3)}</td></tr>
+            <tr><td>Median Latency</td><td>${ca.overall.latency_p50_ms.toFixed(0)} ms</td><td>${cb.overall.latency_p50_ms.toFixed(0)} ms</td></tr>
+            <tr><td>Mirror Symmetry</td><td>${ca.overall.mirror_symmetry_pct.toFixed(1)}%</td><td>${cb.overall.mirror_symmetry_pct.toFixed(1)}%</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>${escapeHtml(t.featuredMatchupsTitle)}</h2>
+        <p>${vsDirectoryLinks}</p>
       </section>
       <section>
         <h2>${escapeHtml(t.exploreModelsTitle)}</h2>
@@ -464,9 +619,11 @@ function buildStaticBody(route) {
         `/models/${c.id}`
       )}">${escapeHtml(c.display_name)}</a> (${escapeHtml(
         c.vendor
-      )})</td><td>${p.overallScore.toFixed(1)}</td><td>-${c.overall.max_drawdown_bps.toFixed(
+      )} · ${escapeHtml(c.resolved_model)})</td><td>${p.overallScore.toFixed(
         1
-      )} bps</td><td>${c.overall.ece.toFixed(3)}</td><td>${latDisp}</td><td>${
+      )}</td><td>-${c.overall.max_drawdown_bps.toFixed(1)} bps</td><td>${c.overall.ece.toFixed(
+        3
+      )}</td><td>${latDisp}</td><td>${
         c.overall.net_pnl_bps >= 0 ? '+' : ''
       }${c.overall.net_pnl_bps.toFixed(1)} bps</td></tr>`;
     })
@@ -487,38 +644,52 @@ function buildStaticBody(route) {
         <tbody>${rows}</tbody>
       </table>
     </section>
+    <section>
+      <h2>${escapeHtml(t.featuredMatchupsTitle)}</h2>
+      <p>${vsDirectoryLinks}</p>
+    </section>
     ${faqHtml}
   </div>`;
 }
 
 function buildLlmsTxt() {
-  const tableRows = rankedContenders
+  const tableRows = decisionRanked
     .map(({ contender: c, profile: p }, idx) => {
       const o = c.overall;
       const s = p.scores;
-      const lat = c.family === 'quant_baseline' ? '-' : `${o.latency_p50_ms.toFixed(0)}ms`;
-      const cost = c.family === 'quant_baseline' ? '-' : `$${o.cost_per_1k_usd.toFixed(2)}`;
-      return `| ${idx + 1} | [${c.display_name}](https://scalpbench.org/models/${c.id}) (${c.vendor}) | **${p.overallScore.toFixed(1)}** | ${s.judgment.toFixed(0)} | ${s.restraint.toFixed(0)} | ${s.calibration.toFixed(0)} | ${s.reflex.toFixed(0)} | ${o.net_pnl_bps >= 0 ? '+' : ''}${o.net_pnl_bps.toFixed(1)} | -${o.max_drawdown_bps.toFixed(1)} | ${o.ece.toFixed(3)} | ${lat} | ${o.mirror_symmetry_pct.toFixed(1)}% | ${cost} |`;
+      const lat = `${o.latency_p50_ms.toFixed(0)}ms`;
+      const cost = `$${o.cost_per_1k_usd.toFixed(2)}`;
+      return `| ${idx + 1} | [${c.display_name}](https://scalpbench.org/models/${c.id}/) (\`${c.resolved_model}\`, ${c.vendor}) | **${p.overallScore.toFixed(1)}** | ${s.judgment.toFixed(0)} | ${s.restraint.toFixed(0)} | ${s.calibration.toFixed(0)} | ${s.reflex.toFixed(0)} | ${o.net_pnl_bps >= 0 ? '+' : ''}${o.net_pnl_bps.toFixed(1)} | -${o.max_drawdown_bps.toFixed(1)} | ${o.ece.toFixed(3)} | ${lat} | ${o.mirror_symmetry_pct.toFixed(1)}% | ${cost} |`;
     })
     .join('\n');
+
+  const vsRows = FEATURED_VS_PAIRS.map((pair) => {
+    const ea = contenderMap[pair.modelA];
+    const eb = contenderMap[pair.modelB];
+    return `- [${ea.contender.display_name} vs ${eb.contender.display_name}](https://scalpbench.org/vs/${pair.slug}/)`;
+  }).join('\n');
 
   return `# ScalpBench (v${leaderboard.version || '1.0.0'})
 
 > Open-source empirical benchmark profiling System One Decision Models (zero-output-token single-pass models) across 6 intrinsic capability traits—Judgment, Restraint, Calibration, Reflex, Objectivity, and Efficiency (0–100 scale)—using 720 sequential closed-loop 1-minute decisions over Gold, Silver, Bitcoin, and Nasdaq-100, paired with upside-down mirror episodes to expose directional bias.
 
-## 6-Axis Capability Rankings (0–100 Scale)
+## System One AI Decision Model Rankings (0–100 Scale)
 
-| # | Model | Score | Judgment | Restraint | Calibration | Reflex | Net (bps) | MaxDD (bps) | ECE | P50 | Mirror Sym | $/1k |
+| # | Model (API ID) | Score | Judgment | Restraint | Calibration | Reflex | Net (bps) | MaxDD (bps) | ECE | P50 | Mirror Sym | $/1k |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 ${tableRows}
 
 ## Empirical Model Selection Takeaways
 
-- **Highest All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
-- **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1) — Restraint 91, Objectivity 86; abstained through 99% of noisy chop/spike states, striking twice for +146.0 bps with only -47.4 bps drawdown.
-- **Strongest Raw Foresight / Signal Capture (68.5):** [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef) — Judgment 97 (+476.4 bps net), traded off against overconfident probabilities (ECE 0.222) and higher inference cost ($0.45/1k).
-- **Most Honest Probability Calibration (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions) — Calibration 90 (field-best ECE 0.045) and Objectivity 87 (91.6% mirror symmetry).
-- **Fastest System One Reflex (57.6):** [TypeSafe Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14) — Reflex 85 (577 ms median API latency) with strong calibration (ECE 0.080).
+- **Highest All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/) (\`liquid/d1.2-ultra-20261116\`) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
+- **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/) (\`google/gemini-decision-1-20261111\`) — Restraint 91, Objectivity 86; abstained through 99% of noisy chop/spike states, striking twice for +146.0 bps with only -47.4 bps drawdown.
+- **Strongest Raw Foresight / Signal Capture (68.5):** [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef/) (\`cloudflare/clef\`) — Judgment 97 (+476.4 bps net), traded off against overconfident probabilities (ECE 0.222) and higher inference cost ($0.45/1k).
+- **Most Honest Probability Calibration (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/) (\`openai/gpt-6-luna-decisions-20261006\`) — Calibration 90 (field-best ECE 0.045) and Objectivity 87 (91.6% mirror symmetry).
+- **Fastest System One Reflex (57.6):** [Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14/) (\`jev-1.14.0\`) — Reflex 85 (577 ms median API latency) with strong calibration (ECE 0.080).
+
+## Head-to-Head Comparison Reports
+
+${vsRows}
 
 ## Multilingual Benchmark Editions (12 Languages)
 
@@ -529,9 +700,9 @@ ${LOCALES.map((l) => `- [${l.nativeName} (${l.htmlLang})](${toCanonicalUrl(build
 - [Complete Benchmark Reference & Per-Market Tables](https://scalpbench.org/llms-full.txt)
 - [Full Leaderboard & Calibration JSON](https://scalpbench.org/data/leaderboard.json)
 - [Interactive Capability Leaderboard](https://scalpbench.org/)
-- [1-Minute Step-by-Step Replay Workbench](https://scalpbench.org/replay)
-- [Cross-Market & Condition Matrix](https://scalpbench.org/matrix)
-- [Methodology & Open-Source CLI](https://scalpbench.org/methodology)
+- [1-Minute Step-by-Step Replay Workbench](https://scalpbench.org/replay/)
+- [Cross-Market & Condition Matrix](https://scalpbench.org/matrix/)
+- [Methodology & Open-Source CLI](https://scalpbench.org/methodology/)
 - [GitHub Repository (MIT)](https://github.com/tideline-sh/scalping-benchmark)
 `;
 }
@@ -541,7 +712,7 @@ function buildLlmsFullTxt() {
   const marketRows = rankedContenders
     .map(({ contender: c }) => {
       const fmt = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`;
-      return `| ${c.display_name} | ${fmt(c.by_asset.XAUUSD?.net_pnl_bps || 0)} | ${fmt(c.by_asset.XAGUSD?.net_pnl_bps || 0)} | ${fmt(c.by_asset.BTCUSDT?.net_pnl_bps || 0)} | ${fmt(c.by_asset.NAS100?.net_pnl_bps || 0)} | ${fmt(c.by_regime.trend_breakout?.net_pnl_bps || 0)} | ${fmt(c.by_regime.mean_reversion?.net_pnl_bps || 0)} | ${fmt(c.by_regime.volatility_spike?.net_pnl_bps || 0)} | ${fmt(c.overall.orig_net_pnl_bps)} | ${fmt(c.overall.mirror_net_pnl_bps)} |`;
+      return `| ${c.display_name} (\`${c.resolved_model}\`) | ${fmt(c.by_asset.XAUUSD?.net_pnl_bps || 0)} | ${fmt(c.by_asset.XAGUSD?.net_pnl_bps || 0)} | ${fmt(c.by_asset.BTCUSDT?.net_pnl_bps || 0)} | ${fmt(c.by_asset.NAS100?.net_pnl_bps || 0)} | ${fmt(c.by_regime.trend_breakout?.net_pnl_bps || 0)} | ${fmt(c.by_regime.mean_reversion?.net_pnl_bps || 0)} | ${fmt(c.by_regime.volatility_spike?.net_pnl_bps || 0)} | ${fmt(c.overall.orig_net_pnl_bps)} | ${fmt(c.overall.mirror_net_pnl_bps)} |`;
     })
     .join('\n');
 
@@ -568,7 +739,7 @@ ${epRows}
 }
 
 function buildSitemapXml() {
-  const lastmod = leaderboard.generated_at ? leaderboard.generated_at.slice(0, 10) : '2026-12-06';
+  const lastmod = new Date().toISOString().slice(0, 10);
 
   const routeItems = ALL_LOCALIZED_ROUTES.map((r) => {
     const alternates = LOCALES.map(
@@ -681,7 +852,7 @@ for (const route of ALL_LOCALIZED_ROUTES) {
     fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
     fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8');
   } else {
-    const rel = route.localizedPath.replace(/^\/+/, '');
+    const rel = route.localizedPath.replace(/^\/+|\/+$/g, '');
     const subDir = path.join(distDir, rel);
     fs.mkdirSync(subDir, { recursive: true });
     fs.writeFileSync(path.join(subDir, 'index.html'), html, 'utf8');

@@ -1,11 +1,23 @@
 /**
  * Google Analytics 4 (gtag.js) integration for ScalpBench SPA + localized routes.
- * Activates automatically when `VITE_GA_MEASUREMENT_ID` (e.g. `G-XXXXXXXXXX`) is set
- * at build time or via `<meta name="ga-measurement-id" content="G-...">`.
+ * Normalizes trailing slashes on directory routes so GA4 never fragments `/replay` vs `/replay/`.
  */
 
 let initializedId: string | null = null;
 let lastTrackedUrl = '';
+
+export function normalizeAnalyticsPath(rawPathAndSearch: string): string {
+  const [pathnamePart, searchPart] = rawPathAndSearch.split('?');
+  let cleanPath = pathnamePart || '/';
+  if (cleanPath !== '/') {
+    const lastSeg = cleanPath.split('/').filter(Boolean).pop() || '';
+    const isFile = /\.(txt|json|xml|png|svg|ico|webmanifest)$/i.test(lastSeg);
+    if (!isFile && !cleanPath.endsWith('/')) {
+      cleanPath = `${cleanPath}/`;
+    }
+  }
+  return searchPart ? `${cleanPath}?${searchPart}` : cleanPath;
+}
 
 export function resolveGaMeasurementId(): string {
   const fromEnv = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
@@ -58,14 +70,16 @@ export function trackPageView(path: string, title: string, locale: string): void
   const id = resolveGaMeasurementId();
   if (!id) return;
   initAnalytics();
-  const fullKey = `${locale}|${path}`;
+
+  const normalizedPath = normalizeAnalyticsPath(path);
+  const fullKey = `${locale}|${normalizedPath}`;
   if (lastTrackedUrl === fullKey) return;
   lastTrackedUrl = fullKey;
 
   window.gtag?.('event', 'page_view', {
-    page_path: path,
+    page_path: normalizedPath,
     page_title: title,
-    page_location: window.location.href,
+    page_location: window.location.origin + normalizedPath,
     language: locale,
   });
 }

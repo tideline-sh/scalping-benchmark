@@ -13,18 +13,22 @@ import {
   Time,
   UTCTimestamp,
 } from 'lightweight-charts';
-import { FlipVertical2, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
+import { FlipVertical2, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react';
 import { EpisodeReplayBundle, LeaderboardPayload, TrajectoryStep } from '../types';
 import { computeTraitProfile } from '../grades';
 import { buildLocalizedPath, LocaleCode, UI_DICTIONARY } from '../i18n';
+import { REPLAY_PRESETS, ReplayPreset } from '../comparisons';
+import { trackEvent } from '../analytics';
 import { AssetIcon } from './AssetIcon';
 import { ConditionIcon } from './ConditionIcon';
 import { VendorIcon } from './VendorIcon';
+import { ShareBar } from './ShareBar';
 
 interface TradeReplayViewProps {
   leaderboard: LeaderboardPayload;
   locale: LocaleCode;
   initialModelA?: string;
+  initialModelB?: string;
   initialEpisodeId?: string;
   onOpenModelDetail: (id: string, e?: React.MouseEvent) => void;
 }
@@ -39,6 +43,7 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
   leaderboard,
   locale,
   initialModelA,
+  initialModelB,
   initialEpisodeId,
   onOpenModelDetail,
 }) => {
@@ -46,9 +51,12 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
   const firstSysOne = leaderboard.contenders.find((c) => c.family === 'decision_model')?.id;
   const defaultModelA = initialModelA || firstSysOne || leaderboard.contenders[0]?.id || '';
   const defaultModelB =
-    leaderboard.contenders.find((c) => c.id !== defaultModelA && c.family === 'decision_model')?.id ||
-    leaderboard.contenders[1]?.id ||
-    defaultModelA;
+    initialModelB && initialModelB !== defaultModelA
+      ? initialModelB
+      : leaderboard.contenders.find((c) => c.id !== defaultModelA && c.family === 'decision_model')
+          ?.id ||
+        leaderboard.contenders[1]?.id ||
+        defaultModelA;
 
   const [episodeId, setEpisodeId] = useState<string>(
     initialEpisodeId || leaderboard.episodes_index[0]?.id || 'EP-01'
@@ -79,6 +87,12 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
       }
     }
   }, [initialModelA]);
+
+  useEffect(() => {
+    if (initialModelB && initialModelB !== modelB && initialModelB !== modelA) {
+      setModelB(initialModelB);
+    }
+  }, [initialModelB]);
 
   useEffect(() => {
     if (initialEpisodeId) {
@@ -622,8 +636,56 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
     );
   };
 
+  const applyPreset = (preset: ReplayPreset) => {
+    setEpisodeId(preset.episodeId);
+    setModelA(preset.modelA);
+    setModelB(preset.modelB);
+    setStepCursor(0);
+    setPlaying(true);
+    const base = buildLocalizedPath(locale, '/replay');
+    const qs = new URLSearchParams({
+      model: preset.modelA,
+      vs: preset.modelB,
+      episode: preset.episodeId,
+    }).toString();
+    window.history.replaceState(null, '', `${base}?${qs}`);
+    trackEvent('select_replay_preset', { preset_id: preset.id, locale });
+  };
+
+  const replayShareUrl = `https://scalpbench.org${buildLocalizedPath(
+    locale,
+    '/replay'
+  )}?model=${encodeURIComponent(modelA)}&vs=${encodeURIComponent(
+    modelB
+  )}&episode=${encodeURIComponent(episodeId)}`;
+
   return (
     <div>
+      {/* Curated 1-Click Dramatic Matchup Presets */}
+      <div className="filter-bar" role="region" aria-label="Featured replay scenarios" style={{ marginBottom: '10px' }}>
+        <div className="filter-group">
+          <span className="filter-group-label">{t.presetLabel}</span>
+          {REPLAY_PRESETS.map((preset) => {
+            const isActive =
+              episodeId === preset.episodeId &&
+              modelA === preset.modelA &&
+              modelB === preset.modelB;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                className="pill-btn"
+                aria-pressed={isActive}
+                onClick={() => applyPreset(preset)}
+              >
+                <Sparkles size={12} strokeWidth={2} />
+                <span>{t[preset.labelKey]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="replay-controls-bar" role="region" aria-label="Trade replay controls">
         <div className="control-cluster">
           <label htmlFor="ep-select" className="filter-group-label">
@@ -690,6 +752,15 @@ export const TradeReplayView: React.FC<TradeReplayViewProps> = ({
               </option>
             ))}
           </select>
+
+          <ShareBar
+            locale={locale}
+            surface="trade_replay"
+            shareUrl={replayShareUrl}
+            shareText={`${contenderMap[modelA]?.display_name || modelA} vs ${
+              contenderMap[modelB]?.display_name || modelB
+            } — 1m Candlestick Decision Replay (${episodeId}) on ScalpBench`}
+          />
         </div>
       </div>
 

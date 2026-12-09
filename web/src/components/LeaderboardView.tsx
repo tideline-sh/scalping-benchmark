@@ -2,14 +2,15 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
-  ArrowUpRight,
   ArrowUpDown,
+  ArrowUpRight,
   ChevronDown,
   Play,
 } from 'lucide-react';
 import { ContenderEntry, LeaderboardPayload, SliceMetrics } from '../types';
 import { computeTraitProfile, TRAIT_AXES, TraitProfile } from '../grades';
 import { buildLocalizedPath, LocaleCode, UI_DICTIONARY } from '../i18n';
+import { FEATURED_VS_PAIRS } from '../comparisons';
 import { trackEvent } from '../analytics';
 import { HexRadar } from './HexRadar';
 import { TraitIcon } from './TraitIcon';
@@ -21,7 +22,8 @@ interface LeaderboardViewProps {
   data: LeaderboardPayload;
   locale: LocaleCode;
   onOpenModelDetail: (id: string, e?: React.MouseEvent) => void;
-  onJumpToReplay: (modelId: string, episodeId?: string) => void;
+  onOpenCompare: (slug: string, e?: React.MouseEvent) => void;
+  onJumpToReplay: (modelId: string, episodeId?: string, modelB?: string) => void;
   onOpenMethodology: (e?: React.MouseEvent) => void;
 }
 
@@ -32,10 +34,18 @@ type TableSortKey =
   | 'latency_p50_ms'
   | 'net_pnl_bps';
 
+interface ComputedRow {
+  contender: ContenderEntry;
+  slice: SliceMetrics;
+  profile: TraitProfile;
+  cumSeries: number[];
+}
+
 export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   data,
   locale,
   onOpenModelDetail,
+  onOpenCompare,
   onJumpToReplay,
   onOpenMethodology,
 }) => {
@@ -71,6 +81,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
     return p || null;
   });
 
+  const contenderById = useMemo(() => {
+    const m: Record<string, ContenderEntry> = {};
+    data.contenders.forEach((c) => {
+      m[c.id] = c;
+    });
+    return m;
+  }, [data]);
+
   const scopedEpisodes = useMemo(() => {
     return data.episodes_index.filter(
       (ep) =>
@@ -100,8 +118,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
     return s[key];
   };
 
-  const rows = useMemo(() => {
-    const filtered = data.contenders.map((c) => {
+  const { decisionRows, baselineRows } = useMemo(() => {
+    const all: ComputedRow[] = data.contenders.map((c) => {
       const slice = resolveSlice(c);
       const profile = computeTraitProfile(c, slice, scopedEpisodes.length);
       let cum = 0;
@@ -113,32 +131,28 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       return { contender: c, slice, profile, cumSeries };
     });
 
-    filtered.sort((a, b) => {
-      if (sortKey === 'latency_p50_ms') {
-        const aBase = a.contender.family === 'quant_baseline';
-        const bBase = b.contender.family === 'quant_baseline';
-        if (aBase !== bBase) return aBase ? 1 : -1;
-      }
+    const sortFn = (a: ComputedRow, b: ComputedRow) => {
       const va = getMetricForSort(a.slice, a.profile, sortKey);
       const vb = getMetricForSort(b.slice, b.profile, sortKey);
       return sortDir === 'desc' ? vb - va : va - vb;
-    });
-    return filtered;
+    };
+
+    const decisions = all.filter((r) => r.contender.family === 'decision_model').sort(sortFn);
+    const baselines = all.filter((r) => r.contender.family === 'quant_baseline').sort(sortFn);
+    return { decisionRows: decisions, baselineRows: baselines };
   }, [data, assetFilter, regimeFilter, sortKey, sortDir, scopedEpisodes.length]);
 
   const sharedPnlBound = useMemo(() => {
     const scale = Math.max(0.2, scopedEpisodes.length / 24);
     const defaultCap = 540 * scale;
     let peak = 120 * scale;
-    rows.forEach((r) => {
-      if (r.contender.family === 'decision_model') {
-        r.cumSeries.forEach((v) => {
-          peak = Math.max(peak, Math.abs(v));
-        });
-      }
+    decisionRows.forEach((r) => {
+      r.cumSeries.forEach((v) => {
+        peak = Math.max(peak, Math.abs(v));
+      });
     });
     return Math.max(80 * scale, Math.min(defaultCap, peak * 1.08));
-  }, [rows, scopedEpisodes.length]);
+  }, [decisionRows, scopedEpisodes.length]);
 
   const fieldMedianProfile = useMemo<TraitProfile>(() => {
     const allProfiles = data.contenders.map((c) =>
@@ -278,10 +292,220 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
     );
   };
 
+  const renderContenderRow = (
+    { contender: c, slice: s, profile: p, cumSeries }: ComputedRow,
+    rankCell: React.ReactNode
+  ) => {
+    const isExpanded = expandedId === c.id;
+    const detailHref = buildLocalizedPath(locale, `/models/${c.id}`);
+    return (
+      <React.Fragment key={c.id}>
+        <tr
+          className={`bench-row ${isExpanded ? 'is-selected' : ''}`}
+          tabIndex={0}
+          aria-expanded={isExpanded}
+          onClick={() => toggleExpand(c.id)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleExpand(c.id);
+            }
+          }}
+        >
+          <td className="rank-cell num">{rankCell}</td>
+
+          <td className="contender-col">
+            <div className="contender-row-flex" style={{ alignItems: 'center' }}>
+              <VendorIcon vendor={c.vendor} modelId={c.id} size="md" />
+              <div
+                className="model-name-row"
+                style={{ justifyContent: 'flex-start', gap: 7, minWidth: 0 }}
+              >
+                <a
+                  href={detailHref}
+                  className="model-name model-link"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenModelDetail(c.id, e);
+                  }}
+                >
+                  {c.display_name}
+                </a>
+                <span
+                  className={`badge-family ${
+                    c.family === 'decision_model' ? 'is-decision' : ''
+                  }`}
+                >
+                  {c.family === 'decision_model' ? c.vendor : t.badgeBaseline}
+                </span>
+                <span className={`row-expand-pill ${isExpanded ? 'is-open' : ''}`} aria-hidden="true">
+                  <ChevronDown size={12} strokeWidth={2.2} />
+                </span>
+              </div>
+            </div>
+          </td>
+
+          <td className="center-col">
+            <div className="table-hex-score-cell">
+              <HexRadar
+                profile={p}
+                modelName={c.display_name}
+                isBaseline={c.family === 'quant_baseline'}
+                variant="mini"
+              />
+              <span className={`table-score-num num ${scoreToneClass(p.overallScore)}`}>
+                {p.overallScore.toFixed(1)}
+              </span>
+            </div>
+          </td>
+
+          <td className="num-col col-hide-tablet num" style={{ color: 'var(--ink-secondary)' }}>
+            -{s.max_drawdown_bps.toFixed(1)} bps
+          </td>
+
+          <td className="num-col col-hide-tablet num" style={{ fontWeight: 500 }}>
+            {s.ece.toFixed(3)}
+          </td>
+
+          <td className="num-col col-hide-mobile num" style={{ fontWeight: 500 }}>
+            {c.family === 'quant_baseline' ? '-' : `${s.latency_p50_ms.toFixed(0)} ms`}
+          </td>
+
+          <td className="num-col pnl-chart-col">
+            <div className="pnl-chart-cell">
+              {renderRowPnlChart(cumSeries, s.net_pnl_bps, c.id)}
+              <span
+                className={`pnl-net-val num ${
+                  s.net_pnl_bps > 0 ? 'pos-val' : s.net_pnl_bps < 0 ? 'neg-val' : ''
+                }`}
+              >
+                {formatSigned(s.net_pnl_bps, 1)} bps
+              </span>
+            </div>
+          </td>
+        </tr>
+
+        {isExpanded && (
+          <tr className="quick-peek-tr">
+            <td colSpan={7} className="quick-peek-td">
+              <div className="quick-peek-shell">
+                <div className="qp-topbar">
+                  <div className="qp-telemetry-pills">
+                    <span className="qp-stat-item">
+                      <span className="qp-stat-label">{t.qpGross}</span>
+                      <strong className="num">{formatSigned(s.gross_pnl_bps, 1)} bps</strong>
+                    </span>
+                    <span className="qp-stat-sep" aria-hidden="true" />
+                    <span className="qp-stat-item">
+                      <span className="qp-stat-label">{t.qpFriction}</span>
+                      <strong className="num">
+                        -{(s.spread_cost_bps + s.slippage_cost_bps).toFixed(1)} bps
+                      </strong>
+                    </span>
+                    <span className="qp-stat-sep" aria-hidden="true" />
+                    <span className="qp-stat-item">
+                      <span className="qp-stat-label">{t.qpSymmetry}</span>
+                      <strong className="num">{s.mirror_symmetry_pct.toFixed(1)}%</strong>
+                    </span>
+                    <span className="qp-stat-sep" aria-hidden="true" />
+                    <span className="qp-stat-item">
+                      <span className="qp-stat-label">{t.qpTrades}</span>
+                      <strong className="num">{s.trades_count}</strong>
+                    </span>
+                    <span className="qp-stat-sep" aria-hidden="true" />
+                    <span className="qp-stat-item">
+                      <span className="qp-stat-label">{t.qpApiCost}</span>
+                      <strong className="num">
+                        {c.family === 'quant_baseline'
+                          ? '-'
+                          : `$${s.cost_per_1k_usd.toFixed(2)} / 1k`}
+                      </strong>
+                    </span>
+                  </div>
+
+                  <div className="qp-actions">
+                    <button
+                      type="button"
+                      className="btn-qp-secondary"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onJumpToReplay(
+                          c.id,
+                          assetFilter !== 'ALL'
+                            ? data.episodes_index.find((ep) => ep.asset === assetFilter)?.id
+                            : undefined
+                        );
+                      }}
+                    >
+                      <Play size={12} strokeWidth={2.2} />
+                      {t.qpReplayBtn}
+                    </button>
+                    <a
+                      href={detailHref}
+                      className="btn-qp-primary"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenModelDetail(c.id, e);
+                      }}
+                    >
+                      {t.qpDetailsBtn}
+                      <ArrowUpRight size={13} strokeWidth={2.2} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="qp-main-grid">
+                  <div className="qp-hex-col">
+                    <HexRadar
+                      profile={p}
+                      modelName={c.display_name}
+                      isBaseline={c.family === 'quant_baseline'}
+                      compareProfile={fieldMedianProfile}
+                      compareName={t.fieldMedian}
+                      traitLabels={t.traitNames}
+                      variant="full"
+                    />
+                  </div>
+
+                  <div className="qp-traits-grid">
+                    {TRAIT_AXES.map((ax) => {
+                      const sc = p.scores[ax.key];
+                      return (
+                        <div key={ax.key} className="qp-trait-card">
+                          <div className="qp-trait-head">
+                            <span className="qp-trait-title-wrap">
+                              <span className="trait-icon-box">
+                                <TraitIcon trait={ax.key} size={14} />
+                              </span>
+                              <span className="trait-row-name">
+                                {t.traitNames[ax.key] || ax.label}
+                              </span>
+                            </span>
+                            <div className="qp-trait-nums">
+                              <span className={`trait-row-score num ${scoreToneClass(sc)}`}>
+                                {sc.toFixed(0)}
+                              </span>
+                              <span className="trait-row-sub num">{ax.formatSub(c, s)}</span>
+                            </div>
+                          </div>
+                          <p className="qp-trait-desc">{t.traitDescs[ax.key] || ax.description}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        )}
+      </React.Fragment>
+    );
+  };
+
   return (
-    <div>
-      {/* Scope Filter Bar */}
-      <div className="filter-bar" role="region" aria-label="Benchmark scope filters">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {/* Scope Filter Bar (Single-Row Scroll on Mobile for First-Screen Leaderboard Visibility) */}
+      <div className="filter-bar" role="region" aria-label="Benchmark scope filters" style={{ marginBottom: 0 }}>
         <div className="filter-group">
           <span className="filter-group-label">{t.filterMarket}</span>
           {assetOptions.map((opt) => (
@@ -321,12 +545,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         </div>
       </div>
 
-      {/* Full-Width Leaderboard Plate — Zero Instructional Clutter */}
-      <section
-        id="leaderboard-plate"
-        className="plate"
-        aria-label={t.homeH1}
-      >
+      {/* Primary AI Decision Model Leaderboard + Reference Baselines Section */}
+      <section id="leaderboard-plate" className="plate" aria-label={t.homeH1}>
         <div className="plate-header plate-header-intro">
           <h1>{t.homeH1}</h1>
           <p className="plate-protocol-note">
@@ -345,7 +565,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           <table className="bench-table full-leaderboard-table">
             <thead>
               <tr>
-                <th style={{ textAlign: 'center', width: '40px' }}>#</th>
+                <th style={{ textAlign: 'center', width: '44px' }}>#</th>
                 <th>{t.colModel}</th>
                 <th className="sortable center-col" aria-sort={getAriaSort('overall_score')}>
                   <button
@@ -401,223 +621,54 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ contender: c, slice: s, profile: p, cumSeries }, idx) => {
-                const isExpanded = expandedId === c.id;
-                const detailHref = buildLocalizedPath(locale, `/models/${c.id}`);
-                return (
-                  <React.Fragment key={c.id}>
-                    <tr
-                      className={`bench-row ${isExpanded ? 'is-selected' : ''}`}
-                      tabIndex={0}
-                      aria-expanded={isExpanded}
-                      onClick={() => toggleExpand(c.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          toggleExpand(c.id);
-                        }
-                      }}
-                    >
-                      <td className="rank-cell num">{idx + 1}</td>
+              {decisionRows.map((row, idx) => renderContenderRow(row, idx + 1))}
 
-                      <td className="contender-col">
-                        <div className="contender-row-flex" style={{ alignItems: 'center' }}>
-                          <VendorIcon vendor={c.vendor} modelId={c.id} size="md" />
-                          <div
-                            className="model-name-row"
-                            style={{ justifyContent: 'flex-start', gap: 7, minWidth: 0 }}
-                          >
-                            <a
-                              href={detailHref}
-                              className="model-name model-link"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenModelDetail(c.id, e);
-                              }}
-                            >
-                              {c.display_name}
-                            </a>
-                            <span
-                              className={`badge-family ${
-                                c.family === 'decision_model' ? 'is-decision' : ''
-                              }`}
-                            >
-                              {c.family === 'decision_model' ? c.vendor : t.badgeBaseline}
-                            </span>
-                            <ChevronDown
-                              size={14}
-                              strokeWidth={2}
-                              className={`row-expand-chevron ${isExpanded ? 'is-open' : ''}`}
-                              aria-hidden="true"
-                            />
-                          </div>
-                        </div>
-                      </td>
+              {baselineRows.length > 0 && (
+                <tr className="baseline-divider-tr">
+                  <td colSpan={7} className="baseline-divider-td">
+                    {t.refBaselinesHeader}
+                  </td>
+                </tr>
+              )}
 
-                      <td className="center-col">
-                        <div className="table-hex-score-cell">
-                          <HexRadar
-                            profile={p}
-                            modelName={c.display_name}
-                            isBaseline={c.family === 'quant_baseline'}
-                            variant="mini"
-                          />
-                          <span className={`table-score-num num ${scoreToneClass(p.overallScore)}`}>
-                            {p.overallScore.toFixed(1)}
-                          </span>
-                        </div>
-                      </td>
-
-                      <td className="num-col col-hide-tablet num" style={{ color: 'var(--ink-secondary)' }}>
-                        -{s.max_drawdown_bps.toFixed(1)} bps
-                      </td>
-
-                      <td className="num-col col-hide-tablet num" style={{ fontWeight: 500 }}>
-                        {s.ece.toFixed(3)}
-                      </td>
-
-                      <td className="num-col col-hide-mobile num" style={{ fontWeight: 500 }}>
-                        {c.family === 'quant_baseline'
-                          ? '-'
-                          : `${s.latency_p50_ms.toFixed(0)} ms`}
-                      </td>
-
-                      <td className="num-col pnl-chart-col">
-                        <div className="pnl-chart-cell">
-                          {renderRowPnlChart(cumSeries, s.net_pnl_bps, c.id)}
-                          <span
-                            className={`pnl-net-val num ${
-                              s.net_pnl_bps > 0 ? 'pos-val' : s.net_pnl_bps < 0 ? 'neg-val' : ''
-                            }`}
-                          >
-                            {formatSigned(s.net_pnl_bps, 1)} bps
-                          </span>
-                        </div>
-                      </td>
-                    </tr>
-
-                    {isExpanded && (
-                      <tr className="quick-peek-tr">
-                        <td colSpan={7} className="quick-peek-td">
-                          <div className="quick-peek-shell">
-                            <div className="qp-topbar">
-                              <div className="qp-telemetry-pills">
-                                <span className="qp-stat-item">
-                                  <span className="qp-stat-label">{t.qpGross}</span>
-                                  <strong className="num">{formatSigned(s.gross_pnl_bps, 1)} bps</strong>
-                                </span>
-                                <span className="qp-stat-sep" aria-hidden="true" />
-                                <span className="qp-stat-item">
-                                  <span className="qp-stat-label">{t.qpFriction}</span>
-                                  <strong className="num">
-                                    -{(s.spread_cost_bps + s.slippage_cost_bps).toFixed(1)} bps
-                                  </strong>
-                                </span>
-                                <span className="qp-stat-sep" aria-hidden="true" />
-                                <span className="qp-stat-item">
-                                  <span className="qp-stat-label">{t.qpSymmetry}</span>
-                                  <strong className="num">{s.mirror_symmetry_pct.toFixed(1)}%</strong>
-                                </span>
-                                <span className="qp-stat-sep" aria-hidden="true" />
-                                <span className="qp-stat-item">
-                                  <span className="qp-stat-label">{t.qpTrades}</span>
-                                  <strong className="num">{s.trades_count}</strong>
-                                </span>
-                                <span className="qp-stat-sep" aria-hidden="true" />
-                                <span className="qp-stat-item">
-                                  <span className="qp-stat-label">{t.qpApiCost}</span>
-                                  <strong className="num">
-                                    {c.family === 'quant_baseline'
-                                      ? '-'
-                                      : `$${s.cost_per_1k_usd.toFixed(2)} / 1k`}
-                                  </strong>
-                                </span>
-                              </div>
-
-                              <div className="qp-actions">
-                                <button
-                                  type="button"
-                                  className="btn-qp-secondary"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onJumpToReplay(
-                                      c.id,
-                                      assetFilter !== 'ALL'
-                                        ? data.episodes_index.find((ep) => ep.asset === assetFilter)?.id
-                                        : undefined
-                                    );
-                                  }}
-                                >
-                                  <Play size={12} strokeWidth={2.2} />
-                                  {t.qpReplayBtn}
-                                </button>
-                                <a
-                                  href={detailHref}
-                                  className="btn-qp-primary"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onOpenModelDetail(c.id, e);
-                                  }}
-                                >
-                                  {t.qpDetailsBtn}
-                                  <ArrowUpRight size={13} strokeWidth={2.2} />
-                                </a>
-                              </div>
-                            </div>
-
-                            <div className="qp-main-grid">
-                              <div className="qp-hex-col">
-                                <HexRadar
-                                  profile={p}
-                                  modelName={c.display_name}
-                                  isBaseline={c.family === 'quant_baseline'}
-                                  compareProfile={fieldMedianProfile}
-                                  compareName={t.fieldMedian}
-                                  traitLabels={t.traitNames}
-                                  variant="full"
-                                />
-                              </div>
-
-                              <div className="qp-traits-grid">
-                                {TRAIT_AXES.map((ax) => {
-                                  const sc = p.scores[ax.key];
-                                  return (
-                                    <div key={ax.key} className="qp-trait-card">
-                                      <div className="qp-trait-head">
-                                        <span className="qp-trait-title-wrap">
-                                          <span className="trait-icon-box">
-                                            <TraitIcon trait={ax.key} size={14} />
-                                          </span>
-                                          <span className="trait-row-name">
-                                            {t.traitNames[ax.key] || ax.label}
-                                          </span>
-                                        </span>
-                                        <div className="qp-trait-nums">
-                                          <span className={`trait-row-score num ${scoreToneClass(sc)}`}>
-                                            {sc.toFixed(0)}
-                                          </span>
-                                          <span className="trait-row-sub num">
-                                            {ax.formatSub(c, s)}
-                                          </span>
-                                        </div>
-                                      </div>
-                                      <p className="qp-trait-desc">
-                                        {t.traitDescs[ax.key] || ax.description}
-                                      </p>
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                      </tr>
-                    )}
-                  </React.Fragment>
-                );
-              })}
+              {baselineRows.map((row) =>
+                renderContenderRow(row, <span className="ref-rank-tag">REF</span>)
+              )}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* Head-to-Head Model Comparisons Directory (Below the Fold) */}
+      <section className="plate" aria-label={t.featuredMatchupsTitle}>
+        <div className="plate-header">
+          <h2>{t.featuredMatchupsTitle}</h2>
+        </div>
+        <div className="vs-links-grid">
+          {FEATURED_VS_PAIRS.map((pair) => {
+            const ca = contenderById[pair.modelA];
+            const cb = contenderById[pair.modelB];
+            if (!ca || !cb) return null;
+            const href = buildLocalizedPath(locale, `/vs/${pair.slug}`);
+            return (
+              <a
+                key={pair.slug}
+                href={href}
+                className="vs-link-card"
+                onClick={(e) => onOpenCompare(pair.slug, e)}
+              >
+                <span className="vs-link-side">
+                  <VendorIcon vendor={ca.vendor} modelId={ca.id} size="sm" />
+                  <span className="vs-link-name">{ca.display_name}</span>
+                </span>
+                <span className="vs-badge num">VS</span>
+                <span className="vs-link-side vs-link-side-right">
+                  <span className="vs-link-name">{cb.display_name}</span>
+                  <VendorIcon vendor={cb.vendor} modelId={cb.id} size="sm" />
+                </span>
+              </a>
+            );
+          })}
         </div>
       </section>
     </div>
