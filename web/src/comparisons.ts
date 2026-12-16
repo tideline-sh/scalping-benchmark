@@ -9,6 +9,30 @@ export interface VsMatchupSpec {
 
 export const FEATURED_VS_PAIRS: VsMatchupSpec[] = [
   {
+    slug: 'google-gemini-decision-2-vs-liquid-d1.2-ultra',
+    modelA: 'google-gemini-decision-2',
+    modelB: 'liquid-d1.2-ultra',
+    highlightEpisode: 'EP-09',
+  },
+  {
+    slug: 'google-gemini-decision-2-vs-google-gemini-decision-1',
+    modelA: 'google-gemini-decision-2',
+    modelB: 'google-gemini-decision-1',
+    highlightEpisode: 'EP-10',
+  },
+  {
+    slug: 'google-gemini-decision-2-vs-cloudflare-clef',
+    modelA: 'google-gemini-decision-2',
+    modelB: 'cloudflare-clef',
+    highlightEpisode: 'EP-06',
+  },
+  {
+    slug: 'google-gemini-decision-2-vs-openai-gpt-6-luna-decisions',
+    modelA: 'google-gemini-decision-2',
+    modelB: 'openai-gpt-6-luna-decisions',
+    highlightEpisode: 'EP-01',
+  },
+  {
     slug: 'liquid-d1.2-ultra-vs-google-gemini-decision-1',
     modelA: 'liquid-d1.2-ultra',
     modelB: 'google-gemini-decision-1',
@@ -113,10 +137,17 @@ export interface ReplayPreset {
   episodeId: string;
   modelA: string;
   modelB: string;
-  labelKey: 'presetSniper' | 'presetMirror' | 'presetReversal' | 'presetChurn';
+  labelKey: 'presetGemini2' | 'presetSniper' | 'presetMirror' | 'presetReversal' | 'presetChurn';
 }
 
 export const REPLAY_PRESETS: ReplayPreset[] = [
+  {
+    id: 'gemini2-vs-liquid-spike',
+    episodeId: 'EP-09',
+    modelA: 'google-gemini-decision-2',
+    modelB: 'liquid-d1.2-ultra',
+    labelKey: 'presetGemini2',
+  },
   {
     id: 'gemini-btc-sniper',
     episodeId: 'EP-07',

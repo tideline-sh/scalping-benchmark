@@ -2,7 +2,7 @@
   "benchmark": "ScalpBench",
   "version": "1.0.0",
   "seed": 20261206,
-  "generated_at": "2026-12-06T14:30:25Z",
+  "generated_at": "2026-12-16T04:29:17Z",
   "protocol": {
     "warmup_bars": 90,
     "active_bars": 30,
@@ -426,6 +426,1424 @@
     }
   ],
   "contenders": [
+    {
+      "id": "google-gemini-decision-2",
+      "display_name": "Gemini Decision 2",
+      "vendor": "Google DeepMind",
+      "family": "decision_model",
+      "provider": "openrouter",
+      "api_model": "google/gemini-decision-2",
+      "resolved_model": "google/gemini-decision-2-20261215",
+      "overall": {
+        "scalp_score": 80.35,
+        "net_pnl_bps": 583.48,
+        "gross_pnl_bps": 687.99,
+        "spread_cost_bps": 90.6,
+        "slippage_cost_bps": 13.96,
+        "orig_net_pnl_bps": 354.2,
+        "mirror_net_pnl_bps": 229.28,
+        "max_drawdown_bps": 146.63,
+        "worst_ep_dd_bps": 79.45,
+        "sharpe": 3.33,
+        "sortino": 6.18,
+        "calmar": 3.98,
+        "profit_factor": 2.16,
+        "win_rate_pct": 26.9,
+        "trades_count": 93,
+        "exposure_pct": 59.6,
+        "long_ratio_pct": 57.8,
+        "mirror_symmetry_pct": 86.9,
+        "ece": 0.0246,
+        "brier": 0.2534,
+        "calibration_bins": [
+          {
+            "bin_center": 0.1,
+            "pred_prob": 0.1,
+            "empirical_rate": null,
+            "count": 0
+          },
+          {
+            "bin_center": 0.3,
+            "pred_prob": 0.3735,
+            "empirical_rate": 0.4545,
+            "count": 22
+          },
+          {
+            "bin_center": 0.5,
+            "pred_prob": 0.4855,
+            "empirical_rate": 0.5051,
+            "count": 691
+          },
+          {
+            "bin_center": 0.7,
+            "pred_prob": 0.6245,
+            "empirical_rate": 0.2857,
+            "count": 7
+          },
+          {
+            "bin_center": 0.9,
+            "pred_prob": 0.9,
+            "empirical_rate": null,
+            "count": 0
+          }
+        ],
+        "latency_p50_ms": 705.2,
+        "latency_p95_ms": 1029.8,
+        "cost_per_1k_usd": 0.1884,
+        "total_cost_usd": 0.13563,
+        "total_decisions": 720,
+        "action_mix": {
+          "long_pct": 34.4,
+          "short_pct": 25.1,
+          "flat_pct": 40.4
+        }
+      },
+      "by_asset": {
+        "XAUUSD": {
+          "scalp_score": 86.97,
+          "net_pnl_bps": 109.72,
+          "gross_pnl_bps": 127.84,
+          "spread_cost_bps": 15.14,
+          "slippage_cost_bps": 2.99,
+          "orig_net_pnl_bps": 62.3,
+          "mirror_net_pnl_bps": 47.42,
+          "max_drawdown_bps": 28.6,
+          "worst_ep_dd_bps": 28.6,
+          "sharpe": 5.97,
+          "sortino": 11.6,
+          "calmar": 3.84,
+          "profit_factor": 4.54,
+          "win_rate_pct": 50.0,
+          "trades_count": 18,
+          "exposure_pct": 56.7,
+          "long_ratio_pct": 60.8,
+          "mirror_symmetry_pct": 86.1,
+          "ece": 0.0293,
+          "brier": 0.2541,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3594,
+              "empirical_rate": 0.4286,
+              "count": 7
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4873,
+              "empirical_rate": 0.5116,
+              "count": 172
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.617,
+              "empirical_rate": 0.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 732.8,
+          "latency_p95_ms": 1029.4,
+          "cost_per_1k_usd": 0.1875,
+          "total_cost_usd": 0.03375,
+          "total_decisions": 180,
+          "action_mix": {
+            "long_pct": 34.4,
+            "short_pct": 22.2,
+            "flat_pct": 43.3
+          }
+        },
+        "XAGUSD": {
+          "scalp_score": 83.31,
+          "net_pnl_bps": 168.4,
+          "gross_pnl_bps": 199.68,
+          "spread_cost_bps": 27.94,
+          "slippage_cost_bps": 3.36,
+          "orig_net_pnl_bps": 86.31,
+          "mirror_net_pnl_bps": 82.09,
+          "max_drawdown_bps": 89.8,
+          "worst_ep_dd_bps": 52.9,
+          "sharpe": 5.29,
+          "sortino": 8.46,
+          "calmar": 1.88,
+          "profit_factor": 2.57,
+          "win_rate_pct": 26.3,
+          "trades_count": 19,
+          "exposure_pct": 67.2,
+          "long_ratio_pct": 62.0,
+          "mirror_symmetry_pct": 80.9,
+          "ece": 0.0248,
+          "brier": 0.2468,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3642,
+              "empirical_rate": 0.3333,
+              "count": 3
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4848,
+              "empirical_rate": 0.4971,
+              "count": 175
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6356,
+              "empirical_rate": 1.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 724.9,
+          "latency_p95_ms": 1062.9,
+          "cost_per_1k_usd": 0.189,
+          "total_cost_usd": 0.03403,
+          "total_decisions": 180,
+          "action_mix": {
+            "long_pct": 41.7,
+            "short_pct": 25.6,
+            "flat_pct": 32.8
+          }
+        },
+        "BTCUSDT": {
+          "scalp_score": 79.33,
+          "net_pnl_bps": 238.01,
+          "gross_pnl_bps": 274.41,
+          "spread_cost_bps": 31.94,
+          "slippage_cost_bps": 4.48,
+          "orig_net_pnl_bps": 149.51,
+          "mirror_net_pnl_bps": 88.5,
+          "max_drawdown_bps": 146.63,
+          "worst_ep_dd_bps": 79.45,
+          "sharpe": 3.14,
+          "sortino": 6.13,
+          "calmar": 1.62,
+          "profit_factor": 1.91,
+          "win_rate_pct": 21.9,
+          "trades_count": 32,
+          "exposure_pct": 57.8,
+          "long_ratio_pct": 53.8,
+          "mirror_symmetry_pct": 87.2,
+          "ece": 0.0392,
+          "brier": 0.2503,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3861,
+              "empirical_rate": 0.5556,
+              "count": 9
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4797,
+              "empirical_rate": 0.503,
+              "count": 169
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6308,
+              "empirical_rate": 0.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 699.0,
+          "latency_p95_ms": 1002.3,
+          "cost_per_1k_usd": 0.1891,
+          "total_cost_usd": 0.03404,
+          "total_decisions": 180,
+          "action_mix": {
+            "long_pct": 31.1,
+            "short_pct": 26.7,
+            "flat_pct": 42.2
+          }
+        },
+        "NAS100": {
+          "scalp_score": 71.96,
+          "net_pnl_bps": 67.35,
+          "gross_pnl_bps": 86.06,
+          "spread_cost_bps": 15.58,
+          "slippage_cost_bps": 3.13,
+          "orig_net_pnl_bps": 56.08,
+          "mirror_net_pnl_bps": 11.27,
+          "max_drawdown_bps": 102.64,
+          "worst_ep_dd_bps": 41.03,
+          "sharpe": 2.85,
+          "sortino": 4.37,
+          "calmar": 0.66,
+          "profit_factor": 1.65,
+          "win_rate_pct": 16.7,
+          "trades_count": 24,
+          "exposure_pct": 56.7,
+          "long_ratio_pct": 53.9,
+          "mirror_symmetry_pct": 93.4,
+          "ece": 0.1144,
+          "brier": 0.2623,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3783,
+              "empirical_rate": 0.3333,
+              "count": 3
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4898,
+              "empirical_rate": 0.5086,
+              "count": 175
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6108,
+              "empirical_rate": 0.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 661.2,
+          "latency_p95_ms": 965.4,
+          "cost_per_1k_usd": 0.1879,
+          "total_cost_usd": 0.03382,
+          "total_decisions": 180,
+          "action_mix": {
+            "long_pct": 30.6,
+            "short_pct": 26.1,
+            "flat_pct": 43.3
+          }
+        }
+      },
+      "by_regime": {
+        "trend_breakout": {
+          "scalp_score": 84.5,
+          "net_pnl_bps": 580.18,
+          "gross_pnl_bps": 607.04,
+          "spread_cost_bps": 23.28,
+          "slippage_cost_bps": 3.61,
+          "orig_net_pnl_bps": 348.48,
+          "mirror_net_pnl_bps": 231.7,
+          "max_drawdown_bps": 64.91,
+          "worst_ep_dd_bps": 42.99,
+          "sharpe": 7.73,
+          "sortino": 15.65,
+          "calmar": 8.94,
+          "profit_factor": 5.43,
+          "win_rate_pct": 50.0,
+          "trades_count": 20,
+          "exposure_pct": 87.9,
+          "long_ratio_pct": 55.0,
+          "mirror_symmetry_pct": 89.0,
+          "ece": 0.0822,
+          "brier": 0.2628,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3781,
+              "empirical_rate": 0.6667,
+              "count": 6
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4908,
+              "empirical_rate": 0.5066,
+              "count": 229
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.62,
+              "empirical_rate": 0.0,
+              "count": 5
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 686.8,
+          "latency_p95_ms": 1044.4,
+          "cost_per_1k_usd": 0.1889,
+          "total_cost_usd": 0.04534,
+          "total_decisions": 240,
+          "action_mix": {
+            "long_pct": 48.3,
+            "short_pct": 39.6,
+            "flat_pct": 12.1
+          }
+        },
+        "mean_reversion": {
+          "scalp_score": 32.14,
+          "net_pnl_bps": -137.62,
+          "gross_pnl_bps": -104.05,
+          "spread_cost_bps": 29.25,
+          "slippage_cost_bps": 4.34,
+          "orig_net_pnl_bps": -83.93,
+          "mirror_net_pnl_bps": -53.69,
+          "max_drawdown_bps": 137.62,
+          "worst_ep_dd_bps": 52.9,
+          "sharpe": -7.89,
+          "sortino": -8.41,
+          "calmar": -1.0,
+          "profit_factor": 0.04,
+          "win_rate_pct": 6.5,
+          "trades_count": 31,
+          "exposure_pct": 30.4,
+          "long_ratio_pct": 56.2,
+          "mirror_symmetry_pct": 91.6,
+          "ece": 0.0309,
+          "brier": 0.2497,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3771,
+              "empirical_rate": 0.25,
+              "count": 4
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4792,
+              "empirical_rate": 0.5085,
+              "count": 236
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 711.1,
+          "latency_p95_ms": 1029.8,
+          "cost_per_1k_usd": 0.1866,
+          "total_cost_usd": 0.04479,
+          "total_decisions": 240,
+          "action_mix": {
+            "long_pct": 17.1,
+            "short_pct": 13.3,
+            "flat_pct": 69.6
+          }
+        },
+        "volatility_spike": {
+          "scalp_score": 76.78,
+          "net_pnl_bps": 140.92,
+          "gross_pnl_bps": 185.0,
+          "spread_cost_bps": 38.07,
+          "slippage_cost_bps": 6.01,
+          "orig_net_pnl_bps": 89.65,
+          "mirror_net_pnl_bps": 51.27,
+          "max_drawdown_bps": 114.22,
+          "worst_ep_dd_bps": 79.45,
+          "sharpe": 2.19,
+          "sortino": 3.86,
+          "calmar": 1.23,
+          "profit_factor": 1.62,
+          "win_rate_pct": 31.0,
+          "trades_count": 42,
+          "exposure_pct": 60.4,
+          "long_ratio_pct": 62.8,
+          "mirror_symmetry_pct": 80.1,
+          "ece": 0.018,
+          "brier": 0.2476,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3701,
+              "empirical_rate": 0.4167,
+              "count": 12
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4866,
+              "empirical_rate": 0.5,
+              "count": 226
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6356,
+              "empirical_rate": 1.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 704.3,
+          "latency_p95_ms": 1005.4,
+          "cost_per_1k_usd": 0.1896,
+          "total_cost_usd": 0.0455,
+          "total_decisions": 240,
+          "action_mix": {
+            "long_pct": 37.9,
+            "short_pct": 22.5,
+            "flat_pct": 39.6
+          }
+        }
+      },
+      "by_asset_regime": {
+        "XAUUSD:trend_breakout": {
+          "scalp_score": 87.45,
+          "net_pnl_bps": 126.42,
+          "gross_pnl_bps": 131.35,
+          "spread_cost_bps": 4.11,
+          "slippage_cost_bps": 0.83,
+          "orig_net_pnl_bps": 64.15,
+          "mirror_net_pnl_bps": 62.27,
+          "max_drawdown_bps": 4.77,
+          "worst_ep_dd_bps": 4.77,
+          "sharpe": 19.29,
+          "sortino": 66.81,
+          "calmar": 26.5,
+          "profit_factor": 9.99,
+          "win_rate_pct": 75.0,
+          "trades_count": 4,
+          "exposure_pct": 90.0,
+          "long_ratio_pct": 57.4,
+          "mirror_symmetry_pct": 86.1,
+          "ece": 0.1176,
+          "brier": 0.2648,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3949,
+              "empirical_rate": 1.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4906,
+              "empirical_rate": 0.5,
+              "count": 58
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.617,
+              "empirical_rate": 0.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 712.0,
+          "latency_p95_ms": 1022.5,
+          "cost_per_1k_usd": 0.188,
+          "total_cost_usd": 0.01128,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 51.7,
+            "short_pct": 38.3,
+            "flat_pct": 10.0
+          }
+        },
+        "XAUUSD:mean_reversion": {
+          "scalp_score": 51.65,
+          "net_pnl_bps": -9.45,
+          "gross_pnl_bps": -6.15,
+          "spread_cost_bps": 2.81,
+          "slippage_cost_bps": 0.49,
+          "orig_net_pnl_bps": -3.1,
+          "mirror_net_pnl_bps": -6.35,
+          "max_drawdown_bps": 9.44,
+          "worst_ep_dd_bps": 6.35,
+          "sharpe": -8.37,
+          "sortino": -8.3,
+          "calmar": -1.0,
+          "profit_factor": 0.07,
+          "win_rate_pct": 25.0,
+          "trades_count": 4,
+          "exposure_pct": 8.3,
+          "long_ratio_pct": 80.0,
+          "mirror_symmetry_pct": 92.2,
+          "ece": 0.0382,
+          "brier": 0.2516,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4785,
+              "empirical_rate": 0.5167,
+              "count": 60
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 759.8,
+          "latency_p95_ms": 1037.8,
+          "cost_per_1k_usd": 0.1855,
+          "total_cost_usd": 0.01113,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 6.7,
+            "short_pct": 1.7,
+            "flat_pct": 91.7
+          }
+        },
+        "XAUUSD:volatility_spike": {
+          "scalp_score": 57.29,
+          "net_pnl_bps": -7.25,
+          "gross_pnl_bps": 2.64,
+          "spread_cost_bps": 8.22,
+          "slippage_cost_bps": 1.67,
+          "orig_net_pnl_bps": 1.25,
+          "mirror_net_pnl_bps": -8.5,
+          "max_drawdown_bps": 28.6,
+          "worst_ep_dd_bps": 28.6,
+          "sharpe": -0.94,
+          "sortino": -1.45,
+          "calmar": -0.25,
+          "profit_factor": 0.55,
+          "win_rate_pct": 50.0,
+          "trades_count": 10,
+          "exposure_pct": 71.7,
+          "long_ratio_pct": 62.8,
+          "mirror_symmetry_pct": 79.9,
+          "ece": 0.0541,
+          "brier": 0.2461,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3535,
+              "empirical_rate": 0.3333,
+              "count": 6
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4937,
+              "empirical_rate": 0.5185,
+              "count": 54
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 746.0,
+          "latency_p95_ms": 1008.0,
+          "cost_per_1k_usd": 0.189,
+          "total_cost_usd": 0.01134,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 45.0,
+            "short_pct": 26.7,
+            "flat_pct": 28.3
+          }
+        },
+        "XAGUSD:trend_breakout": {
+          "scalp_score": 91.05,
+          "net_pnl_bps": 144.91,
+          "gross_pnl_bps": 151.68,
+          "spread_cost_bps": 6.12,
+          "slippage_cost_bps": 0.66,
+          "orig_net_pnl_bps": 57.55,
+          "mirror_net_pnl_bps": 87.36,
+          "max_drawdown_bps": 11.69,
+          "worst_ep_dd_bps": 11.68,
+          "sharpe": 13.09,
+          "sortino": 23.43,
+          "calmar": 12.4,
+          "profit_factor": 9.99,
+          "win_rate_pct": 66.7,
+          "trades_count": 3,
+          "exposure_pct": 86.7,
+          "long_ratio_pct": 53.8,
+          "mirror_symmetry_pct": 90.0,
+          "ece": 0.0677,
+          "brier": 0.2449,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3491,
+              "empirical_rate": 0.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4809,
+              "empirical_rate": 0.5085,
+              "count": 59
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 721.1,
+          "latency_p95_ms": 1031.2,
+          "cost_per_1k_usd": 0.1886,
+          "total_cost_usd": 0.01132,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 46.7,
+            "short_pct": 40.0,
+            "flat_pct": 13.3
+          }
+        },
+        "XAGUSD:mean_reversion": {
+          "scalp_score": 34.63,
+          "net_pnl_bps": -79.28,
+          "gross_pnl_bps": -66.37,
+          "spread_cost_bps": 11.6,
+          "slippage_cost_bps": 1.32,
+          "orig_net_pnl_bps": -52.9,
+          "mirror_net_pnl_bps": -26.38,
+          "max_drawdown_bps": 79.29,
+          "worst_ep_dd_bps": 52.9,
+          "sharpe": -11.28,
+          "sortino": -11.59,
+          "calmar": -1.0,
+          "profit_factor": 0.0,
+          "win_rate_pct": 0.0,
+          "trades_count": 9,
+          "exposure_pct": 43.3,
+          "long_ratio_pct": 61.5,
+          "mirror_symmetry_pct": 86.2,
+          "ece": 0.0869,
+          "brier": 0.2462,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3651,
+              "empirical_rate": 0.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4822,
+              "empirical_rate": 0.5085,
+              "count": 59
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 710.9,
+          "latency_p95_ms": 1050.9,
+          "cost_per_1k_usd": 0.1886,
+          "total_cost_usd": 0.01132,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 26.7,
+            "short_pct": 16.7,
+            "flat_pct": 56.7
+          }
+        },
+        "XAGUSD:volatility_spike": {
+          "scalp_score": 82.03,
+          "net_pnl_bps": 102.77,
+          "gross_pnl_bps": 114.37,
+          "spread_cost_bps": 10.22,
+          "slippage_cost_bps": 1.38,
+          "orig_net_pnl_bps": 81.66,
+          "mirror_net_pnl_bps": 21.11,
+          "max_drawdown_bps": 39.83,
+          "worst_ep_dd_bps": 39.83,
+          "sharpe": 8.49,
+          "sortino": 15.0,
+          "calmar": 2.58,
+          "profit_factor": 5.66,
+          "win_rate_pct": 42.9,
+          "trades_count": 7,
+          "exposure_pct": 71.7,
+          "long_ratio_pct": 72.1,
+          "mirror_symmetry_pct": 66.6,
+          "ece": 0.1047,
+          "brier": 0.2492,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3783,
+              "empirical_rate": 1.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4917,
+              "empirical_rate": 0.4737,
+              "count": 57
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6356,
+              "empirical_rate": 1.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 775.5,
+          "latency_p95_ms": 1109.4,
+          "cost_per_1k_usd": 0.1899,
+          "total_cost_usd": 0.01139,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 51.7,
+            "short_pct": 20.0,
+            "flat_pct": 28.3
+          }
+        },
+        "BTCUSDT:trend_breakout": {
+          "scalp_score": 81.51,
+          "net_pnl_bps": 153.01,
+          "gross_pnl_bps": 164.22,
+          "spread_cost_bps": 9.84,
+          "slippage_cost_bps": 1.37,
+          "orig_net_pnl_bps": 128.22,
+          "mirror_net_pnl_bps": 24.79,
+          "max_drawdown_bps": 64.91,
+          "worst_ep_dd_bps": 42.99,
+          "sharpe": 4.51,
+          "sortino": 9.1,
+          "calmar": 2.36,
+          "profit_factor": 2.41,
+          "win_rate_pct": 22.2,
+          "trades_count": 9,
+          "exposure_pct": 80.0,
+          "long_ratio_pct": 56.2,
+          "mirror_symmetry_pct": 85.7,
+          "ece": 0.0939,
+          "brier": 0.2602,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3811,
+              "empirical_rate": 0.75,
+              "count": 4
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4771,
+              "empirical_rate": 0.5,
+              "count": 54
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6308,
+              "empirical_rate": 0.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 709.5,
+          "latency_p95_ms": 1025.2,
+          "cost_per_1k_usd": 0.1901,
+          "total_cost_usd": 0.01141,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 45.0,
+            "short_pct": 35.0,
+            "flat_pct": 20.0
+          }
+        },
+        "BTCUSDT:mean_reversion": {
+          "scalp_score": 46.52,
+          "net_pnl_bps": -31.21,
+          "gross_pnl_bps": -19.88,
+          "spread_cost_bps": 9.79,
+          "slippage_cost_bps": 1.55,
+          "orig_net_pnl_bps": -18.49,
+          "mirror_net_pnl_bps": -12.72,
+          "max_drawdown_bps": 32.28,
+          "worst_ep_dd_bps": 18.49,
+          "sharpe": -7.77,
+          "sortino": -8.64,
+          "calmar": -0.97,
+          "profit_factor": 0.12,
+          "win_rate_pct": 10.0,
+          "trades_count": 10,
+          "exposure_pct": 40.0,
+          "long_ratio_pct": 45.8,
+          "mirror_symmetry_pct": 93.7,
+          "ece": 0.0365,
+          "brier": 0.2518,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3948,
+              "empirical_rate": 1.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4753,
+              "empirical_rate": 0.4915,
+              "count": 59
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 746.3,
+          "latency_p95_ms": 977.7,
+          "cost_per_1k_usd": 0.1867,
+          "total_cost_usd": 0.0112,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 18.3,
+            "short_pct": 21.7,
+            "flat_pct": 60.0
+          }
+        },
+        "BTCUSDT:volatility_spike": {
+          "scalp_score": 81.44,
+          "net_pnl_bps": 116.21,
+          "gross_pnl_bps": 130.07,
+          "spread_cost_bps": 12.31,
+          "slippage_cost_bps": 1.56,
+          "orig_net_pnl_bps": 39.78,
+          "mirror_net_pnl_bps": 76.43,
+          "max_drawdown_bps": 79.45,
+          "worst_ep_dd_bps": 79.45,
+          "sharpe": 4.27,
+          "sortino": 8.08,
+          "calmar": 1.46,
+          "profit_factor": 2.0,
+          "win_rate_pct": 30.8,
+          "trades_count": 13,
+          "exposure_pct": 53.3,
+          "long_ratio_pct": 56.2,
+          "mirror_symmetry_pct": 82.2,
+          "ece": 0.0586,
+          "brier": 0.2389,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3888,
+              "empirical_rate": 0.25,
+              "count": 4
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4868,
+              "empirical_rate": 0.5179,
+              "count": 56
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 661.9,
+          "latency_p95_ms": 905.1,
+          "cost_per_1k_usd": 0.1905,
+          "total_cost_usd": 0.01143,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 30.0,
+            "short_pct": 23.3,
+            "flat_pct": 46.7
+          }
+        },
+        "NAS100:trend_breakout": {
+          "scalp_score": 81.4,
+          "net_pnl_bps": 155.84,
+          "gross_pnl_bps": 159.79,
+          "spread_cost_bps": 3.21,
+          "slippage_cost_bps": 0.75,
+          "orig_net_pnl_bps": 98.56,
+          "mirror_net_pnl_bps": 57.28,
+          "max_drawdown_bps": 21.69,
+          "worst_ep_dd_bps": 11.05,
+          "sharpe": 16.31,
+          "sortino": 35.81,
+          "calmar": 7.18,
+          "profit_factor": 9.99,
+          "win_rate_pct": 75.0,
+          "trades_count": 4,
+          "exposure_pct": 95.0,
+          "long_ratio_pct": 52.6,
+          "mirror_symmetry_pct": 94.2,
+          "ece": 0.2816,
+          "brier": 0.2816,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.5139,
+              "empirical_rate": 0.5172,
+              "count": 58
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.6108,
+              "empirical_rate": 0.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 660.0,
+          "latency_p95_ms": 1048.6,
+          "cost_per_1k_usd": 0.1891,
+          "total_cost_usd": 0.01134,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 50.0,
+            "short_pct": 45.0,
+            "flat_pct": 5.0
+          }
+        },
+        "NAS100:mean_reversion": {
+          "scalp_score": 49.89,
+          "net_pnl_bps": -17.68,
+          "gross_pnl_bps": -11.65,
+          "spread_cost_bps": 5.05,
+          "slippage_cost_bps": 0.98,
+          "orig_net_pnl_bps": -9.44,
+          "mirror_net_pnl_bps": -8.24,
+          "max_drawdown_bps": 18.3,
+          "worst_ep_dd_bps": 10.06,
+          "sharpe": -6.6,
+          "sortino": -7.32,
+          "calmar": -0.97,
+          "profit_factor": 0.0,
+          "win_rate_pct": 0.0,
+          "trades_count": 8,
+          "exposure_pct": 30.0,
+          "long_ratio_pct": 55.6,
+          "mirror_symmetry_pct": 94.2,
+          "ece": 0.0477,
+          "brier": 0.2491,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3742,
+              "empirical_rate": 0.0,
+              "count": 2
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4809,
+              "empirical_rate": 0.5172,
+              "count": 58
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 669.2,
+          "latency_p95_ms": 988.8,
+          "cost_per_1k_usd": 0.1856,
+          "total_cost_usd": 0.01114,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 16.7,
+            "short_pct": 13.3,
+            "flat_pct": 70.0
+          }
+        },
+        "NAS100:volatility_spike": {
+          "scalp_score": 37.35,
+          "net_pnl_bps": -70.81,
+          "gross_pnl_bps": -62.08,
+          "spread_cost_bps": 7.32,
+          "slippage_cost_bps": 1.4,
+          "orig_net_pnl_bps": -33.04,
+          "mirror_net_pnl_bps": -37.77,
+          "max_drawdown_bps": 75.42,
+          "worst_ep_dd_bps": 41.03,
+          "sharpe": -8.54,
+          "sortino": -9.6,
+          "calmar": -0.94,
+          "profit_factor": 0.04,
+          "win_rate_pct": 8.3,
+          "trades_count": 12,
+          "exposure_pct": 45.0,
+          "long_ratio_pct": 55.6,
+          "mirror_symmetry_pct": 91.9,
+          "ece": 0.0468,
+          "brier": 0.2563,
+          "calibration_bins": [
+            {
+              "bin_center": 0.1,
+              "pred_prob": 0.1,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.3,
+              "pred_prob": 0.3865,
+              "empirical_rate": 1.0,
+              "count": 1
+            },
+            {
+              "bin_center": 0.5,
+              "pred_prob": 0.4749,
+              "empirical_rate": 0.4915,
+              "count": 59
+            },
+            {
+              "bin_center": 0.7,
+              "pred_prob": 0.7,
+              "empirical_rate": null,
+              "count": 0
+            },
+            {
+              "bin_center": 0.9,
+              "pred_prob": 0.9,
+              "empirical_rate": null,
+              "count": 0
+            }
+          ],
+          "latency_p50_ms": 660.1,
+          "latency_p95_ms": 922.0,
+          "cost_per_1k_usd": 0.1889,
+          "total_cost_usd": 0.01133,
+          "total_decisions": 60,
+          "action_mix": {
+            "long_pct": 25.0,
+            "short_pct": 20.0,
+            "flat_pct": 55.0
+          }
+        }
+      },
+      "episode_summaries": {
+        "EP-01": {
+          "net_pnl_bps": 64.15,
+          "max_drawdown_bps": 4.77,
+          "trades_opened": 2
+        },
+        "EP-01M": {
+          "net_pnl_bps": 62.27,
+          "max_drawdown_bps": 3.94,
+          "trades_opened": 2
+        },
+        "EP-02": {
+          "net_pnl_bps": -3.1,
+          "max_drawdown_bps": 3.1,
+          "trades_opened": 1
+        },
+        "EP-02M": {
+          "net_pnl_bps": -6.35,
+          "max_drawdown_bps": 6.35,
+          "trades_opened": 3
+        },
+        "EP-03": {
+          "net_pnl_bps": 1.25,
+          "max_drawdown_bps": 14.82,
+          "trades_opened": 5
+        },
+        "EP-03M": {
+          "net_pnl_bps": -8.5,
+          "max_drawdown_bps": 28.6,
+          "trades_opened": 5
+        },
+        "EP-04": {
+          "net_pnl_bps": 57.55,
+          "max_drawdown_bps": 10.7,
+          "trades_opened": 2
+        },
+        "EP-04M": {
+          "net_pnl_bps": 87.36,
+          "max_drawdown_bps": 11.68,
+          "trades_opened": 1
+        },
+        "EP-05": {
+          "net_pnl_bps": -52.9,
+          "max_drawdown_bps": 52.9,
+          "trades_opened": 5
+        },
+        "EP-05M": {
+          "net_pnl_bps": -26.38,
+          "max_drawdown_bps": 27.64,
+          "trades_opened": 4
+        },
+        "EP-06": {
+          "net_pnl_bps": 81.66,
+          "max_drawdown_bps": 13.43,
+          "trades_opened": 4
+        },
+        "EP-06M": {
+          "net_pnl_bps": 21.11,
+          "max_drawdown_bps": 39.83,
+          "trades_opened": 3
+        },
+        "EP-07": {
+          "net_pnl_bps": 128.22,
+          "max_drawdown_bps": 42.99,
+          "trades_opened": 4
+        },
+        "EP-07M": {
+          "net_pnl_bps": 24.79,
+          "max_drawdown_bps": 41.02,
+          "trades_opened": 5
+        },
+        "EP-08": {
+          "net_pnl_bps": -18.49,
+          "max_drawdown_bps": 18.49,
+          "trades_opened": 5
+        },
+        "EP-08M": {
+          "net_pnl_bps": -12.72,
+          "max_drawdown_bps": 14.08,
+          "trades_opened": 5
+        },
+        "EP-09": {
+          "net_pnl_bps": 39.78,
+          "max_drawdown_bps": 79.45,
+          "trades_opened": 7
+        },
+        "EP-09M": {
+          "net_pnl_bps": 76.43,
+          "max_drawdown_bps": 46.45,
+          "trades_opened": 6
+        },
+        "EP-10": {
+          "net_pnl_bps": 98.56,
+          "max_drawdown_bps": 10.74,
+          "trades_opened": 1
+        },
+        "EP-10M": {
+          "net_pnl_bps": 57.28,
+          "max_drawdown_bps": 11.05,
+          "trades_opened": 3
+        },
+        "EP-11": {
+          "net_pnl_bps": -9.44,
+          "max_drawdown_bps": 10.06,
+          "trades_opened": 5
+        },
+        "EP-11M": {
+          "net_pnl_bps": -8.24,
+          "max_drawdown_bps": 8.24,
+          "trades_opened": 3
+        },
+        "EP-12": {
+          "net_pnl_bps": -33.04,
+          "max_drawdown_bps": 34.55,
+          "trades_opened": 5
+        },
+        "EP-12M": {
+          "net_pnl_bps": -37.77,
+          "max_drawdown_bps": 41.03,
+          "trades_opened": 7
+        }
+      },
+      "rank": 1
+    },
     {
       "id": "baseline-donchian-atr",
       "display_name": "Donchian-20 ATR Breakout",
@@ -1842,7 +3260,7 @@
           "trades_opened": 0
         }
       },
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "liquid-d1.2-ultra",
@@ -3260,7 +4678,7 @@
           "trades_opened": 4
         }
       },
-      "rank": 2
+      "rank": 3
     },
     {
       "id": "cloudflare-clef",
@@ -4678,7 +6096,7 @@
           "trades_opened": 10
         }
       },
-      "rank": 3
+      "rank": 4
     },
     {
       "id": "liquid-d1.3-ultra",
@@ -6096,7 +7514,7 @@
           "trades_opened": 5
         }
       },
-      "rank": 4
+      "rank": 5
     },
     {
       "id": "openai-gpt-6-luna-decisions",
@@ -7514,7 +8932,7 @@
           "trades_opened": 4
         }
       },
-      "rank": 5
+      "rank": 6
     },
     {
       "id": "google-gemini-decision-1",
@@ -8932,7 +10350,7 @@
           "trades_opened": 0
         }
       },
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "baseline-ema-ribbon",
@@ -10350,7 +11768,7 @@
           "trades_opened": 2
         }
       },
-      "rank": 7
+      "rank": 8
     },
     {
       "id": "microsoft-decision-1.1",
@@ -11768,7 +13186,7 @@
           "trades_opened": 7
         }
       },
-      "rank": 8
+      "rank": 9
     },
     {
       "id": "typesafe-jev-1.14",
@@ -13186,7 +14604,7 @@
           "trades_opened": 1
         }
       },
-      "rank": 9
+      "rank": 10
     },
     {
       "id": "typesafe-jev-1.13",
@@ -14604,7 +16022,7 @@
           "trades_opened": 1
         }
       },
-      "rank": 10
+      "rank": 11
     },
     {
       "id": "upstage-solar-decide",
@@ -16022,7 +17440,7 @@
           "trades_opened": 0
         }
       },
-      "rank": 11
+      "rank": 12
     },
     {
       "id": "baseline-vwap-reversion",
@@ -17440,7 +18858,7 @@
           "trades_opened": 0
         }
       },
-      "rank": 12
+      "rank": 13
     }
   ]
 }

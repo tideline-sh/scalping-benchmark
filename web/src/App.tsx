@@ -148,7 +148,7 @@ export const App: React.FC = () => {
         setData(payload);
         if (payload.contenders.length > 0) {
           const firstDecision =
-            payload.contenders.find((c) => c.id === 'liquid-d1.2-ultra') ||
+            payload.contenders.find((c) => c.id === 'google-gemini-decision-2') ||
             payload.contenders.find((c) => c.family === 'decision_model') ||
             payload.contenders[0];
           setDetailModelId((prev) => prev || firstDecision.id);

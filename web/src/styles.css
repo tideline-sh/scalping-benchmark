@@ -2276,21 +2276,40 @@ input {
     padding: 6px 5px;
   }
   .contender-col {
-    max-width: 152px;
+    max-width: 158px;
+  }
+  .contender-row-flex {
+    gap: 5px;
+  }
+  .table-hex-score-cell {
+    gap: 4px;
+  }
+  .table-hex-score-cell .hex-radar-mini {
+    width: 26px;
+    height: 26px;
+  }
+  .table-score-num {
+    font-size: 0.86rem;
+    min-width: 28px;
+  }
+  .pnl-net-val {
+    font-size: 0.74rem;
   }
   .full-leaderboard-table td.pnl-chart-col,
   .full-leaderboard-table th:last-child .th-sort-btn {
-    padding-right: 9px;
+    padding-right: 7px;
   }
   .model-name-row {
     flex-wrap: nowrap;
-    gap: 5px;
+    gap: 4px;
   }
   .model-name {
+    font-size: 0.76rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .row-expand-pill,
   .model-slug,
   .badge-family {
     display: none;

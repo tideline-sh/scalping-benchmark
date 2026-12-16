@@ -37,7 +37,8 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               Autoregressive language models generate chain-of-thought tokens sequentially,
               incurring multi-second latency, output-token billing, and stochastic formatting drift.
               Dedicated <strong>System One Decision Models</strong>—such as Google&apos;s{' '}
-              <code>gemini-decision-1</code>, TypeSafe&apos;s <code>jev-1.14</code>, OpenAI&apos;s{' '}
+              <code>gemini-decision-2</code> / <code>gemini-decision-1</code>, TypeSafe&apos;s{' '}
+              <code>jev-1.14</code>, OpenAI&apos;s{' '}
               <code>gpt-6-luna-decisions</code>, Liquid AI&apos;s <code>d1.2-ultra</code> /{' '}
               <code>d1.3-ultra</code>, Microsoft Decision, and Cloudflare Clef—evaluate structured
               state against multiple typed closed questions in a single forward pass with zero
@@ -86,7 +87,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               1-minute bars against three simultaneous primitives:
             </p>
             <pre className="code-plate">{`{
-  "model": "google/gemini-decision-1",
+  "model": "google/gemini-decision-2",
   "state": "SCALPBENCH v1.0 | Round-Turn Spread: 1.20 bps | Step: 14/30 ...",
   "questions": {
     "action": {

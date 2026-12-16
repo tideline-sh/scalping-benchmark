@@ -252,6 +252,7 @@ export interface UiStrings {
   compareLinkBtn: string;
   featuredMatchupsTitle: string;
   presetLabel: string;
+  presetGemini2: string;
   presetSniper: string;
   presetMirror: string;
   presetReversal: string;
@@ -364,7 +365,7 @@ const EN_STRINGS: UiStrings = {
   learnMoreMethod: 'Methodology →',
   homeClickHint: 'Click any row to toggle Quick View',
   homeDirectAnswer:
-    'ScalpBench evaluates 9 zero-output-token System One decision models and 3 quantitative baselines across 720 sequential 1-minute market decisions over Gold, Silver, Bitcoin, and Nasdaq-100. Liquid d1.2 Ultra leads commercial AI models overall (78.9/100), Gemini Decision 1 leads impulse restraint (-47.4 bps max loss), GPT-6 Luna Decisions leads probability calibration (0.045 ECE), and TypeSafe Jev 1.14 delivers the fastest median reflex (577 ms).',
+    'ScalpBench evaluates 10 zero-output-token System One decision models and 3 quantitative baselines across 720 sequential 1-minute market decisions over Gold, Silver, Bitcoin, and Nasdaq-100. Gemini Decision 2 leads commercial AI models overall (87.2/100, +583.5 bps net) and in probability calibration (0.025 ECE), Gemini Decision 1 leads impulse restraint (-47.4 bps max loss), and TypeSafe Jev 1.14 delivers the fastest median reflex (577 ms).',
   colModel: 'Model',
   colScore: 'Score',
   colMaxLoss: 'Max Loss',
@@ -379,6 +380,7 @@ const EN_STRINGS: UiStrings = {
   compareLinkBtn: 'Compare Page',
   featuredMatchupsTitle: 'Head-to-Head Comparisons',
   presetLabel: 'Highlights:',
+  presetGemini2: 'Gemini 2 vs Liquid Spike (+40 vs -201 bps)',
   presetSniper: 'Gemini 1-Shot Sniper (BTC +165 bps)',
   presetMirror: 'Liquid Mirror Short (Inverted BTC +255 bps)',
   presetReversal: 'Clef vs Liquid Reversal Spike',
@@ -436,14 +438,14 @@ const EN_STRINGS: UiStrings = {
     'This workbench replays all 24 closed-loop 30-minute episodes (12 historical + 12 upside-down mirror twins) across Gold, Silver, Bitcoin, and Nasdaq-100 bar by bar. Select any two System One models to compare stance probabilities, conviction sizing, API latency, and net PnL after spread friction.',
   matrixH1: 'Cross-Market & Condition Outcome Matrix',
   matrixDirectAnswer:
-    'Compare net basis-point outcomes for all 12 contenders across Gold, Silver, Bitcoin, and Nasdaq-100 stratified into Breakout, Range Chop, and Sharp Reversal regimes. Normal vs. Mirror columns expose whether a model relies on directional bull-market bias rather than symmetric price structure.',
+    'Compare net basis-point outcomes for all 13 contenders across Gold, Silver, Bitcoin, and Nasdaq-100 stratified into Breakout, Range Chop, and Sharp Reversal regimes. Normal vs. Mirror columns expose whether a model relies on directional bull-market bias rather than symmetric price structure.',
   methodologyH1: 'ScalpBench v1.0 Methodology & Open-Source Protocol',
   methodologyDirectAnswer:
     'ScalpBench v1.0 benchmarks single-pass System One decision models across 720 sequential 1-minute steps using three typed primitives (choice, score, noul) with zero output tokens. All episodes strip tickers and dates, normalize opening prices to P0 = 1000.00, and include multiplicative 10^6 / P mirror twins.',
   footerDisclaimer: 'Research benchmark only, not financial advice',
   seoHomeTitle: 'ScalpBench — AI Decision Model Benchmark',
   seoHomeDesc:
-    'Empirical benchmark evaluating System One AI decision models (Gemini Decision 1, Liquid d1.2, GPT-6 Luna, TypeSafe Jev 1.14, Cloudflare Clef) across 720 real-time 1m steps.',
+    'Empirical benchmark evaluating System One AI decision models (Gemini Decision 2, Liquid d1.2, Gemini Decision 1, GPT-6 Luna, TypeSafe Jev 1.14) across 720 real-time 1m steps.',
   seoReplayTitle: '1-Minute AI Decision Replay | ScalpBench',
   seoReplayDesc:
     'Inspect bar-by-bar 1-minute candlesticks, action probabilities, and net PnL comparing System One AI decision models head-to-head.',
@@ -466,7 +468,7 @@ const EN_STRINGS: UiStrings = {
     },
     {
       q: 'Which AI decision model ranks highest on ScalpBench v1.0?',
-      a: 'Among commercial AI models, Liquid d1.2 Ultra achieves the highest overall 6-axis score (78.9/100) with +443.7 bps net return. Google Gemini Decision 1 ranks second (74.4/100) with the strongest impulse restraint (-47.4 bps max drawdown), Cloudflare Clef posts the highest raw net return (+476.4 bps), GPT-6 Luna Decisions leads calibration honesty (0.045 ECE), and TypeSafe Jev 1.14 leads speed (577 ms median latency).',
+      a: 'Among commercial AI models, Google Gemini Decision 2 achieves the highest overall 6-axis score (87.2/100) with #1 net return (+583.5 bps) and field-best probability calibration (0.025 ECE) at 705 ms median latency. Liquid d1.2 Ultra ranks second (78.9/100, +443.7 bps), Google Gemini Decision 1 ranks third (74.4/100) with the strongest impulse restraint (-47.4 bps max drawdown), GPT-6 Luna Decisions leads commercial mirror symmetry (91.6%, 0.045 ECE), and TypeSafe Jev 1.14 leads speed (577 ms median latency).',
     },
     {
       q: 'How does ScalpBench prevent historical data memorization and bull-market bias?',
@@ -516,7 +518,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: '评测协议 →',
     homeClickHint: '点击任意模型行展开六维速看',
     homeDirectAnswer:
-      'ScalpBench 在黄金、白银、比特币与纳斯达克 100 的 720 步真实 1 分钟闭环序列（含上下镜像翻转防偏测试）上实测了 9 款商业 System One 决策模型与 3 条量化基线。商业模型中 Liquid d1.2 Ultra 综合得分最高（78.9/100），Gemini Decision 1 克制防回撤最强（最大回撤仅 -47.4 bps），GPT-6 Luna Decisions 概率校准最诚实（ECE 0.045），TypeSafe Jev 1.14 响应最快（577 ms）。',
+      'ScalpBench 在黄金、白银、比特币与纳斯达克 100 的 720 步真实 1 分钟闭环序列（含上下镜像翻转防偏测试）上实测了 10 款商业 System One 决策模型与 3 条量化基线。商业模型中 Gemini Decision 2 综合得分（87.2/100）、净收益（+583.5 bps）与概率校准（ECE 0.025）均居首位，Gemini Decision 1 克制防回撤最强（最大回撤仅 -47.4 bps），TypeSafe Jev 1.14 响应最快（577 ms）。',
     colModel: '模型',
     colScore: '综合分',
     colMaxLoss: '最大回撤',
@@ -531,6 +533,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     compareLinkBtn: '独立对比页',
     featuredMatchupsTitle: '热门模型两两对比',
     presetLabel: '精选对局：',
+    presetGemini2: 'Gemini 2 逆转完胜 Liquid（+40 vs -201 bps）',
     presetSniper: 'Gemini 一击狙击（BTC +165 bps）',
     presetMirror: 'Liquid 镜像做空（倒置 BTC +255 bps）',
     presetReversal: 'Clef 逆转胜出（BTC 剧烈反转）',
@@ -588,14 +591,14 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
       '本工作台支持对黄金、白银、比特币与纳指 100 的全部 24 场闭环片段（12 场原始行情 + 12 场上下倒置镜像行情）进行逐分钟回放。可任选两款决策模型同屏对比动作概率分布、仓位乘数、API 响应延迟与扣除点差后的净收益曲线。',
     matrixH1: '跨市场与行情结构净收益矩阵',
     matrixDirectAnswer:
-      '全面展示 12 个参评对象在黄金、白银、比特币、纳指 100 四大市场及突破、震荡、剧烈反转三类行情结构下的真实净收益（基点 bps）。右侧正序与镜像分栏直观揭示模型是否存在无脑做多的历史先验偏见。',
+      '全面展示 13 个参评对象在黄金、白银、比特币、纳指 100 四大市场及突破、震荡、剧烈反转三类行情结构下的真实净收益（基点 bps）。右侧正序与镜像分栏直观揭示模型是否存在无脑做多的历史先验偏见。',
     methodologyH1: 'ScalpBench v1.0 评测协议与开源复现指南',
     methodologyDirectAnswer:
       'ScalpBench v1.0 采用零输出 Token 的单次前向决策原语（choice、score、noul），在 720 步真实 1 分钟闭环序列上评估 System One 决策模型。所有行情均剥离标的代码与日期、锚定开盘基准价 P0 = 1000.00，并配对 10^6 / P 倒置镜像样本防止记忆作弊。',
     footerDisclaimer: '仅供 AI 模型学术与工程评测参考，不构成任何投资建议',
     seoHomeTitle: 'ScalpBench — AI 决策模型评测基准与排行榜',
     seoHomeDesc:
-      '基于 720 步 1 分钟真实行情与镜像反转测试，全面评估 Gemini Decision 1、Liquid d1.2、GPT-6 Luna、Jev 1.14 等 System One 决策模型。',
+      '基于 720 步 1 分钟真实行情与镜像反转测试，全面评估 Gemini Decision 2、Liquid d1.2、Gemini Decision 1、GPT-6 Luna、Jev 1.14 等 System One 决策模型。',
     seoReplayTitle: '1 分钟 AI 决策逐帧回放 | ScalpBench',
     seoReplayDesc: '逐根 K 线对比各大 System One 决策模型的动作概率、仓位切换与累计净收益曲线。',
     seoMatrixTitle: '跨市场与行情表现矩阵 | ScalpBench',
@@ -614,7 +617,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
       },
       {
         q: '哪款 AI 决策模型在 ScalpBench 上表现最好？',
-        a: '商业模型中 Liquid d1.2 Ultra 综合得分最高（78.9/100，净收益 +443.7 bps）；Google Gemini Decision 1 以 74.4 分位居第二且克制力最佳（最大回撤仅 -47.4 bps）；GPT-6 Luna Decisions 概率校准最准（ECE 0.045）；TypeSafe Jev 1.14 响应最快（577 ms）。',
+        a: '商业模型中 Google Gemini Decision 2 综合得分最高（87.2/100，净收益 +583.5 bps，概率校准全场最佳 ECE 0.025，中位延迟 705 ms）；Liquid d1.2 Ultra 以 78.9 分位居第二（+443.7 bps）；Gemini Decision 1 以 74.4 分排名第三且克制力最强（最大回撤仅 -47.4 bps）；GPT-6 Luna Decisions 商业镜像对称率最高（91.6%，ECE 0.045）；TypeSafe Jev 1.14 响应最快（577 ms）。',
       },
       {
         q: 'ScalpBench 如何防止模型背诵历史行情或无脑做多？',
@@ -661,7 +664,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: '評測協議 →',
     homeClickHint: '點擊任意模型列展開六維速看',
     homeDirectAnswer:
-      'ScalpBench 在黃金、白銀、比特幣與那斯達克 100 的 720 步真實 1 分鐘閉環序列（含上下鏡像翻轉防偏測試）上實測了 9 款商業 System One 決策模型與 3 條量化基線。商業模型中 Liquid d1.2 Ultra 綜合得分最高（78.9/100），Gemini Decision 1 克制防回撤最強（-47.4 bps），GPT-6 Luna Decisions 機率校準最誠實（ECE 0.045），TypeSafe Jev 1.14 反應最快（577 ms）。',
+      'ScalpBench 在黃金、白銀、比特幣與那斯達克 100 的 720 步真實 1 分鐘閉環序列（含上下鏡像翻轉防偏測試）上實測了 10 款商業 System One 決策模型與 3 條量化基線。商業模型中 Gemini Decision 2 綜合得分（87.2/100）、淨收益（+583.5 bps）與機率校準（ECE 0.025）均居首位，Gemini Decision 1 克制防回撤最強（-47.4 bps），TypeSafe Jev 1.14 反應最快（577 ms）。',
     colModel: '模型',
     colScore: '綜合分',
     colMaxLoss: '最大回撤',
@@ -676,6 +679,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     compareLinkBtn: '獨立對比頁',
     featuredMatchupsTitle: '熱門模型兩兩對比',
     presetLabel: '精選對局：',
+    presetGemini2: 'Gemini 2 逆轉完勝 Liquid（+40 vs -201 bps）',
     presetSniper: 'Gemini 一擊狙擊（BTC +165 bps）',
     presetMirror: 'Liquid 鏡像做空（倒置 BTC +255 bps）',
     presetReversal: 'Clef 逆轉勝出（BTC 劇烈反轉）',
@@ -724,7 +728,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     footerDisclaimer: '僅供 AI 模型學術與工程評測參考，不構成任何投資建議',
     seoHomeTitle: 'ScalpBench — AI 決策模型評測基準與排行榜',
     seoHomeDesc:
-      '基於 720 步 1 分鐘真實行情與鏡像反轉測試，全面評估 Gemini Decision 1、Liquid d1.2、GPT-6 Luna、Jev 1.14 等決策模型。',
+      '基於 720 步 1 分鐘真實行情與鏡像反轉測試，全面評估 Gemini Decision 2、Liquid d1.2、Gemini Decision 1、GPT-6 Luna、Jev 1.14 等決策模型。',
     seoReplayTitle: '1 分鐘 AI 決策逐幀回放 | ScalpBench',
     seoReplayDesc: '逐根 K 線對比各大 System One 決策模型的動作機率與淨收益曲線。',
     seoMatrixTitle: '跨市場與行情表現矩陣 | ScalpBench',
@@ -766,7 +770,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: '評価手法 →',
     homeClickHint: '行をクリックして6軸ステータスのクイックビューを表示',
     homeDirectAnswer:
-      'ScalpBenchは、金・銀・ビットコイン・ナスダック100における720ステップの1分足閉ループ取引（上下反転ミラー検証を含む）で9つの商用System One意思決定モデルを実証評価します。Liquid d1.2 Ultraが商用総合首位（78.9/100）、Gemini Decision 1が抑制力首位（最大DD -47.4 bps）、GPT-6 Lunaが確率較正首位（ECE 0.045）、TypeSafe Jev 1.14が最速レスポンス（577 ms）を記録しました。',
+      'ScalpBenchは、金・銀・ビットコイン・ナスダック100における720ステップの1分足閉ループ取引（上下反転ミラー検証を含む）で10の商用System One意思決定モデルを実証評価します。Gemini Decision 2が商用総合首位（87.2/100・純損益 +583.5 bps）と確率較正首位（ECE 0.025）を達成し、Gemini Decision 1が抑制力首位（最大DD -47.4 bps）、TypeSafe Jev 1.14が最速レスポンス（577 ms）を記録しました。',
     colModel: 'モデル',
     colScore: '総合スコア',
     colMaxLoss: '最大損失',
@@ -781,6 +785,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     compareLinkBtn: '比較ページ',
     featuredMatchupsTitle: 'モデル徹底比較（1対1）',
     presetLabel: '注目リプレイ:',
+    presetGemini2: 'Gemini 2 vs Liquid 急反転 (+40 vs -201 bps)',
     presetSniper: 'Gemini 一撃スナイプ (BTC +165 bps)',
     presetMirror: 'Liquid 反転ミラー空売り (+255 bps)',
     presetReversal: 'Clef vs Liquid 急反転対決',
@@ -829,7 +834,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     footerDisclaimer: '研究・技術評価目的のベンチマークであり、投資助言ではありません',
     seoHomeTitle: 'ScalpBench — AI意思決定モデル評価ベンチマーク',
     seoHomeDesc:
-      'Gemini Decision 1、Liquid d1.2、GPT-6 Luna、TypeSafe Jev 1.14等のSystem Oneモデルを720ステップの実市場データで比較検証。',
+      'Gemini Decision 2、Liquid d1.2、Gemini Decision 1、GPT-6 Luna、TypeSafe Jev 1.14等のSystem Oneモデルを720ステップの実市場データで比較検証。',
     seoModelTitle: (m) => `${m} 評価スコア・速度 | ScalpBench`,
     seoModelDesc: (m, v, sc, net, ece, lat) =>
       `${m}（${v}）のScalpBench総合スコアは${sc}/100。純損益 ${net}、較正誤差 ECE ${ece}、応答速度 ${lat}。`,
@@ -861,7 +866,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: '평가 방법론 →',
     homeClickHint: '행을 클릭하여 6각 능력치 요약 보기',
     homeDirectAnswer:
-      'ScalpBench는 금, 은, 비트코인, 나스닥 100의 720단계 실시간 1분 폐루프 시나리오(상하 반전 미러 테스트 포함)에서 9개 상용 System One 의사결정 모델을 평가합니다. 상용 모델 중 Liquid d1.2 Ultra가 종합 1위(78.9/100), Gemini Decision 1이 리스크 절제력 1위(-47.4 bps), GPT-6 Luna가 확률 보정 1위(ECE 0.045), TypeSafe Jev 1.14가 응답 속도 1위(577 ms)를 기록했습니다.',
+      'ScalpBench는 금, 은, 비트코인, 나스닥 100의 720단계 실시간 1분 폐루프 시나리오(상하 반전 미러 테스트 포함)에서 10개 상용 System One 의사결정 모델을 평가합니다. 상용 모델 중 Gemini Decision 2가 종합 1위(87.2/100, +583.5 bps)와 확률 보정 1위(ECE 0.025)를 달성했고, Gemini Decision 1이 리스크 절제력 1위(-47.4 bps), TypeSafe Jev 1.14가 응답 속도 1위(577 ms)를 기록했습니다.',
     colModel: '모델',
     colScore: '종합 점수',
     colMaxLoss: '최대 낙폭',
@@ -919,7 +924,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'Methodik →',
     homeClickHint: 'Zeile anklicken für 6-Achsen-Schnellansicht',
     homeDirectAnswer:
-      'ScalpBench prüft 9 kommerzielle System-One-Entscheidungsmodelle über 720 geschlossene 1-Minuten-Schritte auf Gold, Silber, Bitcoin und Nasdaq-100 inklusive gespiegelter Anti-Bias-Serien. Liquid d1.2 Ultra führt kommerzielle Modelle an (78,9/100), Gemini Decision 1 zeigt höchste Disziplin (-47,4 bps Max-Verlust), GPT-6 Luna beste Kalibrierung (0,045 ECE) und TypeSafe Jev 1.14 schnellste Latenz (577 ms).',
+      'ScalpBench prüft 10 kommerzielle System-One-Entscheidungsmodelle über 720 geschlossene 1-Minuten-Schritte auf Gold, Silber, Bitcoin und Nasdaq-100 inklusive gespiegelter Anti-Bias-Serien. Gemini Decision 2 führt kommerzielle Modelle insgesamt (87,2/100, +583,5 bps) und bei der Kalibrierung (0,025 ECE) an, Gemini Decision 1 zeigt höchste Disziplin (-47,4 bps Max-Verlust) und TypeSafe Jev 1.14 die schnellste Latenz (577 ms).',
     colModel: 'Modell',
     colScore: 'Punkte',
     colMaxLoss: 'Max. Verlust',
@@ -975,7 +980,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'Méthodologie →',
     homeClickHint: 'Cliquez sur une ligne pour ouvrir l’aperçu 6 axes',
     homeDirectAnswer:
-      'ScalpBench évalue 9 modèles commerciaux System One sur 720 décisions séquentielles d’une minute (Or, Argent, Bitcoin, Nasdaq-100) avec séquences miroirs anti-biais. Liquid d1.2 Ultra domine le classement commercial (78,9/100), Gemini Decision 1 excelle en retenue (-47,4 bps), GPT-6 Luna en calibration (ECE 0,045) et TypeSafe Jev 1.14 en vitesse (577 ms).',
+      'ScalpBench évalue 10 modèles commerciaux System One sur 720 décisions séquentielles d’une minute (Or, Argent, Bitcoin, Nasdaq-100) avec séquences miroirs anti-biais. Gemini Decision 2 domine le classement commercial (87,2/100, +583,5 bps) et la calibration (ECE 0,025), Gemini Decision 1 excelle en retenue (-47,4 bps) et TypeSafe Jev 1.14 en vitesse (577 ms).',
     colModel: 'Modèle',
     colScore: 'Score',
     colMaxLoss: 'Perte Max',
@@ -1031,7 +1036,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'Metodología →',
     homeClickHint: 'Haz clic en cualquier fila para abrir la vista rápida',
     homeDirectAnswer:
-      'ScalpBench evalúa 9 modelos comerciales System One en 720 decisiones secuenciales de 1 minuto sobre Oro, Plata, Bitcoin y Nasdaq-100 con episodios espejo anti-sesgo. Liquid d1.2 Ultra lidera entre los modelos comerciales (78.9/100), Gemini Decision 1 destaca en autocontrol (-47.4 bps), GPT-6 Luna en calibración (ECE 0.045) y TypeSafe Jev 1.14 en velocidad (577 ms).',
+      'ScalpBench evalúa 10 modelos comerciales System One en 720 decisiones secuenciales de 1 minuto sobre Oro, Plata, Bitcoin y Nasdaq-100 con episodios espejo anti-sesgo. Gemini Decision 2 lidera entre los modelos comerciales en puntuación global (87.2/100, +583.5 bps) y calibración (ECE 0.025), Gemini Decision 1 destaca en autocontrol (-47.4 bps) y TypeSafe Jev 1.14 en velocidad (577 ms).',
     colModel: 'Modelo',
     colScore: 'Puntuación',
     colMaxLoss: 'Pérdida Máx.',
@@ -1087,7 +1092,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'Metodologia →',
     homeClickHint: 'Clique em qualquer linha para expandir a visão rápida',
     homeDirectAnswer:
-      'O ScalpBench avalia 9 modelos comerciais System One em 720 decisões sequenciais de 1 minuto em Ouro, Prata, Bitcoin e Nasdaq-100 com séries espelhadas anti-viés. Liquid d1.2 Ultra lidera entre modelos comerciais (78.9/100), Gemini Decision 1 lidera em contenção de risco (-47.4 bps), GPT-6 Luna em calibração (ECE 0.045) e TypeSafe Jev 1.14 em velocidade (577 ms).',
+      'O ScalpBench avalia 10 modelos comerciais System One em 720 decisões sequenciais de 1 minuto em Ouro, Prata, Bitcoin e Nasdaq-100 com séries espelhadas anti-viés. Gemini Decision 2 lidera entre modelos comerciais no placar geral (87.2/100, +583.5 bps) e em calibração (ECE 0.025), Gemini Decision 1 lidera em contenção de risco (-47.4 bps) e TypeSafe Jev 1.14 em velocidade (577 ms).',
     colModel: 'Modelo',
     colScore: 'Pontuação',
     colMaxLoss: 'Perda Máx.',
@@ -1143,7 +1148,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'Методология →',
     homeClickHint: 'Нажмите на строку модели для быстрого обзора 6 осей',
     homeDirectAnswer:
-      'ScalpBench тестирует 9 коммерческих моделей System One на 720 последовательных 1-минутных шагах (золото, серебро, биткоин, Nasdaq-100) с зеркальными сериями против бычьего смещения. Liquid d1.2 Ultra лидирует среди ИИ-моделей (78.9/100), Gemini Decision 1 лучший по выдержке (-47.4 bps), GPT-6 Luna — по калибровке (ECE 0.045), а TypeSafe Jev 1.14 — по скорости (577 мс).',
+      'ScalpBench тестирует 10 коммерческих моделей System One на 720 последовательных 1-минутных шагах (золото, серебро, биткоин, Nasdaq-100) с зеркальными сериями против бычьего смещения. Gemini Decision 2 лидирует среди ИИ-моделей по общему баллу (87.2/100, +583.5 bps) и калибровке (ECE 0.025), Gemini Decision 1 лучший по выдержке (-47.4 bps), а TypeSafe Jev 1.14 — по скорости (577 мс).',
     colModel: 'Модель',
     colScore: 'Балл',
     colMaxLoss: 'Макс. просадка',
@@ -1199,7 +1204,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'المنهجية ←',
     homeClickHint: 'انقر على أي صف لعرض الملخص السداسي السريع',
     homeDirectAnswer:
-      'يقيّم معيار ScalpBench تسعة نماذج قرار تجارية عبر 720 خطوة تداول متسلسلة لمدة دقيقة واحدة على الذهب والفضة وبيتكوين وناسداك 100 مع جلسات معكوسة لكشف التحيز. يتصدر Liquid d1.2 Ultra النماذج التجارية (78.9/100)، ويتفوق Gemini Decision 1 في الانضباط (-47.4 نقطة أساس)، وGPT-6 Luna في دقة المعايرة (0.045 ECE)، وTypeSafe Jev 1.14 في سرعة الاستجابة (577 مللي ثانية).',
+      'يقيّم معيار ScalpBench عشرة نماذج قرار تجارية عبر 720 خطوة تداول متسلسلة لمدة دقيقة واحدة على الذهب والفضة وبيتكوين وناسداك 100 مع جلسات معكوسة لكشف التحيز. يتصدر Gemini Decision 2 النماذج التجارية إجمالاً (87.2/100، +583.5 نقطة أساس) وفي دقة المعايرة (0.025 ECE)، ويتفوق Gemini Decision 1 في الانضباط (-47.4 نقطة أساس)، وTypeSafe Jev 1.14 في سرعة الاستجابة (577 مللي ثانية).',
     colModel: 'النموذج',
     colScore: 'النتيجة',
     colMaxLoss: 'أقصى تراجع',
@@ -1255,7 +1260,7 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     learnMoreMethod: 'कार्यप्रणाली →',
     homeClickHint: 'त्वरित 6-अक्षीय दृश्य के लिए किसी भी पंक्ति पर क्लिक करें',
     homeDirectAnswer:
-      'ScalpBench सोना, चांदी, बिटकॉइन और नैस्डैक-100 के 720 क्रमिक 1-मिनट निर्णयों पर 9 व्यावसायिक System One AI मॉडलों का परीक्षण करता है। व्यावसायिक मॉडलों में Liquid d1.2 Ultra शीर्ष पर है (78.9/100), Gemini Decision 1 जोखिम नियंत्रण में अग्रणी है (-47.4 bps), GPT-6 Luna कैलिब्रेशन में सर्वश्रेष्ठ है (0.045 ECE), और TypeSafe Jev 1.14 सबसे तेज़ है (577 ms)।',
+      'ScalpBench सोना, चांदी, बिटकॉइन और नैस्डैक-100 के 720 क्रमिक 1-मिनट निर्णयों पर 10 व्यावसायिक System One AI मॉडलों का परीक्षण करता है। व्यावसायिक मॉडलों में Gemini Decision 2 समग्र स्कोर (87.2/100, +583.5 bps) और कैलिब्रेशन (0.025 ECE) दोनों में शीर्ष पर है, Gemini Decision 1 जोखिम नियंत्रण में अग्रणी है (-47.4 bps), और TypeSafe Jev 1.14 सबसे तेज़ है (577 ms)।',
     colModel: 'मॉडल',
     colScore: 'स्कोर',
     colMaxLoss: 'अधिकतम हानि',

@@ -64,6 +64,15 @@ class ModelSpec:
 
 DECISION_MODELS: List[ModelSpec] = [
     ModelSpec(
+        id="google-gemini-decision-2",
+        display_name="Gemini Decision 2",
+        vendor="Google DeepMind",
+        family="decision_model",
+        provider="openrouter",
+        api_model="google/gemini-decision-2",
+        fallback_cost_per_1m_input=0.10,
+    ),
+    ModelSpec(
         id="google-gemini-decision-1",
         display_name="Gemini Decision 1",
         vendor="Google DeepMind",

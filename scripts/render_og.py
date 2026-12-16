@@ -276,7 +276,7 @@ def build_homepage_og_html(
 
 
 def build_model_og_html(
-    rank_idx: int,
+    rank_label: str,
     ovr: float,
     vals: list[float],
     median_vals: list[float],
@@ -434,7 +434,7 @@ def build_model_og_html(
         <h1>{nm}</h1>
         <div class="score-line">
           <span class="score-num">{ovr:.1f}</span>
-          <span class="rank-tag">#{rank_idx}</span>
+          <span class="rank-tag">{rank_label}</span>
         </div>
       </div>
 
@@ -529,10 +529,13 @@ def main() -> None:
         )
     )
 
-    for rank_idx, (ovr, vals, c) in enumerate(scored_all, 1):
+    ai_rank_map = {c["id"]: idx for idx, (_ovr, _vals, c) in enumerate(ai_only, 1)}
+
+    for _rank_idx, (ovr, vals, c) in enumerate(scored_all, 1):
+        rank_label = f"#{ai_rank_map[c['id']]}" if c["id"] in ai_rank_map else "REF"
         m_html_path = tmp_dir / f"model_{c['id']}.html"
         m_html_path.write_text(
-            build_model_og_html(rank_idx, ovr, vals, median_vals, c, logos_dir, fonts),
+            build_model_og_html(rank_label, ovr, vals, median_vals, c, logos_dir, fonts),
             encoding="utf-8",
         )
         jobs.append(
@@ -546,11 +549,6 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(render_one_card, jobs))
 
-    brain = Path("/Users/why/.gemini/antigravity/brain/12478c7d-a78e-429d-bd12-f4a1e4f18a56")
-    shutil.copyfile(pub_dir / "og-image.png", brain / "og_poster_preview.png")
-    shutil.copyfile(pub_dir / "og" / "models" / "google-gemini-decision-1.png", brain / "og_model_gemini_preview.png")
-    shutil.copyfile(pub_dir / "og" / "models" / "liquid-d1.2-ultra.png", brain / "og_model_liquid_preview.png")
-    shutil.copyfile(pub_dir / "og" / "models" / "openai-gpt-6-luna-decisions.png", brain / "og_model_openai_preview.png")
     print(f"[og] Rendered {len(jobs)} minimalist OG cards.")
 
 

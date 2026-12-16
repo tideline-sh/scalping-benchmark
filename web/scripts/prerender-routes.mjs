@@ -101,7 +101,7 @@ const rankedContenders = leaderboard.contenders
 
 const contenderMap = Object.fromEntries(rankedContenders.map((r) => [r.contender.id, r]));
 
-// Separate rank numbering for AI decision models (#1..#9) vs reference baselines
+// Separate rank numbering for AI decision models (#1..#N) vs reference baselines
 const decisionRanked = rankedContenders.filter((r) => r.contender.family === 'decision_model');
 
 function toCanonicalUrl(localizedPath) {
@@ -681,10 +681,10 @@ ${tableRows}
 
 ## Empirical Model Selection Takeaways
 
-- **Highest All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/) (\`liquid/d1.2-ultra-20261116\`) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
+- **Highest Overall Score, Net Return & Calibration (87.2):** [Gemini Decision 2](https://scalpbench.org/models/google-gemini-decision-2/) (\`google/gemini-decision-2-20261215\`) — Judgment 97 (+583.5 bps net across all 4 markets, +354.2 normal / +229.3 mirror), field-best Calibration 95 (ECE 0.025), Reflex 79 (705 ms P50), Restraint 72 (-146.6 bps drawdown), and Objectivity 79 (86.9% mirror symmetry).
+- **Runner-Up All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/) (\`liquid/d1.2-ultra-20261116\`) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
 - **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/) (\`google/gemini-decision-1-20261111\`) — Restraint 91, Objectivity 86; abstained through 99% of noisy chop/spike states, striking twice for +146.0 bps with only -47.4 bps drawdown.
-- **Strongest Raw Foresight / Signal Capture (68.5):** [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef/) (\`cloudflare/clef\`) — Judgment 97 (+476.4 bps net), traded off against overconfident probabilities (ECE 0.222) and higher inference cost ($0.45/1k).
-- **Most Honest Probability Calibration (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/) (\`openai/gpt-6-luna-decisions-20261006\`) — Calibration 90 (field-best ECE 0.045) and Objectivity 87 (91.6% mirror symmetry).
+- **Highest Commercial Mirror Symmetry (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/) (\`openai/gpt-6-luna-decisions-20261006\`) — Objectivity 87 (91.6% mirror symmetry) and Calibration 90 (ECE 0.045).
 - **Fastest System One Reflex (57.6):** [Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14/) (\`jev-1.14.0\`) — Reflex 85 (577 ms median API latency) with strong calibration (ECE 0.080).
 
 ## Head-to-Head Comparison Reports

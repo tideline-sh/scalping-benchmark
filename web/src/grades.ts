@@ -191,14 +191,16 @@ export function computeTraitProfile(
 }
 
 const MODEL_NOTES: Record<string, string> = {
+  'google-gemini-decision-2':
+    'Apex all-rounder — #1 net foresight (+583.5 bps, profitable in all 4 markets), field-best calibration (ECE 0.025), and controlled tail risk (-146.6 bps).',
   'liquid-d1.2-ultra':
     'All-round attacker — decisive signal judgment in both normal and inverted worlds, accepts moderate chop risk.',
   'cloudflare-clef':
-    'High-gain spearhead — strongest raw foresight (+476 bps), offset by overconfident odds and higher API cost.',
+    'High-gain spearhead — aggressive raw foresight (+476 bps), offset by overconfident odds and higher API cost.',
   'liquid-d1.3-ultra':
     'Steadier successor to d1.2 — sharper probability honesty and tighter sizing, exits big runs earlier.',
   'openai-gpt-6-luna-decisions':
-    'Most self-aware verifier (ECE 0.045) — elite restraint and zero directional bias, cautious on breakouts.',
+    'Disciplined low-bias verifier (ECE 0.045, 91.6% mirror symmetry) — elite restraint and zero directional bias, cautious on breakouts.',
   'google-gemini-decision-1':
     'Patient sniper — abstained through 99% of noisy states, striking twice with surgical accuracy and tiny loss.',
   'microsoft-decision-1.1':

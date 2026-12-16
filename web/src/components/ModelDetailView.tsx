@@ -45,6 +45,15 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
       .sort((a, b) => b.profile.overallScore - a.profile.overallScore);
   }, [data]);
 
+  const decisionRanked = useMemo(
+    () => rankedAll.filter((r) => r.contender.family === 'decision_model'),
+    [rankedAll]
+  );
+  const baselineRanked = useMemo(
+    () => rankedAll.filter((r) => r.contender.family === 'quant_baseline'),
+    [rankedAll]
+  );
+
   const currentIdx = useMemo(() => {
     const idx = rankedAll.findIndex((r) => r.contender.id === modelId);
     return idx >= 0 ? idx : 0;
@@ -54,6 +63,7 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
   const contender: ContenderEntry = entry.contender;
   const profile = entry.profile;
   const overall = contender.overall;
+  const aiRankIdx = decisionRanked.findIndex((r) => r.contender.id === contender.id);
 
   const defaultRivalId = useMemo(() => {
     const alt = rankedAll.find(
@@ -273,9 +283,14 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
               value={contender.id}
               onChange={(e) => onSelectModelPage(e.target.value)}
             >
-              {rankedAll.map((r, i) => (
+              {decisionRanked.map((r, i) => (
                 <option key={r.contender.id} value={r.contender.id}>
                   #{i + 1} {r.contender.display_name} ({r.profile.overallScore.toFixed(1)})
+                </option>
+              ))}
+              {baselineRanked.map((r) => (
+                <option key={r.contender.id} value={r.contender.id}>
+                  REF {r.contender.display_name} ({r.profile.overallScore.toFixed(1)})
                 </option>
               ))}
             </select>
@@ -344,7 +359,10 @@ export const ModelDetailView: React.FC<ModelDetailViewProps> = ({
             <div style={{ minWidth: 0 }}>
               <h1 style={{ fontSize: '1.28rem', margin: 0 }}>{contender.display_name}</h1>
               <span className="plate-meta">
-                {t.rankOf(currentIdx + 1, rankedAll.length)} · {contender.vendor} ·{' '}
+                {aiRankIdx >= 0
+                  ? t.rankOf(aiRankIdx + 1, decisionRanked.length)
+                  : t.badgeBaseline}{' '}
+                · {contender.vendor} ·{' '}
                 <code className="num" style={{ fontSize: '0.76rem' }}>
                   {contender.resolved_model}
                 </code>

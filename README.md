@@ -8,7 +8,7 @@ Live Workbench & Leaderboard: **[https://scalpbench.org](https://scalpbench.org)
 
 ## Overview
 
-Traditional autoregressive LLMs decode Chain-of-Thought prose token-by-token—incurring multi-second latency, output-token billing, and stochastic schema drift. **System One Decision Models** (such as Google DeepMind's `gemini-decision-1`, TypeSafe AI's `jev-1.14`, OpenAI's `gpt-6-luna-decisions`, Liquid AI's `d1.3-ultra`, Microsoft's `microsoft-decision-1.1`, Cloudflare `clef`, and Upstage `solar-decide`) evaluate structured context against closed, typed decision primitives (`choice`, `score`, `noul`) in a single forward pass with zero output tokens.
+Traditional autoregressive LLMs decode Chain-of-Thought prose token-by-token—incurring multi-second latency, output-token billing, and stochastic schema drift. **System One Decision Models** (such as Google DeepMind's `gemini-decision-2` & `gemini-decision-1`, TypeSafe AI's `jev-1.14`, OpenAI's `gpt-6-luna-decisions`, Liquid AI's `d1.3-ultra`, Microsoft's `microsoft-decision-1.1`, Cloudflare `clef`, and Upstage `solar-decide`) evaluate structured context against closed, typed decision primitives (`choice`, `score`, `noul`) in a single forward pass with zero output tokens.
 
 While existing static benchmarks (e.g., *JevBench*, *When2Call*) measure single-turn routing accuracy, **ScalpBench v1.0** evaluates System One models in a **closed-loop sequential environment**:
 
@@ -57,14 +57,14 @@ Populate `.env` with one or more provider keys:
 
 ### 2. Run the Closed-Loop Evaluation
 
-Because System One models emit zero output tokens, evaluating **all 9 commercial models across 720 sequential steps (6,480 decisions)** costs roughly **~$1.00 USD** in total. A built-in SHA-256 disk cache (`bench/cache/`) and real-time spend cap (`--max-spend-usd`) prevent duplicate billing:
+Because System One models emit zero output tokens, evaluating **all 10 commercial models across 720 sequential steps (7,200 decisions)** costs roughly **~$1.15 USD** in total. A built-in SHA-256 disk cache (`bench/cache/`) and real-time spend cap (`--max-spend-usd`) prevent duplicate billing:
 
 ```bash
 # Evaluate all registered Decision Models and Quant Baselines
 python3 -m scalpbench run --workers 12 --max-spend-usd 2.00
 
 # Or evaluate specific models only
-python3 -m scalpbench run --models google-gemini-decision-1 typesafe-jev-1.14
+python3 -m scalpbench run --models google-gemini-decision-2 google-gemini-decision-1 typesafe-jev-1.14
 
 # Export static JSON bundles for the web workbench
 python3 -m scalpbench export-web
@@ -93,11 +93,11 @@ npm run dev
 
 ### v1.0 Highlights (720 Closed-Loop Steps / Contender)
 
-- **Highest Commercial Overall Score (`78.9`):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra) (`+443.7 bps` net)
-- **Strongest Impulse Restraint (`74.4`):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1) (`-47.4 bps` max loss, `+146.0 bps` net)
-- **Highest Raw Net Return (`68.5`):** [Cloudflare Clef](https://scalpbench.org/models/cloudflare-clef) (`+476.4 bps` net)
-- **Best Probability Calibration (`67.9`):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions) (`0.045` ECE, `91.6%` mirror symmetry)
-- **Fastest System One Reflex (`57.6`):** [TypeSafe Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14) (`577 ms` P50 latency)
+- **Highest Commercial Overall Score, Raw Return & Calibration (`87.2`):** [Gemini Decision 2](https://scalpbench.org/models/google-gemini-decision-2/) (`+583.5 bps` net, `0.025` ECE, `705 ms` P50, `-146.6 bps` max loss)
+- **Runner-Up Commercial Overall Score (`78.9`):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/) (`+443.7 bps` net)
+- **Strongest Impulse Restraint (`74.4`):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/) (`-47.4 bps` max loss, `+146.0 bps` net)
+- **Highest Commercial Mirror Symmetry (`67.9`):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/) (`91.6%` mirror symmetry, `0.045` ECE)
+- **Fastest System One Reflex (`57.6`):** [TypeSafe Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14/) (`577 ms` P50 latency)
 
 Machine-readable endpoints: [`llms.txt`](https://scalpbench.org/llms.txt) · [`llms-full.txt`](https://scalpbench.org/llms-full.txt) · [`leaderboard.json`](https://scalpbench.org/data/leaderboard.json)
 
