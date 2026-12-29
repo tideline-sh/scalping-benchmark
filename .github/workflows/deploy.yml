@@ -37,6 +37,8 @@ jobs:
         env:
           VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
           VITE_GSC_VERIFICATION: ${{ vars.VITE_GSC_VERIFICATION }}
+          VITE_FENDIVE_PUBLISHABLE_KEY: ${{ secrets.FENDIVE_PUBLISHABLE_KEY || vars.VITE_FENDIVE_PUBLISHABLE_KEY }}
+          VITE_FENDIVE_BASE_URL: ${{ vars.VITE_FENDIVE_BASE_URL || vars.FENDIVE_BASE_URL }}
         run: npm run build
 
       - name: Setup Pages
