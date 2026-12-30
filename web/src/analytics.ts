@@ -36,16 +36,33 @@ export function resolveGaMeasurementId(): string {
   return '';
 }
 
+function isTrackableBrowser(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const host = window.location.hostname;
+  if (host !== 'scalpbench.org' && host !== 'www.scalpbench.org') return false;
+  const ua = navigator.userAgent || '';
+  if (
+    navigator.webdriver ||
+    /HeadlessChrome|Playwright|Puppeteer|Lighthouse/i.test(ua) ||
+    (window.outerWidth === 0 && window.outerHeight === 0)
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export function initAnalytics(): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (!isTrackableBrowser() || typeof document === 'undefined') return;
   const id = resolveGaMeasurementId();
   if (!id || initializedId === id) return;
   initializedId = id;
 
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer!.push(args);
+    // gtag.js requires the Arguments object (not a plain Array) pushed into dataLayer.
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
     };
     window.gtag('js', new Date());
     window.gtag('config', id, {
@@ -66,7 +83,7 @@ export function initAnalytics(): void {
 }
 
 export function trackPageView(path: string, title: string, locale: string): void {
-  if (typeof window === 'undefined') return;
+  if (!isTrackableBrowser()) return;
   const id = resolveGaMeasurementId();
   if (!id) return;
   initAnalytics();
@@ -88,7 +105,7 @@ export function trackEvent(
   eventName: string,
   params?: Record<string, string | number | boolean>
 ): void {
-  if (typeof window === 'undefined') return;
+  if (!isTrackableBrowser()) return;
   const id = resolveGaMeasurementId();
   if (!id) return;
   initAnalytics();

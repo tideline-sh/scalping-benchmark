@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://scalpbench.org/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -40,7 +40,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -192,7 +192,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -211,7 +211,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -249,7 +249,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -268,7 +268,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -287,7 +287,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -306,7 +306,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -325,7 +325,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -344,7 +344,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -363,7 +363,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -382,7 +382,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -401,7 +401,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -420,7 +420,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -439,7 +439,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -458,7 +458,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -477,7 +477,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -496,7 +496,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -515,7 +515,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -534,7 +534,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -553,7 +553,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -572,7 +572,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -591,7 +591,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -610,7 +610,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -629,7 +629,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -648,7 +648,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -667,7 +667,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -686,7 +686,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -705,7 +705,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -724,7 +724,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -743,7 +743,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -762,7 +762,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -781,7 +781,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -800,7 +800,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -819,7 +819,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -838,7 +838,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -857,7 +857,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -876,7 +876,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -895,7 +895,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -914,7 +914,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -933,7 +933,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -952,7 +952,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -971,7 +971,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -990,7 +990,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -1009,7 +1009,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -1028,7 +1028,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -1047,7 +1047,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -1066,7 +1066,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -1085,7 +1085,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -1104,7 +1104,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -1123,7 +1123,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -1142,7 +1142,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -1161,7 +1161,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -1180,7 +1180,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -1199,7 +1199,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -1218,7 +1218,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -1237,7 +1237,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -1256,7 +1256,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -1275,7 +1275,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -1294,7 +1294,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -1313,7 +1313,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -1332,7 +1332,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -1351,7 +1351,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -1370,7 +1370,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -1389,7 +1389,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -1408,7 +1408,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -1427,7 +1427,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -1446,7 +1446,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -1465,7 +1465,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -1484,7 +1484,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -1503,7 +1503,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -1522,7 +1522,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -1541,7 +1541,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -1560,7 +1560,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -1579,7 +1579,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -1598,7 +1598,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -1617,7 +1617,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -1636,7 +1636,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -1655,7 +1655,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -1674,7 +1674,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -1693,7 +1693,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -1712,7 +1712,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -1731,7 +1731,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -1750,7 +1750,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/zh-tw/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -1769,7 +1769,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -1788,7 +1788,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -1807,7 +1807,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -1826,7 +1826,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -1845,7 +1845,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -1864,7 +1864,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -1883,7 +1883,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -1902,7 +1902,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -1921,7 +1921,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -1940,7 +1940,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -1959,7 +1959,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -1978,7 +1978,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -1997,7 +1997,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -2016,7 +2016,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -2035,7 +2035,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -2054,7 +2054,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -2073,7 +2073,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -2092,7 +2092,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -2111,7 +2111,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -2130,7 +2130,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -2149,7 +2149,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -2168,7 +2168,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -2187,7 +2187,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -2206,7 +2206,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -2225,7 +2225,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -2244,7 +2244,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -2263,7 +2263,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -2282,7 +2282,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -2301,7 +2301,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -2320,7 +2320,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -2339,7 +2339,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ja/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -2358,7 +2358,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -2377,7 +2377,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -2396,7 +2396,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -2415,7 +2415,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -2434,7 +2434,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -2453,7 +2453,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -2472,7 +2472,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -2491,7 +2491,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -2510,7 +2510,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -2529,7 +2529,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -2548,7 +2548,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -2567,7 +2567,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -2586,7 +2586,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -2605,7 +2605,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -2624,7 +2624,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -2643,7 +2643,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -2662,7 +2662,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -2681,7 +2681,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -2700,7 +2700,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -2719,7 +2719,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -2738,7 +2738,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -2757,7 +2757,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -2776,7 +2776,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -2795,7 +2795,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -2814,7 +2814,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -2833,7 +2833,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -2852,7 +2852,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -2871,7 +2871,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -2890,7 +2890,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -2909,7 +2909,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -2928,7 +2928,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ko/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -2947,7 +2947,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -2966,7 +2966,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -2985,7 +2985,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -3004,7 +3004,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -3023,7 +3023,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -3042,7 +3042,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -3061,7 +3061,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -3080,7 +3080,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -3099,7 +3099,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -3118,7 +3118,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -3137,7 +3137,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -3156,7 +3156,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -3175,7 +3175,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -3194,7 +3194,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -3213,7 +3213,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -3232,7 +3232,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -3251,7 +3251,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -3270,7 +3270,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -3289,7 +3289,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -3308,7 +3308,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -3327,7 +3327,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -3346,7 +3346,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -3365,7 +3365,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -3384,7 +3384,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -3403,7 +3403,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -3422,7 +3422,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -3441,7 +3441,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -3460,7 +3460,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -3479,7 +3479,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -3498,7 +3498,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -3517,7 +3517,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/de/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -3536,7 +3536,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -3555,7 +3555,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -3574,7 +3574,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -3593,7 +3593,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -3612,7 +3612,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -3631,7 +3631,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -3650,7 +3650,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -3669,7 +3669,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -3688,7 +3688,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -3707,7 +3707,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -3726,7 +3726,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -3745,7 +3745,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -3764,7 +3764,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -3783,7 +3783,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -3802,7 +3802,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -3821,7 +3821,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -3840,7 +3840,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -3859,7 +3859,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -3878,7 +3878,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -3897,7 +3897,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -3916,7 +3916,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -3935,7 +3935,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -3954,7 +3954,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -3973,7 +3973,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -3992,7 +3992,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -4011,7 +4011,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -4030,7 +4030,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -4049,7 +4049,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -4068,7 +4068,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -4087,7 +4087,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -4106,7 +4106,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/fr/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -4125,7 +4125,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -4144,7 +4144,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -4163,7 +4163,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -4182,7 +4182,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -4201,7 +4201,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -4220,7 +4220,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -4239,7 +4239,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -4258,7 +4258,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -4277,7 +4277,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -4296,7 +4296,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -4315,7 +4315,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -4334,7 +4334,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -4353,7 +4353,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -4372,7 +4372,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -4391,7 +4391,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -4410,7 +4410,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -4429,7 +4429,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -4448,7 +4448,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -4467,7 +4467,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -4486,7 +4486,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -4505,7 +4505,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -4524,7 +4524,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -4543,7 +4543,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -4562,7 +4562,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -4581,7 +4581,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -4600,7 +4600,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -4619,7 +4619,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -4638,7 +4638,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -4657,7 +4657,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -4676,7 +4676,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -4695,7 +4695,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/es/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -4714,7 +4714,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -4733,7 +4733,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -4752,7 +4752,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -4771,7 +4771,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -4790,7 +4790,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -4809,7 +4809,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -4828,7 +4828,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -4847,7 +4847,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -4866,7 +4866,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -4885,7 +4885,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -4904,7 +4904,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -4923,7 +4923,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -4942,7 +4942,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -4961,7 +4961,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -4980,7 +4980,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -4999,7 +4999,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -5018,7 +5018,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -5037,7 +5037,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -5056,7 +5056,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -5075,7 +5075,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -5094,7 +5094,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -5113,7 +5113,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -5132,7 +5132,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -5151,7 +5151,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -5170,7 +5170,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -5189,7 +5189,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -5208,7 +5208,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -5227,7 +5227,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -5246,7 +5246,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -5265,7 +5265,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -5284,7 +5284,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/pt/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -5303,7 +5303,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -5322,7 +5322,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -5341,7 +5341,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -5360,7 +5360,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -5379,7 +5379,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -5398,7 +5398,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -5417,7 +5417,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -5436,7 +5436,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -5455,7 +5455,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -5474,7 +5474,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -5493,7 +5493,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -5512,7 +5512,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -5531,7 +5531,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -5550,7 +5550,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -5569,7 +5569,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -5588,7 +5588,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -5607,7 +5607,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -5626,7 +5626,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -5645,7 +5645,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -5664,7 +5664,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -5683,7 +5683,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -5702,7 +5702,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -5721,7 +5721,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -5740,7 +5740,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -5759,7 +5759,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -5778,7 +5778,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -5797,7 +5797,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -5816,7 +5816,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -5835,7 +5835,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -5854,7 +5854,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -5873,7 +5873,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ru/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -5892,7 +5892,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -5911,7 +5911,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -5930,7 +5930,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -5949,7 +5949,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -5968,7 +5968,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -5987,7 +5987,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -6006,7 +6006,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -6025,7 +6025,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -6044,7 +6044,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -6063,7 +6063,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -6082,7 +6082,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -6101,7 +6101,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -6120,7 +6120,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -6139,7 +6139,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -6158,7 +6158,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -6177,7 +6177,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -6196,7 +6196,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -6215,7 +6215,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -6234,7 +6234,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -6253,7 +6253,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -6272,7 +6272,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -6291,7 +6291,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -6310,7 +6310,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -6329,7 +6329,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -6348,7 +6348,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -6367,7 +6367,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -6386,7 +6386,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -6405,7 +6405,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -6424,7 +6424,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -6443,7 +6443,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -6462,7 +6462,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/ar/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -6481,7 +6481,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/" />
@@ -6500,7 +6500,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/replay/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/replay/" />
@@ -6519,7 +6519,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/matrix/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/matrix/" />
@@ -6538,7 +6538,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/methodology/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/methodology/" />
@@ -6557,7 +6557,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/baseline-donchian-atr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-donchian-atr/" />
@@ -6576,7 +6576,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/google-gemini-decision-2/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-2/" />
@@ -6595,7 +6595,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.2-ultra/" />
@@ -6614,7 +6614,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/google-gemini-decision-1/" />
@@ -6633,7 +6633,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/cloudflare-clef/" />
@@ -6652,7 +6652,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/openai-gpt-6-luna-decisions/" />
@@ -6671,7 +6671,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/liquid-d1.3-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/liquid-d1.3-ultra/" />
@@ -6690,7 +6690,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/baseline-ema-ribbon/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-ema-ribbon/" />
@@ -6709,7 +6709,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.14/" />
@@ -6728,7 +6728,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/microsoft-decision-1.1/" />
@@ -6747,7 +6747,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/typesafe-jev-1.13/" />
@@ -6766,7 +6766,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/upstage-solar-decide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/upstage-solar-decide/" />
@@ -6785,7 +6785,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/models/baseline-vwap-reversion/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/models/baseline-vwap-reversion/" />
@@ -6804,7 +6804,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-liquid-d1.2-ultra/" />
@@ -6823,7 +6823,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-2-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-google-gemini-decision-1/" />
@@ -6842,7 +6842,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-2-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-cloudflare-clef/" />
@@ -6861,7 +6861,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-2-vs-openai-gpt-6-luna-decisions/" />
@@ -6880,7 +6880,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-google-gemini-decision-1/" />
@@ -6899,7 +6899,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-openai-gpt-6-luna-decisions/" />
@@ -6918,7 +6918,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.3-ultra-vs-liquid-d1.2-ultra/" />
@@ -6937,7 +6937,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/liquid-d1.2-ultra-vs-cloudflare-clef/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-cloudflare-clef/" />
@@ -6956,7 +6956,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-typesafe-jev-1.14/" />
@@ -6975,7 +6975,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-typesafe-jev-1.14/" />
@@ -6994,7 +6994,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/google-gemini-decision-1-vs-microsoft-decision-1.1/" />
@@ -7013,7 +7013,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/openai-gpt-6-luna-decisions-vs-microsoft-decision-1.1/" />
@@ -7032,7 +7032,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/typesafe-jev-1.14-vs-typesafe-jev-1.13/" />
@@ -7051,7 +7051,7 @@
   </url>
   <url>
     <loc>https://scalpbench.org/hi/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.74</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://scalpbench.org/vs/liquid-d1.2-ultra-vs-openai-gpt-6-luna-decisions/" />
@@ -7070,13 +7070,13 @@
   </url>
   <url>
     <loc>https://scalpbench.org/llms.txt</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://scalpbench.org/llms-full.txt</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

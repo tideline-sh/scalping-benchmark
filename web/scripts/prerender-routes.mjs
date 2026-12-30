@@ -118,10 +118,7 @@ function buildAnalyticsAndGscHead() {
   if (GA_ID && /^G-[A-Z0-9]+$/i.test(GA_ID)) {
     tags.push(`<meta name="ga-measurement-id" content="${escapeHtml(GA_ID)}" />`);
     tags.push(
-      `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}"></script>`
-    );
-    tags.push(
-      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${escapeHtml(GA_ID)}',{send_page_view:false,anonymize_ip:true});</script>`
+      `<script>(function(){var h=location.hostname;if(h!=='scalpbench.org'&&h!=='www.scalpbench.org')return;var ua=navigator.userAgent||'';if(navigator.webdriver||/HeadlessChrome|Playwright|Puppeteer|Lighthouse/i.test(ua)||(window.outerWidth===0&&window.outerHeight===0))return;var p=location.pathname||'/';if(p!=='/'&&!p.endsWith('/')&&!/\\.(txt|json|xml|png|svg|ico|webmanifest)$/i.test(p)){history.replaceState(null,'',p+'/'+location.search+location.hash);}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}';document.head.appendChild(s);gtag('js',new Date());gtag('config','${escapeHtml(GA_ID)}',{send_page_view:false,anonymize_ip:true});})();</script>`
     );
   }
   return tags.join('\n    ');
@@ -408,6 +405,7 @@ function buildJsonLd(route) {
     });
     graph.push({
       '@type': 'BreadcrumbList',
+      name: 'Breadcrumbs',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.navLeaderboard, item: homeUrl },
         { '@type': 'ListItem', position: 2, name: c.display_name, item: route.canonical },
@@ -438,6 +436,7 @@ function buildJsonLd(route) {
     });
     graph.push({
       '@type': 'BreadcrumbList',
+      name: 'Breadcrumbs',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.navLeaderboard, item: homeUrl },
         { '@type': 'ListItem', position: 2, name: route.heading, item: route.canonical },
@@ -451,22 +450,21 @@ function buildJsonLd(route) {
       itemListOrder: 'https://schema.org/ItemListOrderDescending',
       itemListElement: itemListElements,
     });
-    graph.push({
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t.navLeaderboard, item: homeUrl },
-        ...(route.subPath !== '/'
-          ? [
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: route.heading,
-                item: route.canonical,
-              },
-            ]
-          : []),
-      ],
-    });
+    if (route.subPath !== '/') {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        name: 'Breadcrumbs',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t.navLeaderboard, item: homeUrl },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: route.heading,
+            item: route.canonical,
+          },
+        ],
+      });
+    }
   }
 
   if (Array.isArray(route.faqs) && route.faqs.length > 0) {
