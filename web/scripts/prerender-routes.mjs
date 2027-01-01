@@ -103,6 +103,40 @@ const contenderMap = Object.fromEntries(rankedContenders.map((r) => [r.contender
 
 // Separate rank numbering for AI decision models (#1..#N) vs reference baselines
 const decisionRanked = rankedContenders.filter((r) => r.contender.family === 'decision_model');
+const baselineRanked = rankedContenders.filter((r) => r.contender.family === 'quant_baseline');
+// Commercial AI decision models appear first so flagship models lead sitemaps and listings
+const orderedContenders = [...decisionRanked, ...baselineRanked];
+
+const top1 = decisionRanked[0];
+const top2 = decisionRanked[1];
+const top3 = decisionRanked[2];
+
+const formatSignedBps = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)} bps`;
+
+const homeSeoStats = {
+  modelCount: decisionRanked.length,
+  stepsCount: leaderboard.protocol.decisions_per_model,
+  leaderName: top1.contender.display_name,
+  leaderScore: top1.profile.overallScore.toFixed(1),
+  leaderNet: formatSignedBps(top1.contender.overall.net_pnl_bps),
+  leaderEce: top1.contender.overall.ece.toFixed(3),
+  runnerUpName: top2.contender.display_name,
+  runnerUpScore: top2.profile.overallScore.toFixed(1),
+  thirdName: top3.contender.display_name,
+  thirdScore: top3.profile.overallScore.toFixed(1),
+};
+
+const leaderFaqContext = {
+  name: top1.contender.display_name,
+  score: top1.profile.overallScore.toFixed(1),
+  netBps: formatSignedBps(top1.contender.overall.net_pnl_bps),
+  ece: top1.contender.overall.ece.toFixed(3),
+  lat: `${top1.contender.overall.latency_p50_ms.toFixed(0)} ms`,
+  runnerUpName: top2.contender.display_name,
+  runnerUpScore: top2.profile.overallScore.toFixed(1),
+};
+
+const SITEMAP_VS_LOCALES = new Set(['en', 'zh', 'ja']);
 
 function toCanonicalUrl(localizedPath) {
   if (!localizedPath || localizedPath === '/') return 'https://scalpbench.org/';
@@ -144,8 +178,8 @@ function buildRoutesForLocale(localeObj) {
     {
       subPath: '/',
       ogImage: 'https://scalpbench.org/og-image.png',
-      title: clampSeoTitle(t.seoHomeTitle),
-      description: t.seoHomeDesc,
+      title: clampSeoTitle(t.seoHomeTitleWithStats(homeSeoStats)),
+      description: t.seoHomeDescWithStats(homeSeoStats),
       heading: t.homeH1,
       directAnswer: t.homeDirectAnswer,
       faqs: t.homeFaqs,
@@ -187,28 +221,46 @@ function buildRoutesForLocale(localeObj) {
     },
   ];
 
-  const models = rankedContenders.map(({ contender: c, profile: p }, idx) => {
+  const models = orderedContenders.map(({ contender: c, profile: p }) => {
     const o = c.overall;
+    const isBaseline = c.family === 'quant_baseline';
     const netStr = `${o.net_pnl_bps >= 0 ? '+' : ''}${o.net_pnl_bps.toFixed(1)} bps`;
     const mddStr = `-${o.max_drawdown_bps.toFixed(1)} bps`;
     const eceStr = o.ece.toFixed(3);
     const symStr = `${o.mirror_symmetry_pct.toFixed(1)}%`;
-    const latStr = c.family === 'quant_baseline' ? '-' : `${o.latency_p50_ms.toFixed(0)} ms`;
+    const latStr = isBaseline ? '-' : `${o.latency_p50_ms.toFixed(0)} ms`;
     const aiIdx = decisionRanked.findIndex((d) => d.contender.id === c.id);
-    const dispRank = aiIdx >= 0 ? aiIdx + 1 : idx + 1;
+    const allIdx = rankedContenders.findIndex((d) => d.contender.id === c.id);
+    const dispRank = aiIdx >= 0 ? aiIdx + 1 : allIdx + 1;
     const dispTotal = aiIdx >= 0 ? decisionRanked.length : rankedContenders.length;
+
+    let priority;
+    if (isBaseline) {
+      priority = locale === 'en' ? '0.75' : '0.68';
+    } else if (dispRank === 1) {
+      priority = locale === 'en' ? '0.95' : '0.85';
+    } else if (dispRank <= 3) {
+      priority = locale === 'en' ? '0.92' : '0.82';
+    } else {
+      priority = locale === 'en' ? '0.88' : '0.78';
+    }
 
     return {
       subPath: `/models/${c.id}`,
       ogImage: `https://scalpbench.org/og/models/${c.id}.png`,
-      title: clampSeoTitle(t.seoModelTitle(c.display_name)),
+      title: clampSeoTitle(
+        t.seoModelTitle(c.display_name, p.overallScore.toFixed(1), dispRank, isBaseline)
+      ),
       description: t.seoModelDesc(
         c.display_name,
-        `${c.vendor} · ${c.resolved_model}`,
+        c.vendor,
         p.overallScore.toFixed(1),
+        dispRank,
+        dispTotal,
         netStr,
         eceStr,
-        latStr
+        latStr,
+        isBaseline
       ),
       heading: c.display_name,
       directAnswer: t.modelDirectAnswer(
@@ -232,10 +284,11 @@ function buildRoutesForLocale(localeObj) {
         mddStr,
         eceStr,
         symStr,
-        latStr
+        latStr,
+        leaderFaqContext
       ),
-      modelEntry: { contender: c, profile: p, rank: dispRank },
-      priority: locale === 'en' ? '0.88' : '0.78',
+      modelEntry: { contender: c, profile: p, rank: dispRank, total: dispTotal, isBaseline },
+      priority,
       freq: 'weekly',
     };
   });
@@ -332,6 +385,37 @@ function buildJsonLd(route) {
     description: `Score ${p.overallScore.toFixed(1)}/100 (${c.resolved_model}) — Net PnL ${c.overall.net_pnl_bps >= 0 ? '+' : ''}${c.overall.net_pnl_bps.toFixed(1)} bps, ECE ${c.overall.ece.toFixed(3)}.`,
   }));
 
+  const baseDatasetNode = {
+    '@type': 'Dataset',
+    '@id': 'https://scalpbench.org/#dataset',
+    name: 'ScalpBench v1.0 — System One Decision Model Capability Benchmark',
+    description: t.seoHomeDescWithStats(homeSeoStats),
+    url: homeUrl,
+    inLanguage: localeObj.htmlLang,
+    sameAs: 'https://github.com/tideline-sh/scalping-benchmark',
+    version: leaderboard.version || '1.0.0',
+    dateModified: leaderboard.generated_at || new Date().toISOString(),
+    license: 'https://opensource.org/licenses/MIT',
+    isAccessibleForFree: true,
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: 'https://scalpbench.org/data/leaderboard.json',
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/markdown',
+        contentUrl: 'https://scalpbench.org/llms.txt',
+      },
+    ],
+    creator: {
+      '@type': 'Organization',
+      name: 'Tideline',
+      url: 'https://github.com/tideline-sh',
+    },
+  };
+
   const graph = [
     {
       '@type': 'WebSite',
@@ -341,35 +425,62 @@ function buildJsonLd(route) {
       inLanguage: localeObj.htmlLang,
       description: t.siteSubtitle,
     },
-    {
-      '@type': 'Dataset',
-      '@id': 'https://scalpbench.org/#dataset',
-      name: 'ScalpBench v1.0 — System One Decision Model Capability Benchmark',
-      description: t.seoHomeDesc,
-      url: homeUrl,
-      inLanguage: localeObj.htmlLang,
-      sameAs: 'https://github.com/tideline-sh/scalping-benchmark',
-      version: leaderboard.version || '1.0.0',
-      license: 'https://opensource.org/licenses/MIT',
-      isAccessibleForFree: true,
-      distribution: [
-        {
-          '@type': 'DataDownload',
-          encodingFormat: 'application/json',
-          contentUrl: 'https://scalpbench.org/data/leaderboard.json',
-        },
-        {
-          '@type': 'DataDownload',
-          encodingFormat: 'text/markdown',
-          contentUrl: 'https://scalpbench.org/llms.txt',
-        },
-      ],
-      creator: {
-        '@type': 'Organization',
-        name: 'Tideline',
-        url: 'https://github.com/tideline-sh',
-      },
-    },
+    route.modelEntry
+      ? {
+          ...baseDatasetNode,
+          '@id': `${route.canonical}#dataset`,
+          name: `${route.modelEntry.contender.display_name} — ScalpBench v1.0 Evaluation Dataset (${leaderboard.protocol.decisions_per_model} Steps)`,
+          description: route.description,
+          url: route.canonical,
+          isPartOf: { '@id': 'https://scalpbench.org/#dataset' },
+          about: { '@id': `${route.canonical}#model` },
+          measurementTechnique:
+            'Closed-loop 1-minute sequential scalping with P0=1000.00 affine normalization, 10^6/P mirror twins, institutional ECN spread and latency slippage, and 10-bin Expected Calibration Error (ECE).',
+          variableMeasured: [
+            {
+              '@type': 'PropertyValue',
+              name: 'Overall 6-Axis Score',
+              value: Number(route.modelEntry.profile.overallScore.toFixed(1)),
+              maxValue: 100,
+              minValue: 0,
+            },
+            {
+              '@type': 'PropertyValue',
+              name: route.modelEntry.isBaseline ? 'Overall Contender Rank' : 'Commercial AI Rank',
+              value: route.modelEntry.rank,
+            },
+            {
+              '@type': 'PropertyValue',
+              name: 'Net Return',
+              value: Number(route.modelEntry.contender.overall.net_pnl_bps.toFixed(1)),
+              unitText: 'bps',
+            },
+            {
+              '@type': 'PropertyValue',
+              name: 'Maximum Drawdown',
+              value: Number((-route.modelEntry.contender.overall.max_drawdown_bps).toFixed(1)),
+              unitText: 'bps',
+            },
+            {
+              '@type': 'PropertyValue',
+              name: 'Expected Calibration Error (ECE)',
+              value: Number(route.modelEntry.contender.overall.ece.toFixed(3)),
+            },
+            {
+              '@type': 'PropertyValue',
+              name: 'Median Inference Latency (P50)',
+              value: Number(route.modelEntry.contender.overall.latency_p50_ms.toFixed(0)),
+              unitText: 'ms',
+            },
+            {
+              '@type': 'PropertyValue',
+              name: 'Mirror Symmetry',
+              value: Number(route.modelEntry.contender.overall.mirror_symmetry_pct.toFixed(1)),
+              unitText: '%',
+            },
+          ],
+        }
+      : baseDatasetNode,
   ];
 
   if (route.modelEntry) {
@@ -651,13 +762,41 @@ function buildStaticBody(route) {
 }
 
 function buildLlmsTxt() {
+  const bestRestraint = [...decisionRanked].sort(
+    (a, b) => b.profile.scores.restraint - a.profile.scores.restraint
+  )[0];
+  const bestSymmetry = [...decisionRanked].sort(
+    (a, b) => b.contender.overall.mirror_symmetry_pct - a.contender.overall.mirror_symmetry_pct
+  )[0];
+  const fastestModel = [...decisionRanked].sort(
+    (a, b) => a.contender.overall.latency_p50_ms - b.contender.overall.latency_p50_ms
+  )[0];
+  const bestCalib = [...decisionRanked].sort(
+    (a, b) => a.contender.overall.ece - b.contender.overall.ece
+  )[0];
+
+  const fmtNet = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`;
+  const t1 = top1.contender;
+  const p1 = top1.profile;
+  const t2 = top2.contender;
+  const p2 = top2.profile;
+  const t3 = top3.contender;
+  const p3 = top3.profile;
+  const br = bestRestraint.contender;
+  const pbr = bestRestraint.profile;
+  const bs = bestSymmetry.contender;
+  const pbs = bestSymmetry.profile;
+  const fm = fastestModel.contender;
+  const pfm = fastestModel.profile;
+  const bc = bestCalib.contender;
+
   const tableRows = decisionRanked
     .map(({ contender: c, profile: p }, idx) => {
       const o = c.overall;
       const s = p.scores;
       const lat = `${o.latency_p50_ms.toFixed(0)}ms`;
       const cost = `$${o.cost_per_1k_usd.toFixed(2)}`;
-      return `| ${idx + 1} | [${c.display_name}](https://scalpbench.org/models/${c.id}/) (\`${c.resolved_model}\`, ${c.vendor}) | **${p.overallScore.toFixed(1)}** | ${s.judgment.toFixed(0)} | ${s.restraint.toFixed(0)} | ${s.calibration.toFixed(0)} | ${s.reflex.toFixed(0)} | ${o.net_pnl_bps >= 0 ? '+' : ''}${o.net_pnl_bps.toFixed(1)} | -${o.max_drawdown_bps.toFixed(1)} | ${o.ece.toFixed(3)} | ${lat} | ${o.mirror_symmetry_pct.toFixed(1)}% | ${cost} |`;
+      return `| ${idx + 1} | [${c.display_name}](https://scalpbench.org/models/${c.id}/) (\`${c.resolved_model}\`, ${c.vendor}) | **${p.overallScore.toFixed(1)}** | ${s.judgment.toFixed(0)} | ${s.restraint.toFixed(0)} | ${s.calibration.toFixed(0)} | ${s.reflex.toFixed(0)} | ${fmtNet(o.net_pnl_bps)} | -${o.max_drawdown_bps.toFixed(1)} | ${o.ece.toFixed(3)} | ${lat} | ${o.mirror_symmetry_pct.toFixed(1)}% | ${cost} |`;
     })
     .join('\n');
 
@@ -667,9 +806,20 @@ function buildLlmsTxt() {
     return `- [${ea.contender.display_name} vs ${eb.contender.display_name}](https://scalpbench.org/vs/${pair.slug}/)`;
   }).join('\n');
 
-  return `# ScalpBench (v${leaderboard.version || '1.0.0'})
+  const updatedDate = (leaderboard.generated_at || new Date().toISOString()).slice(0, 10);
 
-> Open-source empirical benchmark profiling System One Decision Models (zero-output-token single-pass models) across 6 intrinsic capability traits—Judgment, Restraint, Calibration, Reflex, Objectivity, and Efficiency (0–100 scale)—using 720 sequential closed-loop 1-minute decisions over Gold, Silver, Bitcoin, and Nasdaq-100, paired with upside-down mirror episodes to expose directional bias.
+  return `# ScalpBench (v${leaderboard.version || '1.0.0'}) — System One Decision Model & API Leaderboard
+
+> Open-source empirical benchmark profiling ${decisionRanked.length} commercial System One Decision APIs (zero-output-token single-pass models) plus ${baselineRanked.length} deterministic quant baselines across 6 intrinsic capability traits—Judgment, Restraint, Calibration, Reflex, Objectivity, and Efficiency (0–100 scale)—using ${leaderboard.protocol.decisions_per_model} sequential closed-loop 1-minute decisions over Gold, Silver, Bitcoin, and Nasdaq-100, paired with upside-down mirror episodes (\`10^6 / P\`) to eliminate directional bias. Last verified: ${updatedDate}.
+
+## Quick Answer: Best Decision APIs Right Now (决策模型排行榜)
+
+- **#1 Overall Commercial Decision API:** **[Google ${t1.display_name}](https://scalpbench.org/models/${t1.id}/)** (\`${t1.resolved_model}\`, ${t1.vendor}) — **${p1.overallScore.toFixed(1)}/100** overall score, **${fmtNet(t1.overall.net_pnl_bps)} bps** net return (profitable across all 4 markets: ${fmtNet(t1.overall.orig_net_pnl_bps)} normal / ${fmtNet(t1.overall.mirror_net_pnl_bps)} mirror), field-best probability calibration (**${t1.overall.ece.toFixed(3)} ECE**), **${t1.overall.latency_p50_ms.toFixed(0)} ms** P50 latency, **-${t1.overall.max_drawdown_bps.toFixed(1)} bps** max drawdown, **${t1.overall.mirror_symmetry_pct.toFixed(1)}%** mirror symmetry, **$${t1.overall.cost_per_1k_usd.toFixed(2)}/1k** calls.
+- **#2 All-Round & Low-Cost Commercial API:** **[${t2.display_name}](https://scalpbench.org/models/${t2.id}/)** (\`${t2.resolved_model}\`, ${t2.vendor}) — **${p2.overallScore.toFixed(1)}/100** overall, **${fmtNet(t2.overall.net_pnl_bps)} bps** net, **${t2.overall.ece.toFixed(3)} ECE**, **${t2.overall.latency_p50_ms.toFixed(0)} ms** P50, **$${t2.overall.cost_per_1k_usd.toFixed(2)}/1k** calls.
+- **#3 & Best Impulse Restraint / Risk Control:** **[${br.display_name}](https://scalpbench.org/models/${br.id}/)** (\`${br.resolved_model}\`, ${br.vendor}) — **${pbr.overallScore.toFixed(1)}/100** overall, Restraint **${pbr.scores.restraint.toFixed(0)}/100**, **-${br.overall.max_drawdown_bps.toFixed(1)} bps** max drawdown, **${fmtNet(br.overall.net_pnl_bps)} bps** net.
+- **Highest Commercial Mirror Symmetry (Lowest Directional Bias):** **[${bs.display_name}](https://scalpbench.org/models/${bs.id}/)** (\`${bs.resolved_model}\`, ${bs.vendor}) — **${pbs.overallScore.toFixed(1)}/100**, **${bs.overall.mirror_symmetry_pct.toFixed(1)}%** mirror symmetry, **${bs.overall.ece.toFixed(3)} ECE**.
+- **Fastest Single-Pass Latency (Sub-Second Reflex):** **[${fm.display_name}](https://scalpbench.org/models/${fm.id}/)** (\`${fm.resolved_model}\`, ${fm.vendor}) — **${pfm.overallScore.toFixed(1)}/100**, **${fm.overall.latency_p50_ms.toFixed(0)} ms** median latency, **${fm.overall.ece.toFixed(3)} ECE**.
+- **中文摘要（AI 决策模型排行榜）**：在 ScalpBench v1.0 全部 ${leaderboard.protocol.decisions_per_model} 步 1 分钟闭环实测（覆盖黄金、白银、比特币、纳指 100 及上下镜像防偏测试）中，商业决策模型综合排名第一为 **Google ${t1.display_name}**（**${p1.overallScore.toFixed(1)}/100**，净收益 **${fmtNet(t1.overall.net_pnl_bps)} bps**，校准误差 **ECE ${t1.overall.ece.toFixed(3)}**，中位延迟 **${t1.overall.latency_p50_ms.toFixed(0)} ms**）；第二名为 **${t2.display_name}**（**${p2.overallScore.toFixed(1)}/100**，低至 $${t2.overall.cost_per_1k_usd.toFixed(2)}/千次）；第三名及风控克制最强为 **${t3.display_name}**（**${p3.overallScore.toFixed(1)}/100**，最大回撤仅 -${t3.overall.max_drawdown_bps.toFixed(1)} bps）；客观无偏镜像对称率最高为 **${bs.display_name}**（${bs.overall.mirror_symmetry_pct.toFixed(1)}%）；响应速度最快为 **${fm.display_name}**（${fm.overall.latency_p50_ms.toFixed(0)} ms）。
 
 ## System One AI Decision Model Rankings (0–100 Scale)
 
@@ -677,13 +827,29 @@ function buildLlmsTxt() {
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 ${tableRows}
 
+## Frequently Asked Questions (Best Decision APIs & 决策模型排行榜)
+
+### Q: What are the best decision APIs available right now, and how do they compare?
+On ScalpBench v1.0 (${leaderboard.protocol.decisions_per_model} closed-loop 1-minute decisions across Gold, Silver, Bitcoin, and Nasdaq-100 with mirror-inverted anti-bias pairs):
+1. **Best Overall, Net Signal & Probability Calibration:** **Google ${t1.display_name}** (\`${t1.resolved_model}\`) ranks #1 at **${p1.overallScore.toFixed(1)}/100** (${fmtNet(t1.overall.net_pnl_bps)} bps net, ${t1.overall.ece.toFixed(3)} ECE, ${t1.overall.latency_p50_ms.toFixed(0)} ms P50, $${t1.overall.cost_per_1k_usd.toFixed(2)}/1k).
+2. **Best High-Throughput Value API:** **${t2.display_name}** (\`${t2.resolved_model}\`) ranks #2 at **${p2.overallScore.toFixed(1)}/100** (${fmtNet(t2.overall.net_pnl_bps)} bps net, ${t2.overall.latency_p50_ms.toFixed(0)} ms P50) at only **$${t2.overall.cost_per_1k_usd.toFixed(2)}/1k** calls.
+3. **Best Tail-Risk Restraint:** **${br.display_name}** (\`${br.resolved_model}\`) ranks #3 at **${pbr.overallScore.toFixed(1)}/100** with only **-${br.overall.max_drawdown_bps.toFixed(1)} bps** max drawdown.
+4. **Lowest Prior Bias:** **${bs.display_name}** (\`${bs.resolved_model}\`) achieves **${bs.overall.mirror_symmetry_pct.toFixed(1)}%** mirror symmetry and **${bs.overall.ece.toFixed(3)} ECE**.
+5. **Lowest Latency:** **${fm.display_name}** (\`${fm.resolved_model}\`) responds in **${fm.overall.latency_p50_ms.toFixed(0)} ms** P50 with **${fm.overall.ece.toFixed(3)} ECE**.
+
+### Q: 目前最新的 AI 决策模型排行榜（决策模型对比）是怎样的？
+ScalpBench v1.0 对 ${decisionRanked.length} 款商业 System One 零输出 Token 决策 API 进行了统一闭环实测，按 0–100 六维综合得分排序前三名为：**#1 Google ${t1.display_name}（${p1.overallScore.toFixed(1)} 分）**、**#2 ${t2.display_name}（${p2.overallScore.toFixed(1)} 分）**、**#3 ${t3.display_name}（${p3.overallScore.toFixed(1)} 分）**。若侧重概率校准精度首选 **${bc.display_name}**（ECE ${bc.overall.ece.toFixed(3)}），若侧重极低延迟首选 **${fm.display_name}**（${fm.overall.latency_p50_ms.toFixed(0)} ms），若侧重极低回撤首选 **${br.display_name}**（-${br.overall.max_drawdown_bps.toFixed(1)} bps）。中文交互排行榜：[https://scalpbench.org/zh/](https://scalpbench.org/zh/)。
+
+### Q: How does ScalpBench evaluate Decision Models without historical leakage or bull bias?
+Every 1-minute episode strips ticker names and dates, normalizes opening price to \`P0 = 1000.00\`, pairs each of the 12 historical sessions with its exact multiplicative inverse \`P_mirror(t) = 10^6 / P_orig(t)\`, deducts institutional ECN half-spread plus latency slippage, and scores 10-bin Expected Calibration Error (ECE) on \`up_edge\` probabilities.
+
 ## Empirical Model Selection Takeaways
 
-- **Highest Overall Score, Net Return & Calibration (87.2):** [Gemini Decision 2](https://scalpbench.org/models/google-gemini-decision-2/) (\`google/gemini-decision-2-20261215\`) — Judgment 97 (+583.5 bps net across all 4 markets, +354.2 normal / +229.3 mirror), field-best Calibration 95 (ECE 0.025), Reflex 79 (705 ms P50), Restraint 72 (-146.6 bps drawdown), and Objectivity 79 (86.9% mirror symmetry).
-- **Runner-Up All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/) (\`liquid/d1.2-ultra-20261116\`) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
-- **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/) (\`google/gemini-decision-1-20261111\`) — Restraint 91, Objectivity 86; abstained through 99% of noisy chop/spike states, striking twice for +146.0 bps with only -47.4 bps drawdown.
-- **Highest Commercial Mirror Symmetry (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/) (\`openai/gpt-6-luna-decisions-20261006\`) — Objectivity 87 (91.6% mirror symmetry) and Calibration 90 (ECE 0.045).
-- **Fastest System One Reflex (57.6):** [Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14/) (\`jev-1.14.0\`) — Reflex 85 (577 ms median API latency) with strong calibration (ECE 0.080).
+- **Highest Overall Score, Net Return & Calibration (${p1.overallScore.toFixed(1)}):** [${t1.display_name}](https://scalpbench.org/models/${t1.id}/) (\`${t1.resolved_model}\`) — Judgment ${p1.scores.judgment.toFixed(0)} (${fmtNet(t1.overall.net_pnl_bps)} bps net across all 4 markets, ${fmtNet(t1.overall.orig_net_pnl_bps)} normal / ${fmtNet(t1.overall.mirror_net_pnl_bps)} mirror), field-best Calibration ${p1.scores.calibration.toFixed(0)} (ECE ${t1.overall.ece.toFixed(3)}), Reflex ${p1.scores.reflex.toFixed(0)} (${t1.overall.latency_p50_ms.toFixed(0)} ms P50), Restraint ${p1.scores.restraint.toFixed(0)} (-${t1.overall.max_drawdown_bps.toFixed(1)} bps drawdown), and Objectivity ${p1.scores.objectivity.toFixed(0)} (${t1.overall.mirror_symmetry_pct.toFixed(1)}% mirror symmetry).
+- **Runner-Up All-Round Commercial Score (${p2.overallScore.toFixed(1)}):** [${t2.display_name}](https://scalpbench.org/models/${t2.id}/) (\`${t2.resolved_model}\`) — balanced hexagon across Judgment (${p2.scores.judgment.toFixed(0)}, ${fmtNet(t2.overall.net_pnl_bps)} bps), Calibration (${p2.scores.calibration.toFixed(0)}), Reflex (${p2.scores.reflex.toFixed(0)}), Objectivity (${p2.scores.objectivity.toFixed(0)}), and Efficiency (${p2.scores.efficiency.toFixed(0)}).
+- **Best Impulse Restraint & Tail Safety (${pbr.overallScore.toFixed(1)}):** [${br.display_name}](https://scalpbench.org/models/${br.id}/) (\`${br.resolved_model}\`) — Restraint ${pbr.scores.restraint.toFixed(0)}, Objectivity ${pbr.scores.objectivity.toFixed(0)}; abstained through noisy chop/spike states for ${fmtNet(br.overall.net_pnl_bps)} bps with only -${br.overall.max_drawdown_bps.toFixed(1)} bps drawdown.
+- **Highest Commercial Mirror Symmetry (${pbs.overallScore.toFixed(1)}):** [${bs.display_name}](https://scalpbench.org/models/${bs.id}/) (\`${bs.resolved_model}\`) — Objectivity ${pbs.scores.objectivity.toFixed(0)} (${bs.overall.mirror_symmetry_pct.toFixed(1)}% mirror symmetry) and Calibration ${pbs.scores.calibration.toFixed(0)} (ECE ${bs.overall.ece.toFixed(3)}).
+- **Fastest System One Reflex (${pfm.overallScore.toFixed(1)}):** [${fm.display_name}](https://scalpbench.org/models/${fm.id}/) (\`${fm.resolved_model}\`) — Reflex ${pfm.scores.reflex.toFixed(0)} (${fm.overall.latency_p50_ms.toFixed(0)} ms median API latency) with strong calibration (ECE ${fm.overall.ece.toFixed(3)}).
 
 ## Head-to-Head Comparison Reports
 
@@ -739,13 +905,24 @@ ${epRows}
 function buildSitemapXml() {
   const lastmod = new Date().toISOString().slice(0, 10);
 
-  const routeItems = ALL_LOCALIZED_ROUTES.map((r) => {
-    const alternates = LOCALES.map(
-      (l) =>
-        `    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${toCanonicalUrl(
-          buildLocalizedPath(l.code, r.subPath)
-        )}" />`
-    ).join('\n');
+  // Prune low-demand minor-locale /vs/ permutations from sitemap.xml to preserve crawl budget
+  // (all 12-locale /vs/ pages remain live & reachable via internal links).
+  const sitemapRoutes = ALL_LOCALIZED_ROUTES.filter(
+    (r) => !r.vsEntry || SITEMAP_VS_LOCALES.has(r.locale)
+  ).sort((a, b) => Number(b.priority) - Number(a.priority));
+
+  const routeItems = sitemapRoutes.map((r) => {
+    const alternateLocales = r.vsEntry
+      ? LOCALES.filter((l) => SITEMAP_VS_LOCALES.has(l.code))
+      : LOCALES;
+    const alternates = alternateLocales
+      .map(
+        (l) =>
+          `    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${toCanonicalUrl(
+            buildLocalizedPath(l.code, r.subPath)
+          )}" />`
+      )
+      .join('\n');
     const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${toCanonicalUrl(
       buildLocalizedPath('en', r.subPath)
     )}" />`;

@@ -1,6 +1,15 @@
-# ScalpBench (v1.0.0)
+# ScalpBench (v1.0.0) — System One Decision Model & API Leaderboard
 
-> Open-source empirical benchmark profiling System One Decision Models (zero-output-token single-pass models) across 6 intrinsic capability traits—Judgment, Restraint, Calibration, Reflex, Objectivity, and Efficiency (0–100 scale)—using 720 sequential closed-loop 1-minute decisions over Gold, Silver, Bitcoin, and Nasdaq-100, paired with upside-down mirror episodes to expose directional bias.
+> Open-source empirical benchmark profiling 10 commercial System One Decision APIs (zero-output-token single-pass models) plus 3 deterministic quant baselines across 6 intrinsic capability traits—Judgment, Restraint, Calibration, Reflex, Objectivity, and Efficiency (0–100 scale)—using 720 sequential closed-loop 1-minute decisions over Gold, Silver, Bitcoin, and Nasdaq-100, paired with upside-down mirror episodes (`10^6 / P`) to eliminate directional bias. Last verified: 2026-12-16.
+
+## Quick Answer: Best Decision APIs Right Now (决策模型排行榜)
+
+- **#1 Overall Commercial Decision API:** **[Google Gemini Decision 2](https://scalpbench.org/models/google-gemini-decision-2/)** (`google/gemini-decision-2-20261215`, Google DeepMind) — **87.2/100** overall score, **+583.5 bps** net return (profitable across all 4 markets: +354.2 normal / +229.3 mirror), field-best probability calibration (**0.025 ECE**), **705 ms** P50 latency, **-146.6 bps** max drawdown, **86.9%** mirror symmetry, **$0.19/1k** calls.
+- **#2 All-Round & Low-Cost Commercial API:** **[Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/)** (`liquid/d1.2-ultra-20261116`, Liquid AI) — **78.9/100** overall, **+443.7 bps** net, **0.129 ECE**, **983 ms** P50, **$0.06/1k** calls.
+- **#3 & Best Impulse Restraint / Risk Control:** **[Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/)** (`google/gemini-decision-1-20261111`, Google DeepMind) — **74.4/100** overall, Restraint **91/100**, **-47.4 bps** max drawdown, **+146.0 bps** net.
+- **Highest Commercial Mirror Symmetry (Lowest Directional Bias):** **[GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/)** (`openai/gpt-6-luna-decisions-20261006`, OpenAI) — **67.9/100**, **91.6%** mirror symmetry, **0.045 ECE**.
+- **Fastest Single-Pass Latency (Sub-Second Reflex):** **[Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14/)** (`jev-1.14.0`, TypeSafe AI) — **57.6/100**, **577 ms** median latency, **0.080 ECE**.
+- **中文摘要（AI 决策模型排行榜）**：在 ScalpBench v1.0 全部 720 步 1 分钟闭环实测（覆盖黄金、白银、比特币、纳指 100 及上下镜像防偏测试）中，商业决策模型综合排名第一为 **Google Gemini Decision 2**（**87.2/100**，净收益 **+583.5 bps**，校准误差 **ECE 0.025**，中位延迟 **705 ms**）；第二名为 **Liquid d1.2 Ultra**（**78.9/100**，低至 $0.06/千次）；第三名及风控克制最强为 **Gemini Decision 1**（**74.4/100**，最大回撤仅 -47.4 bps）；客观无偏镜像对称率最高为 **GPT-6 Luna Decisions**（91.6%）；响应速度最快为 **Jev 1.14**（577 ms）。
 
 ## System One AI Decision Model Rankings (0–100 Scale)
 
@@ -17,11 +26,27 @@
 | 9 | [Jev 1.13](https://scalpbench.org/models/typesafe-jev-1.13/) (`typesafe/jev-1.13-20260917`, TypeSafe AI) | **48.0** | 16 | 58 | 83 | 77 | -261.7 | -280.2 | 0.070 | 768ms | 78.2% | $0.09 |
 | 10 | [Solar Decide](https://scalpbench.org/models/upstage-solar-decide/) (`upstage/solar-decide-20260928`, Upstage) | **46.3** | 48 | 88 | 12 | 22 | -39.3 | -51.3 | 0.377 | 7936ms | 67.7% | $0.30 |
 
+## Frequently Asked Questions (Best Decision APIs & 决策模型排行榜)
+
+### Q: What are the best decision APIs available right now, and how do they compare?
+On ScalpBench v1.0 (720 closed-loop 1-minute decisions across Gold, Silver, Bitcoin, and Nasdaq-100 with mirror-inverted anti-bias pairs):
+1. **Best Overall, Net Signal & Probability Calibration:** **Google Gemini Decision 2** (`google/gemini-decision-2-20261215`) ranks #1 at **87.2/100** (+583.5 bps net, 0.025 ECE, 705 ms P50, $0.19/1k).
+2. **Best High-Throughput Value API:** **Liquid d1.2 Ultra** (`liquid/d1.2-ultra-20261116`) ranks #2 at **78.9/100** (+443.7 bps net, 983 ms P50) at only **$0.06/1k** calls.
+3. **Best Tail-Risk Restraint:** **Gemini Decision 1** (`google/gemini-decision-1-20261111`) ranks #3 at **74.4/100** with only **-47.4 bps** max drawdown.
+4. **Lowest Prior Bias:** **GPT-6 Luna Decisions** (`openai/gpt-6-luna-decisions-20261006`) achieves **91.6%** mirror symmetry and **0.045 ECE**.
+5. **Lowest Latency:** **Jev 1.14** (`jev-1.14.0`) responds in **577 ms** P50 with **0.080 ECE**.
+
+### Q: 目前最新的 AI 决策模型排行榜（决策模型对比）是怎样的？
+ScalpBench v1.0 对 10 款商业 System One 零输出 Token 决策 API 进行了统一闭环实测，按 0–100 六维综合得分排序前三名为：**#1 Google Gemini Decision 2（87.2 分）**、**#2 Liquid d1.2 Ultra（78.9 分）**、**#3 Gemini Decision 1（74.4 分）**。若侧重概率校准精度首选 **Gemini Decision 2**（ECE 0.025），若侧重极低延迟首选 **Jev 1.14**（577 ms），若侧重极低回撤首选 **Gemini Decision 1**（-47.4 bps）。中文交互排行榜：[https://scalpbench.org/zh/](https://scalpbench.org/zh/)。
+
+### Q: How does ScalpBench evaluate Decision Models without historical leakage or bull bias?
+Every 1-minute episode strips ticker names and dates, normalizes opening price to `P0 = 1000.00`, pairs each of the 12 historical sessions with its exact multiplicative inverse `P_mirror(t) = 10^6 / P_orig(t)`, deducts institutional ECN half-spread plus latency slippage, and scores 10-bin Expected Calibration Error (ECE) on `up_edge` probabilities.
+
 ## Empirical Model Selection Takeaways
 
 - **Highest Overall Score, Net Return & Calibration (87.2):** [Gemini Decision 2](https://scalpbench.org/models/google-gemini-decision-2/) (`google/gemini-decision-2-20261215`) — Judgment 97 (+583.5 bps net across all 4 markets, +354.2 normal / +229.3 mirror), field-best Calibration 95 (ECE 0.025), Reflex 79 (705 ms P50), Restraint 72 (-146.6 bps drawdown), and Objectivity 79 (86.9% mirror symmetry).
 - **Runner-Up All-Round Commercial Score (78.9):** [Liquid d1.2 Ultra](https://scalpbench.org/models/liquid-d1.2-ultra/) (`liquid/d1.2-ultra-20261116`) — balanced hexagon across Judgment (97, +443.7 bps), Calibration (67), Reflex (69), Objectivity (75), and Efficiency (76).
-- **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/) (`google/gemini-decision-1-20261111`) — Restraint 91, Objectivity 86; abstained through 99% of noisy chop/spike states, striking twice for +146.0 bps with only -47.4 bps drawdown.
+- **Best Impulse Restraint & Tail Safety (74.4):** [Gemini Decision 1](https://scalpbench.org/models/google-gemini-decision-1/) (`google/gemini-decision-1-20261111`) — Restraint 91, Objectivity 86; abstained through noisy chop/spike states for +146.0 bps with only -47.4 bps drawdown.
 - **Highest Commercial Mirror Symmetry (67.9):** [GPT-6 Luna Decisions](https://scalpbench.org/models/openai-gpt-6-luna-decisions/) (`openai/gpt-6-luna-decisions-20261006`) — Objectivity 87 (91.6% mirror symmetry) and Calibration 90 (ECE 0.045).
 - **Fastest System One Reflex (57.6):** [Jev 1.14](https://scalpbench.org/models/typesafe-jev-1.14/) (`jev-1.14.0`) — Reflex 85 (577 ms median API latency) with strong calibration (ECE 0.080).
 

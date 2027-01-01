@@ -211,6 +211,29 @@ export function clampSeoTitle(raw: string): string {
   return `${clean.slice(0, 57).trim()}…`;
 }
 
+export interface HomeSeoStats {
+  modelCount: number;
+  stepsCount: number;
+  leaderName: string;
+  leaderScore: string;
+  leaderNet: string;
+  leaderEce: string;
+  runnerUpName: string;
+  runnerUpScore: string;
+  thirdName: string;
+  thirdScore: string;
+}
+
+export interface ModelFaqLeaderContext {
+  name: string;
+  score: string;
+  netBps: string;
+  ece: string;
+  lat: string;
+  runnerUpName: string;
+  runnerUpScore: string;
+}
+
 export interface UiStrings {
   siteSubtitle: string;
   inspectReplayCta: string;
@@ -313,14 +336,26 @@ export interface UiStrings {
   footerDisclaimer: string;
   seoHomeTitle: string;
   seoHomeDesc: string;
+  seoHomeTitleWithStats: (stats: HomeSeoStats) => string;
+  seoHomeDescWithStats: (stats: HomeSeoStats) => string;
   seoReplayTitle: string;
   seoReplayDesc: string;
   seoMatrixTitle: string;
   seoMatrixDesc: string;
   seoMethodTitle: string;
   seoMethodDesc: string;
-  seoModelTitle: (modelName: string) => string;
-  seoModelDesc: (modelName: string, vendor: string, score: string, netBps: string, ece: string, lat: string) => string;
+  seoModelTitle: (modelName: string, score: string, rank: number, isBaseline?: boolean) => string;
+  seoModelDesc: (
+    modelName: string,
+    vendor: string,
+    score: string,
+    rank: number,
+    total: number,
+    netBps: string,
+    ece: string,
+    lat: string,
+    isBaseline?: boolean
+  ) => string;
   modelDirectAnswer: (modelName: string, vendor: string, rank: number, total: number, score: string, netBps: string, mddBps: string, ece: string, lat: string) => string;
   homeFaqs: Array<{ q: string; a: string }>;
   modelFaqs: (
@@ -333,7 +368,8 @@ export interface UiStrings {
     mddBps: string,
     ece: string,
     symPct: string,
-    lat: string
+    lat: string,
+    leader?: ModelFaqLeaderContext
   ) => Array<{ q: string; a: string }>;
 }
 
@@ -446,6 +482,9 @@ const EN_STRINGS: UiStrings = {
   seoHomeTitle: 'ScalpBench — AI Decision Model Benchmark',
   seoHomeDesc:
     'Empirical benchmark evaluating System One AI decision models (Gemini Decision 2, Liquid d1.2, Gemini Decision 1, GPT-6 Luna, TypeSafe Jev 1.14) across 720 real-time 1m steps.',
+  seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) AI Benchmark`,
+  seoHomeDescWithStats: (s) =>
+    `Live ranking of ${s.modelCount} System One AI decision APIs across ${s.stepsCount} closed-loop 1m steps: #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore}).`,
   seoReplayTitle: '1-Minute AI Decision Replay | ScalpBench',
   seoReplayDesc:
     'Inspect bar-by-bar 1-minute candlesticks, action probabilities, and net PnL comparing System One AI decision models head-to-head.',
@@ -455,13 +494,23 @@ const EN_STRINGS: UiStrings = {
   seoMethodTitle: 'Methodology & Open-Source CLI | ScalpBench',
   seoMethodDesc:
     'Technical specification of ScalpBench v1.0: zero-output-token System One primitives, P0=1000 price normalization, mirror anti-bias twins, and CLI.',
-  seoModelTitle: (m) =>
-    m.length <= 22 ? `${m} Benchmark & Scores | ScalpBench` : `${m} Benchmark | ScalpBench`,
-  seoModelDesc: (m, v, sc, net, ece, lat) =>
-    `${m} (${v}) scores ${sc}/100 on ScalpBench across 720 closed-loop steps: Net Return ${net}, Calibration ECE ${ece}, Median Latency ${lat}.`,
+  seoModelTitle: (m, sc, r, isBaseline) =>
+    isBaseline
+      ? `${m} (${sc}/100) | ScalpBench`
+      : m.length <= 18
+        ? `${m}: #${r} (${sc}/100) Score | ScalpBench`
+        : `${m}: #${r} (${sc}/100) | ScalpBench`,
+  seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+    isBaseline
+      ? `Quant baseline ${m} (${v}) scores ${sc}/100 on ScalpBench across 720 closed-loop 1m steps: Net Return ${net}, Calibration ECE ${ece}.`
+      : `Ranked #${r} of ${t} AI decision models (${sc}/100): ${m} (${v}) posts ${net} net return, ${ece} calibration ECE, and ${lat} median latency across 720 1m steps.`,
   modelDirectAnswer: (m, v, r, t, sc, net, mdd, ece, lat) =>
     `${m} by ${v} ranks #${r} of ${t} contenders on ScalpBench with an overall 6-axis capability score of ${sc}/100 across 720 sequential 1-minute decisions. In live closed-loop evaluation with spread and slippage friction, it recorded ${net} net return, ${mdd} max loss, ${ece} calibration error (ECE), and ${lat} median response latency.`,
   homeFaqs: [
+    {
+      q: 'What are the best decision APIs available right now, and how do they compare?',
+      a: 'On ScalpBench v1.0 (720 closed-loop 1-minute steps across Gold, Silver, Bitcoin, and Nasdaq-100), Google Gemini Decision 2 ranks #1 among commercial Decision APIs (87.2/100, +583.5 bps net, 0.025 ECE, 705 ms P50, $0.19/1k). Liquid d1.2 Ultra ranks #2 (78.9/100, +443.7 bps, $0.06/1k), Google Gemini Decision 1 ranks #3 (74.4/100, best impulse restraint at -47.4 bps max drawdown), Cloudflare Clef ranks #4 (68.5/100, +476.4 bps), OpenAI GPT-6 Luna Decisions ranks #5 (67.9/100, 91.6% mirror symmetry, 0.045 ECE), and TypeSafe Jev 1.14 leads speed (577 ms median latency).',
+    },
     {
       q: 'What is a System One Decision Model?',
       a: 'Unlike autoregressive LLMs that generate chain-of-thought text tokens over multiple seconds, System One Decision Models evaluate structured context against closed typed questions (choice, score, binary probability) in a single forward pass with sub-second latency and calibrated probabilities.',
@@ -475,16 +524,32 @@ const EN_STRINGS: UiStrings = {
       a: 'Every 1-minute market episode strips ticker symbols and timestamps, scales opening active prices to P0 = 1000.00, and pairs each of the 12 historical episodes with its exact multiplicative inverse P_mirror(t) = 10^6 / P_orig(t) so unconditional long bias cancels out.',
     },
   ],
-  modelFaqs: (m, v, r, t, sc, net, mdd, ece, sym, lat) => [
-    {
-      q: `How does ${m} perform on ScalpBench v1.0?`,
-      a: `Across 720 sequential 1-minute market decisions over Gold, Silver, Bitcoin, and Nasdaq-100, ${m} (${v}) ranks #${r} of ${t} contenders with an overall 6-axis score of ${sc}/100, ${net} net return after spread friction, and ${mdd} maximum drawdown.`,
-    },
-    {
-      q: `What are ${m}'s calibration accuracy and inference speed?`,
-      a: `${m} records ${ece} Expected Calibration Error (ECE), ${sym} mirror-inversion symmetry across upside-down episodes, and ${lat} median single-pass response latency.`,
-    },
-  ],
+  modelFaqs: (m, v, r, t, sc, net, mdd, ece, sym, lat, leader) => {
+    const base = [
+      {
+        q: `How does ${m} perform on ScalpBench v1.0?`,
+        a: `Across 720 sequential 1-minute market decisions over Gold, Silver, Bitcoin, and Nasdaq-100, ${m} (${v}) ranks #${r} of ${t} contenders with an overall 6-axis score of ${sc}/100, ${net} net return after spread friction, and ${mdd} maximum drawdown.`,
+      },
+      {
+        q: `What are ${m}'s calibration accuracy and inference speed?`,
+        a: `${m} records ${ece} Expected Calibration Error (ECE), ${sym} mirror-inversion symmetry across upside-down episodes, and ${lat} median single-pass response latency.`,
+      },
+    ];
+    if (leader) {
+      if (m === leader.name) {
+        base.push({
+          q: `How does ${m} compare to other commercial Decision APIs right now?`,
+          a: `${m} holds the #1 commercial AI rank on ScalpBench v1.0 (${sc}/100, ${net} net, ${ece} ECE, ${lat} P50), leading runner-up ${leader.runnerUpName} (${leader.runnerUpScore}/100) across overall capability and probability calibration.`,
+        });
+      } else {
+        base.push({
+          q: `How does ${m} compare to #1 ranked ${leader.name}?`,
+          a: `${m} scores ${sc}/100 (${net} net, ${ece} ECE, ${lat} P50) versus #1 commercial Decision API ${leader.name} at ${leader.score}/100 (${leader.netBps} net, ${leader.ece} ECE, ${leader.lat} P50) on identical 720-step closed-loop episodes.`,
+        });
+      }
+    }
+    return base;
+  },
 };
 
 export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
@@ -599,41 +664,63 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — AI 决策模型评测基准与排行榜',
     seoHomeDesc:
       '基于 720 步 1 分钟真实行情与镜像反转测试，全面评估 Gemini Decision 2、Liquid d1.2、Gemini Decision 1、GPT-6 Luna、Jev 1.14 等 System One 决策模型。',
+    seoHomeTitleWithStats: (s) => `ScalpBench — 决策模型排行榜（#1 ${s.leaderName} ${s.leaderScore}）`,
+    seoHomeDescWithStats: (s) =>
+      `${s.modelCount} 款 System One AI 决策模型 ${s.stepsCount} 步 1 分钟闭环实时排行榜：#1 ${s.leaderName}（${s.leaderScore}/100，${s.leaderNet}，ECE ${s.leaderEce}）、#2 ${s.runnerUpName}（${s.runnerUpScore}）、#3 ${s.thirdName}（${s.thirdScore}）。`,
     seoReplayTitle: '1 分钟 AI 决策逐帧回放 | ScalpBench',
     seoReplayDesc: '逐根 K 线对比各大 System One 决策模型的动作概率、仓位切换与累计净收益曲线。',
     seoMatrixTitle: '跨市场与行情表现矩阵 | ScalpBench',
     seoMatrixDesc: '对比 AI 决策模型在黄金、白银、比特币与纳指 100 三类行情结构下的真实净收益。',
     seoMethodTitle: '评测方法与开源 CLI | ScalpBench',
     seoMethodDesc: 'ScalpBench v1.0 反数据泄露协议、P0=1000 价格归一化、镜像对偶设计与一键复现命令行工具。',
-    seoModelTitle: (m) => `${m} 评测得分与延迟报告 | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m}（${v}）在 ScalpBench 720 步闭环实测中综合得分 ${sc}/100：净收益 ${net}，校准误差 ECE ${ece}，中位延迟 ${lat}。`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline ? `${m}（${sc}/100）基线 | ScalpBench` : `${m}：#${r}（${sc}/100）评测 | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `量化规则基线 ${m}（${v}）在 ScalpBench 720 步闭环实测得分 ${sc}/100：净收益 ${net}，校准误差 ECE ${ece}。`
+        : `AI 决策模型排行榜第 #${r}/${t} 名（${sc}/100）：${m}（${v}）在 720 步 1 分钟实测中净收益 ${net}，校准误差 ECE ${ece}，中位延迟 ${lat}。`,
     modelDirectAnswer: (m, v, r, t, sc, net, mdd, ece, lat) =>
       `${v} 推出的 ${m} 在 ScalpBench 全部 ${t} 个参评对象中位列第 #${r} 名，720 步 1 分钟闭环测试六维综合得分为 ${sc}/100。在计入真实买卖点差与延迟滑点后，实测净收益为 ${net}，最大回撤 ${mdd}，概率校准误差（ECE）${ece}，中位响应延迟 ${lat}。`,
     homeFaqs: [
       {
-        q: '什么是 System One（系统一）决策模型？',
-        a: '不同于需要逐字生成冗长思维链、耗时数秒的自回归大语言模型，System One 决策模型通过单次前向推理直接对结构化问题（选项概率、置信度评分、二元发生概率）输出校准后的概率分布，兼具亚秒级低延迟与零输出 Token 开销。',
+        q: '目前最新的决策模型排行榜中，哪款 AI 决策模型表现最好？',
+        a: '在 ScalpBench v1.0（黄金、白银、比特币与纳指 100 共 720 步闭环实测）中，商业 AI 决策模型排名第一的是 Google Gemini Decision 2（87.2/100，净收益 +583.5 bps，概率校准全场最佳 ECE 0.025，中位延迟 705 ms）；第二名 Liquid d1.2 Ultra（78.9/100，+443.7 bps）；第三名 Gemini Decision 1（74.4/100，最大回撤仅 -47.4 bps）；第四名 Cloudflare Clef（68.5/100）；第五名 GPT-6 Luna Decisions（67.9/100，镜像对称率 91.6%）；响应最快为 TypeSafe Jev 1.14（577 ms）。',
       },
       {
-        q: '哪款 AI 决策模型在 ScalpBench 上表现最好？',
-        a: '商业模型中 Google Gemini Decision 2 综合得分最高（87.2/100，净收益 +583.5 bps，概率校准全场最佳 ECE 0.025，中位延迟 705 ms）；Liquid d1.2 Ultra 以 78.9 分位居第二（+443.7 bps）；Gemini Decision 1 以 74.4 分排名第三且克制力最强（最大回撤仅 -47.4 bps）；GPT-6 Luna Decisions 商业镜像对称率最高（91.6%，ECE 0.045）；TypeSafe Jev 1.14 响应最快（577 ms）。',
+        q: '什么是 System One（系统一）决策模型？',
+        a: '不同于需要逐字生成冗长思维链、耗时数秒的自回归大语言模型，System One 决策模型通过单次前向推理直接对结构化问题（选项概率、置信度评分、二元发生概率）输出校准后的概率分布，兼具亚秒级低延迟与零输出 Token 开销。',
       },
       {
         q: 'ScalpBench 如何防止模型背诵历史行情或无脑做多？',
         a: '所有片段均剥离标的名称与真实时间戳，统一锚定开盘基准价 P0 = 1000.00，并为每段真实历史行情配对一条精确倒置的镜像序列 P_mirror(t) = 10^6 / P_orig(t)，任何单向看涨偏见都会在镜像序列上等额亏损。',
       },
     ],
-    modelFaqs: (m, v, r, t, sc, net, mdd, ece, sym, lat) => [
-      {
-        q: `${m} 在 ScalpBench v1.0 上的实测排名与表现如何？`,
-        a: `在覆盖黄金、白银、比特币与纳指 100 的 720 步 1 分钟闭环实测中，${m}（${v}）在全部 ${t} 个参评对象中排名第 #${r}，六维综合得分 ${sc}/100，扣除点差滑点后净收益 ${net}，最大回撤 ${mdd}。`,
-      },
-      {
-        q: `${m} 的概率校准精度与 API 响应速度如何？`,
-        a: `${m} 的 10 分箱预期校准误差（ECE）为 ${ece}，上下翻转镜像对称率达 ${sym}，单次前向中位响应延迟为 ${lat}。`,
-      },
-    ],
+    modelFaqs: (m, v, r, t, sc, net, mdd, ece, sym, lat, leader) => {
+      const base = [
+        {
+          q: `${m} 在 ScalpBench v1.0 上的实测排名与表现如何？`,
+          a: `在覆盖黄金、白银、比特币与纳指 100 的 720 步 1 分钟闭环实测中，${m}（${v}）在全部 ${t} 个参评对象中排名第 #${r}，六维综合得分 ${sc}/100，扣除点差滑点后净收益 ${net}，最大回撤 ${mdd}。`,
+        },
+        {
+          q: `${m} 的概率校准精度与 API 响应速度如何？`,
+          a: `${m} 的 10 分箱预期校准误差（ECE）为 ${ece}，上下翻转镜像对称率达 ${sym}，单次前向中位响应延迟为 ${lat}。`,
+        },
+      ];
+      if (leader) {
+        if (m === leader.name) {
+          base.push({
+            q: `${m} 与其他商业 AI 决策模型相比优势在哪里？`,
+            a: `${m} 位居 ScalpBench v1.0 商业决策模型排行榜第 #1（${sc}/100，净收益 ${net}，ECE ${ece}，延迟 ${lat}），综合得分与概率校准均领先第二名 ${leader.runnerUpName}（${leader.runnerUpScore}/100）。`,
+          });
+        } else {
+          base.push({
+            q: `${m} 与排名第一的 ${leader.name} 相比表现如何？`,
+            a: `在相同的 720 步闭环测试上，${m} 综合得分 ${sc}/100（净收益 ${net}，ECE ${ece}，延迟 ${lat}），榜首商业决策模型 ${leader.name} 为 ${leader.score}/100（净收益 ${leader.netBps}，ECE ${leader.ece}，延迟 ${leader.lat}）。`,
+          });
+        }
+      }
+      return base;
+    },
   },
   'zh-tw': {
     ...EN_STRINGS,
@@ -731,15 +818,21 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — AI 決策模型評測基準與排行榜',
     seoHomeDesc:
       '基於 720 步 1 分鐘真實行情與鏡像反轉測試，全面評估 Gemini Decision 2、Liquid d1.2、Gemini Decision 1、GPT-6 Luna、Jev 1.14 等決策模型。',
+    seoHomeTitleWithStats: (s) => `ScalpBench — 決策模型排行榜（#1 ${s.leaderName} ${s.leaderScore}）`,
+    seoHomeDescWithStats: (s) =>
+      `${s.modelCount} 款 System One AI 決策模型 ${s.stepsCount} 步 1 分鐘閉環即時排行榜：#1 ${s.leaderName}（${s.leaderScore}/100，${s.leaderNet}，ECE ${s.leaderEce}）、#2 ${s.runnerUpName}（${s.runnerUpScore}）、#3 ${s.thirdName}（${s.thirdScore}）。`,
     seoReplayTitle: '1 分鐘 AI 決策逐幀回放 | ScalpBench',
     seoReplayDesc: '逐根 K 線對比各大 System One 決策模型的動作機率與淨收益曲線。',
     seoMatrixTitle: '跨市場與行情表現矩陣 | ScalpBench',
     seoMatrixDesc: '對比 AI 決策模型在黃金、白銀、比特幣與那指 100 下的真實表現。',
     seoMethodTitle: '評測方法與開源 CLI | ScalpBench',
     seoMethodDesc: 'ScalpBench v1.0 反資料洩漏協議、鏡像對偶設計與開源 CLI 工具。',
-    seoModelTitle: (m) => `${m} 評測得分與延遲報告 | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m}（${v}）在 ScalpBench 720 步閉環實測中綜合得分 ${sc}/100：淨收益 ${net}，ECE ${ece}，中位延遲 ${lat}。`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline ? `${m}（${sc}/100）基線 | ScalpBench` : `${m}：#${r}（${sc}/100）評測 | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `量化基線 ${m}（${v}）在 ScalpBench 720 步實測得分 ${sc}/100：淨收益 ${net}，ECE ${ece}。`
+        : `AI 決策模型排行榜第 #${r}/${t} 名（${sc}/100）：${m}（${v}）720 步閉環淨收益 ${net}，ECE ${ece}，中位延遲 ${lat}。`,
     modelDirectAnswer: (m, v, r, t, sc, net, mdd, ece, lat) =>
       `${v} 推出的 ${m} 在 ScalpBench 全部 ${t} 個參評對象中位列第 #${r} 名，六維綜合得分為 ${sc}/100。計入真實點差與延遲滑價後，實測淨收益 ${net}、最大回撤 ${mdd}、校準誤差 ${ece}、中位延遲 ${lat}。`,
   },
@@ -839,15 +932,21 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — AI意思決定モデル評価ベンチマーク',
     seoHomeDesc:
       'Gemini Decision 2、Liquid d1.2、Liquid d1.3、Gemini Decision 1、GPT-6 Luna、TypeSafe Jev 1.14等のSystem Oneモデルを720ステップの実市場データで比較検証。',
+    seoHomeTitleWithStats: (s) => `ScalpBench — AI意思決定順位（#1 ${s.leaderName} ${s.leaderScore}）`,
+    seoHomeDescWithStats: (s) =>
+      `${s.modelCount}種のSystem One AI意思決定モデルを${s.stepsCount}ステップの1分足閉ループで比較：#1 ${s.leaderName}（${s.leaderScore}/100・${s.leaderNet}・ECE ${s.leaderEce}）、#2 ${s.runnerUpName}（${s.runnerUpScore}）、#3 ${s.thirdName}（${s.thirdScore}）。`,
     seoReplayDesc:
       '1分足ローソク足ごとにSystem One AI意思決定モデルの行動確率・ポジション推移・累積純損益を直接比較。',
     seoMatrixDesc:
       '金・銀・ビットコイン・ナスダック100のブレイクアウト・レンジ・急反転相場におけるSystem Oneモデルの純損益を比較。',
     seoMethodDesc:
       'ScalpBench v1.0 技術仕様：ゼロ出力トークン原語、P0=1000価格正規化、上下反転ミラー防偏設計と再現CLI。',
-    seoModelTitle: (m) => `${m} 評価スコア・速度 | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m}（${v}）のScalpBench総合スコアは${sc}/100。純損益 ${net}、較正誤差 ECE ${ece}、応答速度 ${lat}。`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline ? `${m}（${sc}/100）基準 | ScalpBench` : `${m}：#${r}（${sc}/100）評価 | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `ルール基準 ${m}（${v}）のScalpBenchスコアは${sc}/100。720ステップ純損益 ${net}、ECE ${ece}。`
+        : `AI意思決定モデル第#${r}/${t}位（${sc}/100）：${m}（${v}）は720ステップ実測で純損益 ${net}、較正誤差 ECE ${ece}、応答速度 ${lat}。`,
     modelDirectAnswer: (m, v, r, t, sc, net, mdd, ece, lat) =>
       `${v}の${m}は、ScalpBench全${t}モデル中#${r}位（6軸総合スコア ${sc}/100）を記録しました。720回の閉ループ1分足判断において純損益 ${net}、最大損失 ${mdd}、確率較正誤差（ECE）${ece}、中央値レイテンシ ${lat}を達成しています。`,
   },
@@ -909,15 +1008,21 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — AI 의사결정 모델 벤치마크 리더보드',
     seoHomeDesc:
       '금·은·비트코인·나스닥100의 720단계 실시간 1분봉 폐루프에서 Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna, Jev 1.14 등 System One 모델을 평가합니다.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — AI 의사결정 순위 (#1 ${s.leaderName} ${s.leaderScore})`,
+    seoHomeDescWithStats: (s) =>
+      `${s.modelCount}개 System One AI 의사결정 모델 ${s.stepsCount}단계 1분봉 평가 순위: #1 ${s.leaderName}(${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName}(${s.runnerUpScore}), #3 ${s.thirdName}(${s.thirdScore}).`,
     seoReplayDesc:
       '1분봉 캔들별 행동 확률, 포지션 사이징, API 지연 시간 및 누적 순손익으로 System One AI 의사결정 모델을 1:1 비교하세요.',
     seoMatrixDesc:
       '금, 은, 비트코인, 나스닥100의 돌파·횡보·급반전 장세에서 System One AI 의사결정 모델의 순손익 성과를 비교합니다.',
     seoMethodDesc:
       'ScalpBench v1.0 프로토콜: 제로 출력 토큰 원시 연산, P0=1000 가격 정규화, 상하 반전 미러 테스트 및 오픈소스 CLI.',
-    seoModelTitle: (m) => `${m} 벤치마크 및 속도 | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m}(${v}) ScalpBench 720단계 평가 점수 ${sc}/100: 순손익 ${net}, 보정 오차 ECE ${ece}, 중앙 지연 시간 ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline ? `${m} (${sc}/100) | ScalpBench` : `${m}: #${r} (${sc}/100) 평가 | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `규칙 베이스라인 ${m}(${v}) ScalpBench 점수 ${sc}/100: 순손익 ${net}, 보정 오차 ECE ${ece}.`
+        : `AI 의사결정 모델 #${r}/${t}위 (${sc}/100): ${m}(${v}) 720단계 실측 순손익 ${net}, 보정 오차 ECE ${ece}, 중앙 지연 ${lat}.`,
     seoVsDesc: (a, sa, b, sb) =>
       `720단계 1분봉 폐루프 및 미러 테스트에서 ${a}(${sa}/100)와 ${b}(${sb}/100)의 순손익, 최대 낙폭, 보정 오차 ECE, 지연 시간을 비교합니다.`,
   },
@@ -977,15 +1082,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — Benchmark für KI-Entscheidungsmodelle',
     seoHomeDesc:
       'Empirischer Benchmark für System-One-KI-Modelle (Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna, Jev 1.14) über 720 geschlossene 1-Minuten-Schritte.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) KI-Ranking`,
+    seoHomeDescWithStats: (s) =>
+      `Empirisches Ranking von ${s.modelCount} KI-Entscheidungsmodellen über ${s.stepsCount} 1m-Schritte: #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore}).`,
     seoReplayDesc:
       'Vergleichen Sie 1-Minuten-Candlesticks, Aktionswahrscheinlichkeiten, API-Latenz und Netto-PnL von System-One-Entscheidungsmodellen Schritt für Schritt.',
     seoMatrixDesc:
       'Netto-Ergebnisse von System-One-KI-Modellen über Gold, Silber, Bitcoin und Nasdaq-100 in Ausbruch-, Seitwärts- und Umkehrphasen im Vergleich.',
     seoMethodDesc:
       'Technische Spezifikation von ScalpBench v1.0: Single-Pass-Primitive ohne Ausgabetokens, P0=1000-Normierung, gespiegelte Anti-Bias-Serien und Open-Source-CLI.',
-    seoModelTitle: (m) => `${m} Benchmark & Test | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m} (${v}) erreicht ${sc}/100 auf ScalpBench über 720 Schritte: Netto-Rendite ${net}, Kalibrierung ECE ${ece}, Median-Latenz ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `${m}: #${r} (${sc}/100) Test | ScalpBench`
+          : `${m}: #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `Regel-Baseline ${m} (${v}) erreicht ${sc}/100 auf ScalpBench über 720 1m-Schritte: Netto-Rendite ${net}, ECE ${ece}.`
+        : `Platz #${r} von ${t} KI-Entscheidungsmodellen (${sc}/100): ${m} (${v}) erzielt ${net} netto, ${ece} Kalibrierung ECE und ${lat} Latenz über 720 1m-Schritte.`,
     seoVsDesc: (a, sa, b, sb) =>
       `Direktvergleich ${a} (${sa}/100) vs. ${b} (${sb}/100) über 720 1-Minuten-Schritte: Netto-Rendite, max. Verlust, ECE-Kalibrierung und Latenz.`,
   },
@@ -1045,15 +1160,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — Benchmark des Modèles de Décision IA',
     seoHomeDesc:
       'Benchmark empirique évaluant les modèles de décision IA System One (Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna, Jev 1.14) sur 720 pas réels de 1 minute.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) Classement IA`,
+    seoHomeDescWithStats: (s) =>
+      `Classement empirique de ${s.modelCount} modèles de décision IA sur ${s.stepsCount} pas de 1m : #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore}).`,
     seoReplayDesc:
       'Inspectez bougie par bougie les probabilités d’action, le dimensionnement, la latence API et le PnL net des modèles de décision IA System One.',
     seoMatrixDesc:
       'Comparez les modèles de décision IA System One sur Or, Argent, Bitcoin et Nasdaq-100 en cassure, range latéral et retournement vif.',
     seoMethodDesc:
       'Spécification ScalpBench v1.0 : primitives à zéro token de sortie, normalisation P0=1000, séquences miroirs anti-biais et CLI open source.',
-    seoModelTitle: (m) => `${m} — Score & Test | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m} (${v}) obtient ${sc}/100 sur ScalpBench (720 pas) : rendement net ${net}, calibration ECE ${ece}, latence médiane ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `${m} : #${r} (${sc}/100) Test | ScalpBench`
+          : `${m} : #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `Baseline ${m} (${v}) obtient ${sc}/100 sur ScalpBench (720 pas) : rendement net ${net}, calibration ECE ${ece}.`
+        : `Classé #${r} sur ${t} modèles de décision IA (${sc}/100) : ${m} (${v}) affiche ${net} net, ${ece} ECE et ${lat} de latence médiane sur 720 pas de 1m.`,
     seoVsDesc: (a, sa, b, sb) =>
       `Face-à-face ${a} (${sa}/100) vs ${b} (${sb}/100) sur 720 décisions de 1 minute : PnL net, perte max, calibration ECE et latence.`,
   },
@@ -1113,15 +1238,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — Benchmark de Modelos de Decisión IA',
     seoHomeDesc:
       'Benchmark empírico de modelos de decisión IA System One (Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna, Jev 1.14) en 720 pasos reales de 1 minuto.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) Ranking IA`,
+    seoHomeDescWithStats: (s) =>
+      `Ranking empírico de ${s.modelCount} modelos de decisión IA en ${s.stepsCount} pasos de 1m: #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore}).`,
     seoReplayDesc:
       'Analiza vela a vela probabilidades de acción, tamaño de posición, latencia API y PnL neto comparando modelos de decisión IA System One cara a cara.',
     seoMatrixDesc:
       'Compara modelos de decisión IA System One en Oro, Plata, Bitcoin y Nasdaq-100 bajo regímenes de ruptura, rango lateral y giro brusco.',
     seoMethodDesc:
       'Especificación técnica de ScalpBench v1.0: primitivas sin tokens de salida, normalización P0=1000, episodios espejo anti-sesgo y CLI open source.',
-    seoModelTitle: (m) => `${m} — Score y Test | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m} (${v}) logra ${sc}/100 en ScalpBench tras 720 pasos: retorno neto ${net}, calibración ECE ${ece}, latencia mediana ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `${m}: #${r} (${sc}/100) Test | ScalpBench`
+          : `${m}: #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `Baseline ${m} (${v}) logra ${sc}/100 en ScalpBench (720 pasos): retorno neto ${net}, calibración ECE ${ece}.`
+        : `Puesto #${r} de ${t} modelos de decisión IA (${sc}/100): ${m} (${v}) logra ${net} netos, ${ece} ECE y ${lat} de latencia mediana en 720 pasos de 1m.`,
     seoVsDesc: (a, sa, b, sb) =>
       `Comparativa directa ${a} (${sa}/100) vs ${b} (${sb}/100) en 720 pasos de 1 minuto: retorno neto, pérdida máxima, calibración ECE y latencia.`,
   },
@@ -1181,15 +1316,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — Benchmark de Modelos de Decisão IA',
     seoHomeDesc:
       'Benchmark empírico de modelos de decisão IA System One (Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna, Jev 1.14) em 720 passos reais de 1 minuto.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) Ranking IA`,
+    seoHomeDescWithStats: (s) =>
+      `Ranking empírico de ${s.modelCount} modelos de decisão IA em ${s.stepsCount} passos de 1m: #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore}).`,
     seoReplayDesc:
       'Inspecione vela a vela probabilidades de ação, tamanho de posição, latência de API e PnL líquido comparando modelos de decisão IA System One.',
     seoMatrixDesc:
       'Compare modelos de decisão IA System One em Ouro, Prata, Bitcoin e Nasdaq-100 nos regimes de rompimento, lateralização e reversão aguda.',
     seoMethodDesc:
       'Especificação do ScalpBench v1.0: primitivas sem tokens de saída, normalização P0=1000, episódios espelhados anti-viés e CLI open source.',
-    seoModelTitle: (m) => `${m} — Score e Teste | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m} (${v}) marca ${sc}/100 no ScalpBench em 720 passos: retorno líquido ${net}, calibração ECE ${ece}, latência mediana ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `${m}: #${r} (${sc}/100) Teste | ScalpBench`
+          : `${m}: #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `Baseline ${m} (${v}) marca ${sc}/100 no ScalpBench (720 passos): retorno líquido ${net}, ECE ${ece}.`
+        : `#${r} de ${t} modelos de decisão IA (${sc}/100): ${m} (${v}) entrega ${net} líquidos, ${ece} ECE e ${lat} de latência mediana em 720 passos de 1m.`,
     seoVsDesc: (a, sa, b, sb) =>
       `Comparação direta ${a} (${sa}/100) vs ${b} (${sb}/100) em 720 passos de 1 minuto: retorno líquido, perda máxima, calibração ECE e latência.`,
   },
@@ -1249,15 +1394,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — Бенчмарк ИИ-моделей принятия решений',
     seoHomeDesc:
       'Эмпирический бенчмарк ИИ-моделей System One (Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna, Jev 1.14) на 720 реальных 1-минутных шагах с зеркальной проверкой.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) Рейтинг ИИ`,
+    seoHomeDescWithStats: (s) =>
+      `Рейтинг ${s.modelCount} ИИ-моделей принятия решений на ${s.stepsCount} шагах 1м: #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore}).`,
     seoReplayDesc:
       'Сравните по каждой 1-минутной свече вероятности действий, размер позиции, задержку API и чистый PnL моделей принятия решений System One.',
     seoMatrixDesc:
       'Сравнение ИИ-моделей System One на золоте, серебре, биткоине и Nasdaq-100 в режимах пробоя, флэта и резкого разворота.',
     seoMethodDesc:
       'Спецификация ScalpBench v1.0: примитивы без генерации токенов, нормализация P0=1000, зеркальные серии против смещения и open-source CLI.',
-    seoModelTitle: (m) => `${m} — тест и рейтинг | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m} (${v}) набрала ${sc}/100 в ScalpBench на 720 шагах: чистый PnL ${net}, калибровка ECE ${ece}, медианная задержка ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `${m}: #${r} (${sc}/100) Тест | ScalpBench`
+          : `${m}: #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `Бейзлайн ${m} (${v}) набрал ${sc}/100 в ScalpBench (720 шагов): чистый PnL ${net}, ECE ${ece}.`
+        : `#${r} из ${t} ИИ-моделей решений (${sc}/100): ${m} (${v}) показала ${net} PnL, ${ece} ECE и задержку ${lat} на 720 шагах 1м.`,
     seoVsDesc: (a, sa, b, sb) =>
       `Прямое сравнение ${a} (${sa}/100) и ${b} (${sb}/100) на 720 шагах 1м: чистый доход, макс. просадка, калибровка ECE и задержка.`,
   },
@@ -1317,15 +1472,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — معيار تقييم نماذج القرار للذكاء الاصطناعي',
     seoHomeDesc:
       'معيار تجريبي يقيّم نماذج القرار System One (Gemini Decision 2 وLiquid d1.2 وLiquid d1.3 وGPT-6 Luna وJev 1.14) عبر 720 خطوة تداول حقيقية لمدة دقيقة واحدة.',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) تصنيف AI`,
+    seoHomeDescWithStats: (s) =>
+      `تصنيف تجريبي لـ ${s.modelCount} نماذج قرار ذكاء اصطناعي عبر ${s.stepsCount} خطوة دقيقة واحدة: #1 ${s.leaderName} (${s.leaderScore}/100، ${s.leaderNet}، ECE ${s.leaderEce})، #2 ${s.runnerUpName} (${s.runnerUpScore})، #3 ${s.thirdName} (${s.thirdScore}).`,
     seoReplayDesc:
       'قارن شمعة بشمعة احتمالات القرار وحجم المركز وزمن الاستجابة وصافي العائد بين نماذج القرار System One وجهاً لوجه.',
     seoMatrixDesc:
       'قارن أداء نماذج القرار System One عبر الذهب والفضة وبيتكوين وناسداك 100 في حالات الاختراق والتذبذب العرضي والانعكاس الحاد.',
     seoMethodDesc:
       'المواصفة التقنية لمعيار ScalpBench v1.0: بدائيات بدون رموز إخراج، تطبيع P0=1000، جلسات معكوسة لمنع التحيز وأداة CLI مفتوحة المصدر.',
-    seoModelTitle: (m) => `تقييم ${m} | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `حقق ${m} (${v}) نتيجة ${sc}/100 في ScalpBench عبر 720 خطوة: صافي العائد ${net}، خطأ المعايرة ECE ${ece}، متوسط الاستجابة ${lat}.`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `تقييم ${m}: #${r} (${sc}/100) | ScalpBench`
+          : `${m}: #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `قاعدة مرجعية ${m} (${v}) حققت ${sc}/100 في ScalpBench (720 خطوة): صافي العائد ${net}، خطأ المعايرة ${ece}.`
+        : `المرتبة #${r} من ${t} نماذج قرار AI (${sc}/100): حقق ${m} (${v}) صافي عائد ${net}، خطأ معايرة ${ece}، وزمن استجابة ${lat} عبر 720 خطوة.`,
     seoVsDesc: (a, sa, b, sb) =>
       `مقارنة مباشرة بين ${a} (${sa}/100) و${b} (${sb}/100) عبر 720 خطوة دقيقة واحدة: صافي العائد، أقصى تراجع، المعايرة ECE والسرعة.`,
   },
@@ -1385,15 +1550,25 @@ export const UI_DICTIONARY: Record<LocaleCode, UiStrings> = {
     seoHomeTitle: 'ScalpBench — AI निर्णय मॉडल बेंचमार्क लीडरबोर्ड',
     seoHomeDesc:
       'सोना, चांदी, बिटकॉइन और नैस्डैक-100 के 720 वास्तविक 1-मिनट चरणों पर Gemini Decision 2, Liquid d1.2, Liquid d1.3, GPT-6 Luna और Jev 1.14 का अनुभवजन्य मूल्यांकन।',
+    seoHomeTitleWithStats: (s) => `ScalpBench — #1 ${s.leaderName} (${s.leaderScore}) AI रैंकिंग`,
+    seoHomeDescWithStats: (s) =>
+      `${s.stepsCount} 1-मिनट चरणों में ${s.modelCount} AI निर्णय मॉडलों की लाइव रैंकिंग: #1 ${s.leaderName} (${s.leaderScore}/100, ${s.leaderNet}, ECE ${s.leaderEce}), #2 ${s.runnerUpName} (${s.runnerUpScore}), #3 ${s.thirdName} (${s.thirdScore})।`,
     seoReplayDesc:
       '1-मिनट कैंडलस्टिक पर System One AI निर्णय मॉडलों की एक्शन प्रायिकता, API लेटेंसी और शुद्ध PnL की सीधी तुलना देखें।',
     seoMatrixDesc:
       'ब्रेकआउट, रेंज चॉप और तीव्र रिवर्सल में सोना, चांदी, बिटकॉइन व नैस्डैक-100 पर System One AI मॉडलों का प्रदर्शन तुलना करें।',
     seoMethodDesc:
       'ScalpBench v1.0 तकनीकी विनिर्देश: ज़ीरो आउटपुट-टोकन प्रिमिटिव, P0=1000 मूल्य मानकीकरण, मिरर एंटी-बायस परीक्षण और ओपन-सोर्स CLI।',
-    seoModelTitle: (m) => `${m} बेंचमार्क स्कोर | ScalpBench`,
-    seoModelDesc: (m, v, sc, net, ece, lat) =>
-      `${m} (${v}) ने ScalpBench के 720 चरणों में ${sc}/100 अंक प्राप्त किए: शुद्ध रिटर्न ${net}, कैलिब्रेशन ECE ${ece}, औसत लेटेंसी ${lat}।`,
+    seoModelTitle: (m, sc, r, isBaseline) =>
+      isBaseline
+        ? `${m} (${sc}/100) | ScalpBench`
+        : m.length <= 18
+          ? `${m}: #${r} (${sc}/100) स्कोर | ScalpBench`
+          : `${m}: #${r} (${sc}/100) | ScalpBench`,
+    seoModelDesc: (m, v, sc, r, t, net, ece, lat, isBaseline) =>
+      isBaseline
+        ? `नियम बेसलाइन ${m} (${v}) ने ScalpBench के 720 चरणों में ${sc}/100 अंक प्राप्त किए: शुद्ध रिटर्न ${net}, ECE ${ece}।`
+        : `${t} AI निर्णय मॉडलों में रैंक #${r} (${sc}/100): ${m} (${v}) ने 720 1m चरणों में ${net} शुद्ध रिटर्न, ${ece} ECE और ${lat} औसत लेटेंसी दर्ज की।`,
     seoVsDesc: (a, sa, b, sb) =>
       `720 1-मिनट चरणों में ${a} (${sa}/100) बनाम ${b} (${sb}/100) की तुलना: शुद्ध रिटर्न, अधिकतम हानि, ECE कैलिब्रेशन और लेटेंसी।`,
   },

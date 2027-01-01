@@ -180,24 +180,58 @@ export const App: React.FC = () => {
     let subPath = '/';
     let ogImg = 'https://scalpbench.org/og-image.png';
 
-    if (activeTab === 'model_detail' && data) {
+    const rankedAll = data
+      ? data.contenders
+          .map((c) => ({ contender: c, profile: computeTraitProfile(c, c.overall, 24) }))
+          .sort((a, b) => b.profile.overallScore - a.profile.overallScore)
+      : [];
+    const decisionRanked = rankedAll.filter((r) => r.contender.family === 'decision_model');
+
+    if (activeTab === 'leaderboard' && data && decisionRanked.length >= 3) {
+      const top1 = decisionRanked[0];
+      const top2 = decisionRanked[1];
+      const top3 = decisionRanked[2];
+      const homeStats = {
+        modelCount: decisionRanked.length,
+        stepsCount: data.protocol.decisions_per_model,
+        leaderName: top1.contender.display_name,
+        leaderScore: top1.profile.overallScore.toFixed(1),
+        leaderNet: `${top1.contender.overall.net_pnl_bps >= 0 ? '+' : ''}${top1.contender.overall.net_pnl_bps.toFixed(1)} bps`,
+        leaderEce: top1.contender.overall.ece.toFixed(3),
+        runnerUpName: top2.contender.display_name,
+        runnerUpScore: top2.profile.overallScore.toFixed(1),
+        thirdName: top3.contender.display_name,
+        thirdScore: top3.profile.overallScore.toFixed(1),
+      };
+      title = clampSeoTitle(t.seoHomeTitleWithStats(homeStats));
+      description = t.seoHomeDescWithStats(homeStats);
+    } else if (activeTab === 'model_detail' && data) {
       const found =
         data.contenders.find((c) => c.id === detailModelId) || data.contenders[0];
       if (found) {
         const prof = computeTraitProfile(found, found.overall, 24);
+        const isBaseline = found.family === 'quant_baseline';
+        const aiIdx = decisionRanked.findIndex((d) => d.contender.id === found.id);
+        const allIdx = rankedAll.findIndex((d) => d.contender.id === found.id);
+        const dispRank = aiIdx >= 0 ? aiIdx + 1 : allIdx + 1;
+        const dispTotal = aiIdx >= 0 ? decisionRanked.length : rankedAll.length;
         const netStr = `${found.overall.net_pnl_bps >= 0 ? '+' : ''}${found.overall.net_pnl_bps.toFixed(1)} bps`;
-        const latStr =
-          found.family === 'quant_baseline'
-            ? '-'
-            : `${found.overall.latency_p50_ms.toFixed(0)} ms`;
-        title = clampSeoTitle(t.seoModelTitle(found.display_name));
+        const latStr = isBaseline
+          ? '-'
+          : `${found.overall.latency_p50_ms.toFixed(0)} ms`;
+        title = clampSeoTitle(
+          t.seoModelTitle(found.display_name, prof.overallScore.toFixed(1), dispRank, isBaseline)
+        );
         description = t.seoModelDesc(
           found.display_name,
-          `${found.vendor} · ${found.resolved_model}`,
+          found.vendor,
           prof.overallScore.toFixed(1),
+          dispRank,
+          dispTotal,
           netStr,
           found.overall.ece.toFixed(3),
-          latStr
+          latStr,
+          isBaseline
         );
         subPath = `/models/${found.id}`;
         ogImg = `https://scalpbench.org/og/models/${found.id}.png`;
